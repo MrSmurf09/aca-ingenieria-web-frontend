@@ -1,0 +1,67 @@
+{
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Enter your login credentials",
+    "passwordPlaceholder": "Password",
+    "submitButton": "Log in",
+    "invalidCredentialsError": "Incorrect email or password",
+    "forgotCredentials": "Forgot your username and password?",
+    "recoverLink": "Recover login credentials",
+    "mfa": {
+      "title": "Two-step verification",
+      "descriptionApp": "Enter the 6-digit code shown by your authenticator app.",
+      "descriptionRecovery": "Enter one of your recovery codes. Each code can be used only once.",
+      "appCodeLabel": "6-digit code",
+      "recoveryCodeLabel": "Recovery code",
+      "useRecovery": "Use a recovery code",
+      "useApp": "Use the app code",
+      "submitButton": "Verify",
+      "backButton": "Back",
+      "invalidCodeError": "The code is not correct. Check it and try again.",
+      "expiredError": "The verification expired. Log in again.",
+      "tooManyAttempts": "Too many attempts. Try again later.",
+      "genericError": "We could not verify the code. Try again."
+    },
+    "social": {
+      "divider": "or"
+    }
+  },
+  "recoveryPassword": {
+    "title": "Recover password",
+    "subtitle": "Enter the email address associated with your account. In the next few minutes we'll send you a 6-digit recovery code so you can recover your login credentials.",
+    "submitButton": "Send recovery code",
+    "backButton": "Back",
+    "emailNotFoundError": "Email not found, please check and try again"
+  },
+  "validateCode": {
+    "description": "Enter the 6-digit code we sent to your email to recover your password",
+    "boxTitle": "Recovery code",
+    "resendQuestion": "Didn't receive the code?",
+    "resendButton": "Resend code",
+    "backLink": "Back",
+    "codeExpiredError": "The code you entered has expired",
+    "invalidCodeError": "The verification code you entered is incorrect. Please check the code and try again",
+    "timeLeftSeconds": "{{seconds}}s",
+    "timeLeftLabel": "Time left to use the code"
+  },
+  "newPassword": {
+    "passwordPlaceholder": "New password",
+    "confirmPasswordPlaceholder": "Confirm password",
+    "passwordRequiredHint": "Password is required",
+    "requirementsTitle": "Your password must have",
+    "requirementMinLength": "At least 10 characters.",
+    "requirementNumber": "At least one number.",
+    "requirementUppercase": "At least one uppercase letter.",
+    "requirementSpecialChar": "At least 1 special character.",
+    "submitButton": "Change password",
+    "backLink": "Back",
+    "successMessage": "Password successfully reset"
+  },
+  "passwordChangeRequired": {
+    "title": "Change your password",
+    "description": "Your account was created with a temporary password. Choose your own to continue.",
+    "currentPlaceholder": "Temporary password",
+    "wrongCurrentPassword": "The temporary password is not correct",
+    "successMessage": "Password updated. Sign in with the new one."
+  }
+}

@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'Rubik_Font';
+  src:
+    url('./Rubik-VariableFont_wght.ttf') format('truetype'),
+    url('./Rubik-Italic-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Rubik_Font', sans-serif;
+}
+
+body {
+  button {
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "chunks": {
+    "index": 160,
+    "vendor-antd": 360,
+    "assets": 150
+  },
+  "vendor": 90,
+  "other": 50
+}

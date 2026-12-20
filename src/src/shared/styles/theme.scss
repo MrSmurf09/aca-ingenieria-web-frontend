@@ -1,0 +1,77 @@
+// Role tokens: what a color is FOR (surface, text, border...), on top of the palette in variables.module.scss.
+// Components use these, never a palette neutral, so `data-theme='dark'` can swap them all at once.
+// A client replaces this file to rebrand both themes. Together with variables.module.scss it is the only place
+// where color literals (hex, rgb) are allowed (stylelint).
+
+:root {
+  color-scheme: light;
+
+  --color-bg: var(--color-cultured);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-cultured);
+  --color-surface-hover: var(--color-bright-gray);
+  --color-surface-accent: var(--color-alice-blue);
+  --color-border: var(--color-platinum);
+  --color-border-muted: var(--color-bright-gray);
+  --color-border-strong: var(--color-american-silver);
+  --color-text: var(--color-arsenic);
+  --color-text-muted: var(--color-dim-gray);
+  --color-danger: var(--color-lava);
+  --color-success: var(--color-japanese-laurel);
+  --color-overlay: rgb(60 58 91 / 45%);
+
+  // Brand-colored TEXT (links, headings, selected menu items): the palette primary is too light for text on a surface.
+  --color-link: var(--color-green-blue);
+
+  // Primary actions: the button background (and outlined text) with the text drawn over it, 4.5:1 or more.
+  --color-primary-action: var(--color-primary-strong);
+  --color-primary-action-hover: var(--color-primary-stronger);
+  --color-primary-action-active: var(--color-primary-strongest);
+  --color-on-primary-action: var(--color-white);
+
+  // Status colors (tags, avatar initials): background / text pairs, each readable at 4.5:1 in its theme.
+  --color-tag-primary-bg: var(--color-lavender-blue);
+  --color-tag-primary-text: var(--color-green-blue);
+  --color-tag-info-bg: var(--color-lavender);
+  --color-tag-info-text: var(--color-french-violet);
+  --color-tag-success-bg: var(--color-tea-green);
+  --color-tag-success-text: var(--color-japanese-laurel);
+  --color-tag-warning-bg: var(--color-old-lace);
+  --color-tag-warning-text: var(--color-alloy-orange);
+  --color-tag-danger-bg: var(--color-lavender-blush);
+  --color-tag-danger-text: var(--color-lava);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #16151f;
+  --color-surface: #1f1e2b;
+  --color-surface-muted: #292839;
+  --color-surface-hover: #302f43;
+  --color-surface-accent: #17344a;
+  --color-border: #4a4960;
+  --color-border-muted: #32314a;
+  --color-border-strong: #6b6a85;
+  --color-text: #ecebf3;
+  --color-text-muted: #a9a8ba;
+  --color-danger: #ff7b72;
+  --color-success: #8fd37a;
+  --color-overlay: rgb(0 0 0 / 60%);
+  --color-link: #7cc4f4;
+  --color-primary-action: #7cc4f4;
+  --color-primary-action-hover: #9fd3f7;
+  --color-primary-action-active: #5eb4ee;
+  --color-on-primary-action: #0f2230;
+  --color-box-shadow: rgb(0 0 0 / 50%);
+  --color-tag-primary-bg: #12344d;
+  --color-tag-primary-text: #7cc4f4;
+  --color-tag-info-bg: #2f2152;
+  --color-tag-info-text: #cfb0ff;
+  --color-tag-success-bg: #1d3a1a;
+  --color-tag-success-text: #9fdc8a;
+  --color-tag-warning-bg: #45300f;
+  --color-tag-warning-text: #f2b660;
+  --color-tag-danger-bg: #4a1d22;
+  --color-tag-danger-text: #ff9c94;
+}

@@ -1,0 +1,126 @@
+// Components - Shared
+import { LoaderComponent } from '@shared/ui/loader/loader.component';
+
+// Hooks
+import { usePageTracking } from '@shared/lib/analytics/page-tracking';
+
+// Libraries
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+
+// Routes
+import { ProtectedRoutes } from './protected-routes.route';
+import { PublicRoutes } from './public-routes.route';
+import { InnerContent } from '@app/routes/inner-content.route';
+
+// Features
+import { CATALOG_WORKSPACE_KEY } from '@features/user-administration';
+
+// Sub-Routes
+const DashboardRoutes = lazy(() =>
+  import('./dashboard.route').then((module) => ({ default: module.DashboardRoutes }))
+);
+
+// Pages
+const LoginPage = lazy(() =>
+  import('@/pages/authentication/login/login.page').then((module) => ({
+    default: module.LoginPage,
+  }))
+);
+const RecoveryPasswordPage = lazy(() =>
+  import('@/pages/authentication/recovery-password/recovery-password.page').then((module) => ({
+    default: module.RecoveryPasswordPage,
+  }))
+);
+const ValidateCodePage = lazy(() =>
+  import('@/pages/authentication/validate-code/validate-code.page').then((module) => ({
+    default: module.ValidateCodePage,
+  }))
+);
+const NewPasswordPage = lazy(() =>
+  import('@/pages/authentication/new-password/new-password.page').then((module) => ({
+    default: module.NewPasswordPage,
+  }))
+);
+const DeniedPage = lazy(() =>
+  import('@/pages/authentication/denied/denied.page').then((module) => ({
+    default: module.DeniedPage,
+  }))
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/authentication/not-found/not-found.page').then((module) => ({
+    default: module.NotFoundPage,
+  }))
+);
+const ProfileSettingPage = lazy(() =>
+  import('@/pages/settings/profile/profile-setting.page').then((module) => ({
+    default: module.ProfileSettingPage,
+  }))
+);
+const UsersListPage = lazy(() =>
+  import('@/pages/admin/users/users-list.page').then((module) => ({
+    default: module.UsersListPage,
+  }))
+);
+const PasswordChangeRequiredPage = lazy(() =>
+  import('@/pages/authentication/password-change-required/password-change-required.page').then(
+    (module) => ({ default: module.PasswordChangeRequiredPage })
+  )
+);
+const CatalogPage = lazy(() =>
+  import('@/pages/admin/catalog/catalog.page').then((module) => ({
+    default: module.CatalogPage,
+  }))
+);
+const UserDetailPage = lazy(() =>
+  import('@/pages/admin/users/user-detail.page').then((module) => ({
+    default: module.UserDetailPage,
+  }))
+);
+
+export const AppRoutes: React.FC = () => {
+  usePageTracking();
+
+  return (
+    <Suspense fallback={<LoaderComponent />}>
+      <Routes>
+        {/* ---------- Protected Routes ---------- */}
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="password-change-required" element={<PasswordChangeRequiredPage />} />
+          <Route element={<InnerContent />}>
+            <Route index element={<Navigate replace to="home" />} />
+            <Route path="home/*" element={<DashboardRoutes />} />
+            <Route path="settings" element={<ProfileSettingPage />} />
+            <Route element={<ProtectedRoutes roleRequired="USERS_ADMINISTRATION" />}>
+              <Route path="admin/users" element={<UsersListPage />} />
+              <Route path="admin/users/:id" element={<UserDetailPage />} />
+            </Route>
+            <Route element={<ProtectedRoutes roleRequired={CATALOG_WORKSPACE_KEY} />}>
+              <Route path="admin/catalog" element={<CatalogPage />} />
+            </Route>
+          </Route>
+        </Route>
+
+        {/* ---------- Public Routes ---------- */}
+
+        <Route element={<PublicRoutes />}>
+          <Route index element={<Navigate replace to="login" />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="passwordRecovery" element={<RecoveryPasswordPage />} />
+          <Route path="validateCode" element={<ValidateCodePage />} />
+          <Route path="newPassword" element={<NewPasswordPage />} />
+        </Route>
+
+        {/* ---------- Static Routes ---------- */}
+
+        <Route path="denied" element={<DeniedPage />} />
+
+        <Route path="notFound" element={<NotFoundPage />} />
+
+        {/* ---------- Fallback ---------- */}
+        <Route path="*" element={<Navigate replace to="/notFound" />} />
+      </Routes>
+    </Suspense>
+  );
+};

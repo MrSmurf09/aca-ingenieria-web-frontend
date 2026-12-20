@@ -1,0 +1,22 @@
+.collapse {
+  &.ant-collapse {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+
+    & > .ant-collapse-item {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+
+      & > .ant-collapse-header {
+        align-items: center;
+        padding: 12px 16px;
+
+        @include global-typography(var(--color-text), 700, 14px, 18px);
+      }
+    }
+  }
+}

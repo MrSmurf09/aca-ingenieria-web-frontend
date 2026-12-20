@@ -1,0 +1,23 @@
+.table {
+  height: 100%;
+
+  .ant-table-thead {
+    height: 60px;
+  }
+
+  & > .ant-spin-nested-loading {
+    height: 100%;
+
+    & > .ant-spin-container {
+      height: 100%;
+
+      & > .ant-table {
+        height: 80%;
+
+        & > .ant-table-container {
+          height: 100%;
+        }
+      }
+    }
+  }
+}

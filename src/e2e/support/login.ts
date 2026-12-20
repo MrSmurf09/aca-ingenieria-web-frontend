@@ -1,0 +1,20 @@
+// Libraries
+import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+// Config
+import { PASSWORD } from './config';
+import { TEXTS } from './texts';
+
+// Logs in through the real form (Spanish texts: playwright.config.ts fixes the browser locale to es-ES).
+export async function loginThroughForm(
+  page: Page,
+  email: string,
+  password: string = PASSWORD
+): Promise<void> {
+  await page.goto('/login');
+  await page.getByPlaceholder('Email').fill(email);
+  await page.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(password);
+  await page.getByRole('button', { name: TEXTS.login.submitButton }).click();
+  await expect(page).toHaveURL(/\/home/);
+}

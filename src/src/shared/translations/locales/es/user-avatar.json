@@ -1,0 +1,24 @@
+{
+  "addButton": "Añadir foto",
+  "changeButton": "Cambiar foto",
+  "removeButton": "Quitar foto",
+  "chooseLabel": "Elige una foto de perfil",
+  "hint": "PNG, JPG, WebP o GIF, de hasta 5 MB.",
+  "updatedMessage": "Tu foto se actualizó.",
+  "removedMessage": "Tu foto se quitó.",
+  "uploadErrorMessage": "No se pudo guardar la foto. Inténtalo de nuevo.",
+  "removeErrorMessage": "No se pudo quitar la foto. Inténtalo de nuevo.",
+  "confirmRemoveMessage": "Se quitará tu foto y se mostrarán tus iniciales en su lugar.",
+  "adminRemoveButton": "Quitar foto",
+  "adminRemoveMessage": "Se quitará la foto de este usuario y se mostrarán sus iniciales en su lugar.",
+  "adminRemovedMessage": "La foto del usuario se quitó.",
+  "cancelButton": "Cancelar",
+  "confirmButton": "Quitar",
+  "problems": {
+    "empty": "El archivo está vacío.",
+    "invalidType": "Elige una imagen PNG, JPG, WebP o GIF.",
+    "tooLarge": "La foto pesa más de 5 MB.",
+    "tooManyPixels": "La imagen es demasiado grande para procesarla. Elige una más pequeña.",
+    "decodeFailed": "No se pudo leer la imagen. Elige otra."
+  }
+}

@@ -1,0 +1,33 @@
+[tools]
+  "aqua:evilmartians/lefthook"                                = "2.2.2"
+  "aqua:hadolint/hadolint"                                    = "2.15.1"
+  "aqua:koalaman/shellcheck"                                  = "0.11.0"
+  "aqua:mvdan/sh"                                             = "3.14.1"
+  "aqua:tamasfe/taplo"                                        = "0.10.0"
+  bun                                                         = "1.4.4"
+  node                                                        = "26.13.0"
+  "pipx:checkov"                                              = "3.3.29"
+
+[settings]
+  all_compile  = false
+  experimental = true
+  lockfile     = true
+
+[hooks]
+  postinstall = "[ -z \"$CI\" ] && lefthook install || true"
+
+[tasks.setup]
+  run = "mise install --yes && mise lock && (cd src && bun install)"
+
+[tasks.dev]
+  description = "Build and start the dev server with hot reload in Docker"
+  run         = "docker compose up --build -d"
+
+[tasks.prod]
+  description = "Build the production image (tagged :prod)"
+  # cspell:disable-next-line
+  run = "docker build -f Dockerfile -t base-react-ts-vite:prod ."
+
+[tasks.down]
+  description = "Stop and remove the containers"
+  run         = "docker compose down --remove-orphans"

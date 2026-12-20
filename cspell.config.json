@@ -1,0 +1,90 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "dictionaries": [
+    "typescript",
+    "node",
+    "html",
+    "css",
+    "en_US"
+  ],
+  "import": [
+    "./src/node_modules/@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "words": [
+    "Mailpit",
+    "GHSA",
+    "humanfs",
+    "crear",
+    "llms",
+    "uppercased",
+    "wght",
+    "nyanza",
+    "ateneo",
+    "picton",
+    "languagedetector",
+    "spanish",
+    "taplo",
+    "lefthook",
+    "checkov",
+    "mise",
+    "pipx",
+    "evilmartians",
+    "tamasfe",
+    "GOPRIVATE",
+    "Usuario",
+    "nombre",
+    "comentario",
+    "español",
+    "Español",
+    "navbars",
+    "navs",
+    "imgs",
+    "orbstack",
+    "Cowork",
+    "shfmt",
+    "lockfiles",
+    "Dockerfiles",
+    "koalaman",
+    "shellcheck",
+    "mvdan",
+    "bunfig",
+    "Descripción",
+    "pasteable",
+    "oneline",
+    "circlehollow",
+    "otpauth",
+    "qrcode",
+    "TOTP",
+    "versiones",
+    "anteriores",
+    "ingenieria"
+  ],
+  "overrides": [
+    {
+      "filename": "src/src/shared/translations/locales/es/**/*.json",
+      "language": "en,es"
+    },
+    {
+      "filename": "src/src/**/*.const.ts",
+      "language": "en,es"
+    }
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "dist-ssr",
+    ".git",
+    "bun.lock",
+    "mise.lock",
+    "docs/ROADMAP.md",
+    "project-roadmap-presentation.md",
+    "CHANGELOG.md",
+    "**/*.svg",
+    "**/*.es.md",
+    "**/build/audit/fixtures/**"
+  ],
+  "ignoreRegExpList": [
+    "GHSA(-[0-9a-z]{4}){3}"
+  ]
+}

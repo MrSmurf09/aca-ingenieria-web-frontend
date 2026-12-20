@@ -1,0 +1,32 @@
+{
+  "breadcrumbHome": "Home",
+  "title": "My profile",
+  "loadErrorMessage": "Your profile could not be loaded.",
+  "retryButton": "Retry",
+  "noRole": "No role assigned",
+  "personalInfoTitle": "Personal information",
+  "nameLabel": "Name",
+  "namePlaceholder": "Enter your name",
+  "nickNameLabel": "Nickname",
+  "nickNamePlaceholder": "Enter your nickname",
+  "emailLabel": "Email",
+  "emailPlaceholder": "email@domain.com",
+  "passwordTitle": "Password",
+  "passwordDescription": "Leave it blank if you don't want to change it.",
+  "currentPasswordLabel": "Current password",
+  "newPasswordLabel": "New password",
+  "newPasswordConfirmationLabel": "Confirm password",
+  "requirementsTitle": "Your new password must contain",
+  "requirements": {
+    "minLength": "At least 10 characters",
+    "digit": "A number",
+    "uppercase": "An uppercase letter",
+    "special": "A special character"
+  },
+  "backButton": "Back",
+  "saveButton": "Save changes",
+  "updateSuccessMessage": "Your details were updated successfully.",
+  "noChangesMessage": "There are no changes to save.",
+  "passwordChangedMessage": "Your password was updated. Please sign in again.",
+  "wrongCurrentPassword": "The current password is incorrect."
+}

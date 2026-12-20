@@ -1,0 +1,120 @@
+.menu {
+  &__container {
+    &.ant-menu {
+      height: 75%;
+      max-height: 75%;
+      overflow-y: scroll;
+      background-color: var(--color-surface);
+
+      &.ant-menu-root {
+        border: 0;
+      }
+
+      & > .ant-menu-item {
+        @include global-typography(var(--color-text), 500, 14px);
+      }
+
+      & > .ant-menu-submenu {
+        @include global-typography(var(--color-text), 500, 14px);
+      }
+
+      &.ant-menu-inline {
+        & > .ant-menu-item-group {
+          & > .ant-menu-item-group-list {
+            & > .ant-menu-item {
+              color: var(--color-text);
+
+              &.ant-menu-item-selected {
+                background-color: var(--color-surface-hover);
+              }
+
+              & > .ant-menu-title-content {
+                @include global-typography(var(--color-text), 500, 14px);
+              }
+            }
+          }
+        }
+      }
+
+      & > .ant-menu-item-group {
+        & > .ant-menu-item-group-list {
+          & > .ant-menu-submenu {
+            @include global-typography(var(--color-text), 500, 15px);
+
+            &.ant-menu-submenu-open {
+              & > .ant-menu-submenu-title {
+                & > .ant-menu-title-content {
+                  color: var(--color-link);
+                }
+              }
+            }
+
+            & > .ant-menu-submenu-title {
+              & > .ant-menu-title-content {
+                color: var(--color-text);
+              }
+
+              & > .ant-menu-submenu-arrow {
+                color: var(--color-link);
+              }
+            }
+
+            & > .ant-menu {
+              & > .ant-menu-item {
+                & > .ant-menu-title-content {
+                  color: var(--color-text);
+                }
+
+                &.ant-menu-item-selected {
+                  background-color: var(--color-surface-hover);
+
+                  & > .ant-menu-title-content {
+                    @include global-typography(var(--color-link), 500, 15px);
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        & > .ant-menu-item-group-title {
+          @include global-typography(var(--color-link), 700, 16px, normal);
+        }
+      }
+
+      &.ant-menu-inline {
+        & > .ant-menu-item {
+          &.ant-menu-item-selected {
+            background-color: var(--color-surface-hover);
+          }
+        }
+
+        & > .ant-menu-submenu-open {
+          & > .ant-menu-submenu-title {
+            & > .ant-menu-item-icon {
+              @include global-typography(var(--color-link));
+            }
+
+            & > .ant-menu-title-content {
+              @include global-typography(var(--color-link), 700, 14px);
+            }
+
+            & > .ant-menu-submenu-arrow {
+              color: var(--color-link);
+            }
+          }
+
+          & > .ant-menu-inline {
+            & > .ant-menu-item-selected {
+              background-color: var(--color-surface-hover);
+
+              & > .ant-menu-title-content {
+                @include global-typography(var(--color-link), 500, 14px, 16px);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

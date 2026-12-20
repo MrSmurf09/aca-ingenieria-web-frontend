@@ -1,0 +1,40 @@
+.not-found {
+  &__container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    padding: 0 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__img {
+    display: block;
+    width: 500px;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+  }
+
+  // The illustration is black line art on an opaque white background. In dark it is inverted and blended with
+  // `screen`, so the white card disappears into the page and the lines stay readable.
+  :root[data-theme='dark'] &__img {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
+  &__text {
+    @include global-typography(var(--color-text), 500, 40px);
+  }
+}
+
+// Media queries
+@media (max-width: media-query(mobile)) {
+  .not-found {
+    &__text {
+      font-size: 28px;
+    }
+  }
+}

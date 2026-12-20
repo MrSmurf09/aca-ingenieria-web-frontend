@@ -1,0 +1,21 @@
+.error-fallback {
+  &__container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  &__title {
+    @include global-typography(var(--color-text), 600, 28px);
+  }
+
+  &__description {
+    @include global-typography(var(--color-text), 400, 16px);
+  }
+}

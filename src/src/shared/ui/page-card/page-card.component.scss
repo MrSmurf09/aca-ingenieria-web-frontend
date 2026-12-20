@@ -1,0 +1,17 @@
+.page-card {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  padding: 16px;
+  border-radius: 12px;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 16px 0 var(--color-box-shadow);
+}
+
+@media (max-width: media-query(mobile)) {
+  .page-card {
+    gap: 15px;
+    padding: 12px;
+  }
+}

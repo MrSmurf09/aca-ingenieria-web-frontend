@@ -1,0 +1,36 @@
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      priority: 1
+      glob: '*.{json,md,yaml}'
+      exclude:
+        - 'package.json'
+        - '**/package.json'
+      run: mise exec -- bun src/node_modules/.bin/prettier --write {staged_files}
+      stage_fixed: true
+    eslint:
+      root: src/
+      priority: 2
+      glob: 'src/**/*.{ts,tsx}'
+      run: mise exec -- bun eslint --max-warnings=0 --fix {staged_files}
+      stage_fixed: true
+    scss:
+      root: src/
+      priority: 3
+      glob: 'src/**/*.scss'
+      run: mise exec -- bun prettier --write {staged_files} && mise exec -- bun stylelint --fix {staged_files}
+      stage_fixed: true
+    tsc:
+      root: src/
+      glob: 'src/**/*.{ts,tsx}'
+      run: mise exec -- bun tsc -b
+    cspell:
+      glob: 'src/**/*.{ts,tsx,json}'
+      run: mise exec -- bun src/node_modules/.bin/cspell --config cspell.config.json --no-must-find-files {staged_files}
+
+pre-push:
+  commands:
+    audit:
+      root: src/
+      run: mise exec -- bun run audit --allow-offline

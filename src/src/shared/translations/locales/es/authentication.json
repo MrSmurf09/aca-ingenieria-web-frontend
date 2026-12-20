@@ -1,0 +1,67 @@
+{
+  "login": {
+    "title": "Bienvenido de nuevo",
+    "subtitle": "Ingresa tus credenciales de acceso",
+    "passwordPlaceholder": "Contraseña",
+    "submitButton": "Iniciar sesión",
+    "invalidCredentialsError": "Correo o contraseña incorrectos",
+    "forgotCredentials": "¿Has olvidado tu usuario y contraseña?",
+    "recoverLink": "Recuperar credenciales de acceso",
+    "mfa": {
+      "title": "Verificación en dos pasos",
+      "descriptionApp": "Ingresa el código de 6 dígitos que muestra tu aplicación de autenticación.",
+      "descriptionRecovery": "Ingresa uno de tus códigos de recuperación. Cada código se puede usar una sola vez.",
+      "appCodeLabel": "Código de 6 dígitos",
+      "recoveryCodeLabel": "Código de recuperación",
+      "useRecovery": "Usar un código de recuperación",
+      "useApp": "Usar el código de la aplicación",
+      "submitButton": "Verificar",
+      "backButton": "Volver",
+      "invalidCodeError": "El código no es correcto. Verifica e inténtalo nuevamente.",
+      "expiredError": "La verificación expiró. Inicia sesión de nuevo.",
+      "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+      "genericError": "No pudimos verificar el código. Inténtalo de nuevo."
+    },
+    "social": {
+      "divider": "o"
+    }
+  },
+  "recoveryPassword": {
+    "title": "Recuperar contraseña",
+    "subtitle": "Escribe el correo electrónico asociado a tu cuenta de usuario. En los próximos minutos te estaremos enviando un código de recuperación de 6 dígitos, para que puedas recuperar tus credenciales de acceso.",
+    "submitButton": "Enviar código de recuperación",
+    "backButton": "Regresar",
+    "emailNotFoundError": "Email no encontrado, verifica e inténtalo nuevamente"
+  },
+  "validateCode": {
+    "description": "Escribe el código de 6 dígitos que enviamos a tu correo electrónico para poder recuperar tu contraseña",
+    "boxTitle": "Código de recuperación",
+    "resendQuestion": "¿No recibiste el código?",
+    "resendButton": "Reenviar código",
+    "backLink": "Regresar",
+    "codeExpiredError": "El código que ingresaste ha expirado",
+    "invalidCodeError": "el código de verificación ingresado es incorrecto. Por favor, verifica el código e inténtalo nuevamente",
+    "timeLeftSeconds": "{{seconds}} seg",
+    "timeLeftLabel": "Tiempo restante para usar el código"
+  },
+  "newPassword": {
+    "passwordPlaceholder": "Nueva contraseña",
+    "confirmPasswordPlaceholder": "Confirmar contraseña",
+    "passwordRequiredHint": "La contraseña es obligatoria",
+    "requirementsTitle": "Tu contraseña deberá tener",
+    "requirementMinLength": "Por lo menos 10 dígitos.",
+    "requirementNumber": "Por lo menos un número.",
+    "requirementUppercase": "Por lo menos una mayúscula.",
+    "requirementSpecialChar": "Por lo menos 1 carácter especial.",
+    "submitButton": "Cambiar contraseña",
+    "backLink": "Regresar",
+    "successMessage": "Contraseña restablecida exitosamente"
+  },
+  "passwordChangeRequired": {
+    "title": "Cambia tu contraseña",
+    "description": "Tu cuenta fue creada con una contraseña temporal. Para continuar debes elegir una propia.",
+    "currentPlaceholder": "Contraseña temporal",
+    "wrongCurrentPassword": "La contraseña temporal no es correcta",
+    "successMessage": "Contraseña actualizada. Inicia sesión con la nueva."
+  }
+}

@@ -1,0 +1,46 @@
+@use 'sass:map';
+
+// Global styles
+
+$media-queries: (
+  mobile: 767px,
+  tablet: 768px,
+  desktop: 1024px,
+);
+
+// FUNCTIONS
+
+@function media-query($name) {
+  @return map.get($media-queries, $name);
+}
+
+// Typography
+@mixin global-typography($color: null, $weight: null, $size: null, $line-height: null) {
+  font-style: normal;
+  font-variant: normal;
+  letter-spacing: 0;
+  opacity: 1;
+  font-family: 'Rubik_Font', sans-serif;
+
+  @if $weight {
+    font-weight: $weight;
+  }
+
+  @if $line-height {
+    line-height: $line-height;
+  }
+
+  @if $size {
+    font-size: $size;
+  }
+
+  @if $color {
+    color: $color;
+  }
+}
+
+// Box-shadow
+
+@mixin global-box-shadow($offsetX: 0px, $offsetY: 0px, $blur-radius: 0px, $spread-radius: 0px) {
+  box-shadow: $offsetX $offsetY $blur-radius $spread-radius var(--color-box-shadow);
+}

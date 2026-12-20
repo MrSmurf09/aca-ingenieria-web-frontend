@@ -1,0 +1,64 @@
+{
+  "welcome": "Welcome",
+  "logout": "Log out",
+  "rightsReserved": "© {{year}} All rights reserved",
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Try reloading the page.",
+    "reloadButton": "Reload page"
+  },
+  "notifications": {
+    "error": {
+      "title": "Error",
+      "description": "Please check and try again"
+    },
+    "success": {
+      "title": "Perfect!",
+      "description": "Operation successful."
+    },
+    "warning": {
+      "title": "Warning",
+      "description": "A warning has occurred."
+    }
+  },
+  "errors": {
+    "alertsApp": {
+      "paramsRequiredBuildAlerts": {
+        "message": "Failed to create the alert",
+        "description": "Contact support soporte@example.com"
+      },
+      "paramsRequiredBuildToasts": {
+        "message": "Failed to create the pop-up alert",
+        "description": "Contact support soporte@example.com"
+      }
+    },
+    "infrastructure": {
+      "responseStatusFailed": {
+        "message": "Unsuccessful application",
+        "description": "Contact support soporte@example.com"
+      },
+      "requestNeverReceived": {
+        "message": "Network error",
+        "description": "Contact support soporte@example.com"
+      },
+      "responseOtherFail": {
+        "message": "Unsuccessful application",
+        "description": "Contact support soporte@example.com"
+      },
+      "responseErrorAxiosFound": {
+        "message": "Unsuccessful application"
+      },
+      "requestReference": "Support reference: {{requestId}}"
+    }
+  },
+  "configError": {
+    "title": "Configuration error",
+    "description": "The app cannot start because the build is missing required settings:"
+  },
+  "pagination": {
+    "total": "{{from}}-{{to}} of {{total}} total"
+  },
+  "skeleton": {
+    "loading": "Loading content"
+  }
+}

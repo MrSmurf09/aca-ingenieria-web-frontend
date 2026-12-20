@@ -1,0 +1,13 @@
+// Fixed heights for the shared inputs, selects and buttons (ControlHeight in control-height.type.ts). Two
+// classes so the rule beats Ant Design's single-class defaults whatever order the stylesheets load in, without
+// `!important` or an inline style.
+$control-heights: (
+  md: 40px,
+  lg: 45px,
+);
+
+@each $key, $height in $control-heights {
+  .control-height.control-height--#{$key} {
+    height: $height;
+  }
+}

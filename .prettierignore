@@ -1,0 +1,20 @@
+# Prettier also skips everything in .gitignore (node_modules/, .claude/, ...).
+# .git/ itself isn't listed in .gitignore (nothing ever needs to ignore it
+# from git's own perspective), but Prettier has no such built-in skip when
+# given an explicit path like `..` — without this it walks
+# .git/info/lefthook-remotes/ (the cached copy of the shared lefthook
+# config) and reports it as unformatted.
+.git/
+
+# Lockfiles — generated, never formatted by hand
+bun.lock
+mise.lock
+
+# Build output
+dist/
+
+# Vendored third-party library docs, kept exactly as fetched
+src/docs/llms/
+
+# Generated from commit messages by the release tooling — kept as generated
+CHANGELOG.md

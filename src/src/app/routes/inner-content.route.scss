@@ -1,0 +1,53 @@
+.inner-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+
+  &__drawer-open {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 220px);
+    transition: width 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
+  }
+
+  &__drawer-closed {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    transition: width 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
+  }
+
+  &__wrapper {
+    width: 100%;
+    height: calc(100% - 70px);
+
+    // index.scss sets `body { overflow: hidden }` globally, so this wrapper is the one place a
+    // page's content is actually allowed to scroll — without this, any page taller than the
+    // viewport (e.g. a full permission tree) is clipped with no way to reach the rest of it.
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 0;
+      display: none;
+    }
+  }
+}
+
+@media (max-width: media-query(tablet)) {
+  .inner-content {
+    &__drawer-open {
+      width: 100%;
+    }
+
+    &__drawer-closed {
+      width: 100%;
+    }
+
+    &__wrapper {
+      width: 100%;
+    }
+  }
+}

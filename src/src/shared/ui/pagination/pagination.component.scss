@@ -1,0 +1,7 @@
+// The total summary ("11-20 of 36 total") sits at the bottom left and the page numbers stay on the right: the auto
+// margin takes all the free space of the Ant Design flex row, whatever the pager's `align`.
+.pagination {
+  .ant-pagination-total-text {
+    margin-inline-end: auto;
+  }
+}

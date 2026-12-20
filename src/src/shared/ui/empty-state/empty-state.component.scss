@@ -1,0 +1,22 @@
+.empty-state {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+  padding: 40px 20px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+
+  &__icon {
+    display: flex;
+    font-size: 28px;
+    color: var(--color-border-strong);
+  }
+
+  &__description {
+    margin: 0;
+    text-align: center;
+
+    @include global-typography(var(--color-text-muted), 700, 16px, 18px);
+  }
+}

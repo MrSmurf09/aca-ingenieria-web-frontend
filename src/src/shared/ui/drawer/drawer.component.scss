@@ -1,0 +1,79 @@
+// The app's single drawer design (DESIGN.md › Drawers): inner padding on the section, a divided header, a
+// scrolling body and a pinned footer for the actions. Pages only lay out their own fields inside the body.
+.drawer {
+  &__mask {
+    &.ant-drawer-mask {
+      backdrop-filter: blur(8px);
+      background: var(--color-overlay);
+    }
+  }
+
+  &__section {
+    &.ant-drawer-section {
+      padding: 0 20px;
+    }
+  }
+
+  &__header {
+    &.ant-drawer-header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-blue-de-france);
+    }
+
+    .ant-drawer-header-title {
+      flex-direction: row-reverse;
+    }
+
+    .ant-drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 100px;
+      margin-inline-end: 0;
+      color: var(--color-text);
+    }
+
+    .ant-drawer-title {
+      @include global-typography(var(--color-link), 500, 20px);
+    }
+  }
+
+  &__body {
+    &.ant-drawer-body {
+      padding: 20px 0;
+    }
+  }
+
+  &__footer {
+    &.ant-drawer-footer {
+      gap: 12px;
+      display: flex;
+      padding: 16px 0;
+      justify-content: flex-end;
+      border-top: 1px solid var(--color-border-muted);
+    }
+  }
+
+  // Same drawing as the modal's: at 30px the X is about 13px wide.
+  &__close-icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--color-text-muted);
+    color: var(--color-text-muted);
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .drawer {
+    &__section {
+      &.ant-drawer-section {
+        padding: 0 16px;
+      }
+    }
+
+    &__footer {
+      &.ant-drawer-footer .ant-btn {
+        flex: 1;
+      }
+    }
+  }
+}

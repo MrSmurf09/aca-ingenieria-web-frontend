@@ -1,0 +1,229 @@
+// Structure taken from se-21-front-end's system permissions list (white shadowed card on a light canvas,
+// title + search header, accordion cards below desktop), on this template's tokens (spec Flow 21 / Q6).
+.users-list {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
+
+  &__header {
+    gap: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 700, 18px, 22px);
+  }
+
+  &__header-actions {
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__search {
+    width: 450px;
+  }
+
+  &__search-icon {
+    color: var(--color-text-muted);
+  }
+
+  &__person {
+    gap: 10px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &__person-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__person-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    @include global-typography(var(--color-text), 600, 14px, 18px);
+  }
+
+  &__person-nickname {
+    @include global-typography(var(--color-text-muted), 400, 12px, 14px);
+  }
+
+  &__filter-icon--active {
+    color: var(--color-link);
+  }
+
+  &__row-actions {
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__view-button {
+    &.ant-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+  }
+
+  &__error {
+    gap: 12px;
+    display: flex;
+    padding: 40px 0;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  &__error-text {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 500, 16px, 20px);
+  }
+
+  // Table chrome: rounded frame and a readable header, kept local to this page.
+  .table {
+    &.ant-table-wrapper .ant-table {
+      overflow: hidden;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--color-border-muted);
+    }
+
+    &.ant-table-wrapper .ant-table-thead > tr > th {
+      background-color: var(--color-surface-muted);
+
+      @include global-typography(var(--color-text), 700, 14px, 16px);
+    }
+  }
+
+  &__filters-button {
+    &.ant-btn {
+      height: 40px;
+      position: relative;
+    }
+  }
+
+  &__filters-badge {
+    top: -8px;
+    right: -8px;
+    height: 18px;
+    min-width: 18px;
+    display: flex;
+    padding: 0 4px;
+    position: absolute;
+    border-radius: 9px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary-strong);
+
+    @include global-typography(var(--color-white), 600, 11px, 18px);
+  }
+
+  &__pager {
+    margin-top: 16px;
+  }
+
+  &__cards {
+    &.ant-collapse > .ant-collapse-item > .ant-collapse-header {
+      padding: 10px 12px;
+    }
+  }
+
+  &__card-body {
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-fields {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border-muted);
+  }
+
+  // Striped key/value rows, as in se-21's mobile cards.
+  &__card-field {
+    gap: 12px;
+    display: flex;
+    padding: 8px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: space-between;
+
+    &:nth-child(even) {
+      background-color: var(--color-surface-muted);
+    }
+
+    & > dt {
+      @include global-typography(var(--color-text-muted), 500, 12px, 14px);
+    }
+
+    & > dd {
+      margin: 0;
+      min-width: 0;
+      text-align: right;
+
+      @include global-typography(var(--color-text), 500, 12px, 14px);
+    }
+  }
+
+  &__card-email {
+    overflow-wrap: anywhere;
+  }
+
+  &__card-footer {
+    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__drawer {
+    gap: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__drawer-field {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__drawer-label {
+    @include global-typography(var(--color-text), 500, 14px, 16px);
+  }
+}
+
+@media (max-width: media-query(desktop)) {
+  .users-list {
+    padding: 15px;
+
+    &__header {
+      gap: 15px;
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__search {
+      flex: 1;
+      width: auto;
+    }
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .users-list {
+    padding: 10px;
+  }
+}

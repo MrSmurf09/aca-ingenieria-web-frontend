@@ -1,0 +1,88 @@
+.permissions-editor {
+  &__header {
+    gap: 10px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__header-label {
+    @include global-typography(var(--color-text), 700, 14px, 18px);
+  }
+
+  &__header-extra {
+    gap: 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__counter {
+    min-width: 40px;
+    text-align: right;
+
+    @include global-typography(var(--color-text-muted), 500, 12px, 14px);
+  }
+
+  &__reset {
+    &.ant-btn {
+      padding: 0;
+      height: auto;
+    }
+  }
+
+  &__body {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+  }
+
+  // se-21's popover row: label left, value right — here inline and always visible.
+  &__row {
+    gap: 10px;
+    display: flex;
+    padding: 6px 10px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: space-between;
+
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+
+  &__checkbox {
+    @include global-typography(var(--color-text), 500, 14px, 18px);
+  }
+
+  &__children {
+    &.ant-collapse > .ant-collapse-item {
+      border-color: var(--color-border-muted);
+      background-color: var(--color-surface-accent);
+    }
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .permissions-editor {
+    &__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__header-extra {
+      gap: 8px;
+    }
+
+    // Icon only on phones: the text would crowd the module name (the aria-label keeps it accessible).
+    &__reset.ant-btn > span:not(.ant-btn-icon) {
+      display: none;
+    }
+  }
+}

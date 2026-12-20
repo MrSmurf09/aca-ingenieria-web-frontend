@@ -1,0 +1,79 @@
+{
+  "section": {
+    "title": "Verificación en dos pasos",
+    "description": "Protege tu cuenta pidiendo, además de la contraseña, un código de una aplicación de autenticación.",
+    "statusEnabled": "Activada",
+    "statusDisabled": "Desactivada",
+    "recoveryRemaining_one": "Te queda {{count}} código de recuperación.",
+    "recoveryRemaining_other": "Te quedan {{count}} códigos de recuperación.",
+    "enableButton": "Activar",
+    "regenerateButton": "Generar nuevos códigos",
+    "disableButton": "Desactivar",
+    "loadError": "No pudimos cargar el estado de la verificación en dos pasos.",
+    "retryButton": "Reintentar"
+  },
+  "setup": {
+    "title": "Activar la verificación en dos pasos",
+    "step": "Paso {{current}} de {{total}}",
+    "qrTitle": "Escanea el código",
+    "qrDescription": "Abre tu aplicación de autenticación y escanea el código QR. Si no puedes escanearlo, escribe la clave en la aplicación.",
+    "qrLabel": "Código QR para configurar la aplicación de autenticación",
+    "keyLabel": "Clave de configuración",
+    "copyKey": "Copiar clave",
+    "copied": "Copiado",
+    "openLink": "Abrir en la aplicación de autenticación",
+    "loadingLabel": "Preparando la configuración",
+    "replayNotice": "Por seguridad, la clave no se puede mostrar otra vez. Inicia la configuración de nuevo.",
+    "startAgain": "Empezar de nuevo",
+    "next": "Siguiente",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "confirmTitle": "Escribe el código",
+    "confirmDescription": "Escribe el código de 6 dígitos que muestra tu aplicación para confirmar que quedó bien configurada.",
+    "codeLabel": "Código de 6 dígitos",
+    "confirmButton": "Confirmar y activar",
+    "password": {
+      "title": "Confirma tu contraseña",
+      "description": "Te pedimos la contraseña para que nadie más pueda añadir un dispositivo a tu cuenta.",
+      "label": "Contraseña actual",
+      "submit": "Continuar"
+    }
+  },
+  "codes": {
+    "title": "Guarda tus códigos de recuperación",
+    "description": "Si pierdes tu dispositivo, cada uno de estos códigos te deja entrar una vez. Solo se muestran ahora.",
+    "listLabel": "Códigos de recuperación",
+    "copyAll": "Copiar códigos",
+    "copied": "Copiados",
+    "download": "Descargar .txt",
+    "savedCheckbox": "Ya guardé mis códigos en un lugar seguro",
+    "done": "Listo",
+    "replayNotice": "Los códigos de recuperación ya se mostraron y no se pueden ver otra vez. Genera un nuevo conjunto desde tu perfil si los necesitas."
+  },
+  "disable": {
+    "title": "Desactivar la verificación en dos pasos",
+    "description": "Para desactivarla, confirma tu contraseña y un código de tu aplicación o de recuperación. Tendrás que iniciar sesión de nuevo.",
+    "submit": "Desactivar",
+    "success": "La verificación en dos pasos quedó desactivada. Inicia sesión de nuevo."
+  },
+  "regenerate": {
+    "title": "Generar nuevos códigos de recuperación",
+    "description": "Los códigos anteriores dejarán de funcionar. Confirma tu contraseña y un código de tu aplicación o de recuperación.",
+    "submit": "Generar códigos"
+  },
+  "passwordCode": {
+    "passwordLabel": "Contraseña actual",
+    "codeLabel": "Código",
+    "codeHint": "Código de 6 dígitos o código de recuperación",
+    "cancel": "Cancelar"
+  },
+  "errors": {
+    "wrongPassword": "La contraseña no es correcta.",
+    "invalidCode": "El código no es correcto. Verifica e inténtalo nuevamente.",
+    "noSetup": "La configuración expiró. Empieza de nuevo.",
+    "alreadyEnabled": "La verificación en dos pasos ya está activada.",
+    "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+    "generic": "No pudimos completar la acción. Inténtalo de nuevo.",
+    "invalidPasswordOrCode": "La contraseña o el código no son correctos. Verifica e inténtalo nuevamente."
+  }
+}

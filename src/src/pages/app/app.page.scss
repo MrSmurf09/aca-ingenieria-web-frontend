@@ -1,0 +1,13 @@
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+// Media queries
+@media (max-width: media-query(desktop)) {
+  .app {
+    height: 100dvh;
+    width: 100dvw;
+  }
+}

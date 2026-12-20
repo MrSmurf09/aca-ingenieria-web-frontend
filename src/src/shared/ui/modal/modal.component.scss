@@ -1,0 +1,87 @@
+// The app's single modal design (DESIGN.md › Modals), the same chrome the drawers use: blurred mask, title in the
+// primary color over a divider, a body that scrolls on short screens and a divided footer for the actions.
+.modal {
+  &__mask {
+    &.ant-modal-mask {
+      backdrop-filter: blur(8px);
+      background: var(--color-overlay);
+    }
+  }
+
+  &__header {
+    &.ant-modal-header {
+      margin-bottom: 20px;
+      padding-right: 40px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-blue-de-france);
+    }
+  }
+
+  &__title {
+    &.ant-modal-title {
+      @include global-typography(var(--color-link), 500, 20px, 24px);
+    }
+  }
+
+  &__body {
+    &.ant-modal-body {
+      overflow-y: auto;
+      max-height: calc(100dvh - 240px);
+    }
+  }
+
+  &__footer {
+    &.ant-modal-footer {
+      gap: 12px;
+      display: flex;
+      margin-top: 20px;
+      padding-top: 16px;
+      justify-content: flex-end;
+      border-top: 1px solid var(--color-border-muted);
+
+      .ant-btn + .ant-btn {
+        margin-inline-start: 0;
+      }
+    }
+  }
+
+  // A bare X, no circle. The 30px box is centered on the 24px title line (20px of content padding, minus half the
+  // 6px difference) and sits 16px from the edge so the X itself, which has 8px of margin inside the drawing, ends
+  // where the divider ends.
+  &__close {
+    &.ant-modal-close {
+      top: 17px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      inset-inline-end: 16px;
+      border-radius: 100px;
+      align-items: center;
+      justify-content: center;
+
+      .ant-modal-close-x {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  // The icon is a 40px drawing whose X covers 45% of it: at 30px the X is about 13px wide.
+  &__close-icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--color-text-muted);
+    color: var(--color-text-muted);
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .modal {
+    &__footer {
+      &.ant-modal-footer .ant-btn {
+        flex: 1;
+      }
+    }
+  }
+}

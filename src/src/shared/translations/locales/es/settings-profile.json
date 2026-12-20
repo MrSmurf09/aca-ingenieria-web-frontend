@@ -1,0 +1,32 @@
+{
+  "breadcrumbHome": "Inicio",
+  "title": "Mi perfil",
+  "loadErrorMessage": "No fue posible cargar tu perfil.",
+  "retryButton": "Reintentar",
+  "noRole": "Sin rol asignado",
+  "personalInfoTitle": "Información personal",
+  "nameLabel": "Nombre",
+  "namePlaceholder": "Escribe tu nombre",
+  "nickNameLabel": "Apodo",
+  "nickNamePlaceholder": "Escribe tu apodo",
+  "emailLabel": "Correo electrónico",
+  "emailPlaceholder": "correo@dominio.com",
+  "passwordTitle": "Contraseña",
+  "passwordDescription": "Déjalo en blanco si no quieres cambiarla.",
+  "currentPasswordLabel": "Contraseña actual",
+  "newPasswordLabel": "Nueva contraseña",
+  "newPasswordConfirmationLabel": "Confirmar contraseña",
+  "requirementsTitle": "Tu nueva contraseña debe contener",
+  "requirements": {
+    "minLength": "Al menos 10 caracteres",
+    "digit": "Un número",
+    "uppercase": "Una letra mayúscula",
+    "special": "Un carácter especial"
+  },
+  "backButton": "Volver",
+  "saveButton": "Guardar cambios",
+  "updateSuccessMessage": "Se han actualizado tus datos correctamente.",
+  "noChangesMessage": "No hay cambios por guardar.",
+  "passwordChangedMessage": "Tu contraseña se actualizó. Inicia sesión de nuevo.",
+  "wrongCurrentPassword": "La contraseña actual no es correcta."
+}

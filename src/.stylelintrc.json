@@ -1,0 +1,45 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "no-empty-source": null,
+    "declaration-no-important": [
+      true,
+      {
+        "message": "Avoid !important: raise specificity with the component's BEM class or fix the shared component instead (DESIGN.md)"
+      }
+    ],
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Expected class selector \"%s\" to follow BEM: block, block__element or block--modifier, all kebab-case"
+      }
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["export"]
+      }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "Hex colors live only in shared/styles/theme.scss and variables.module.scss: use a role token such as var(--color-text) (DESIGN.md)"
+      }
+    ],
+    "function-disallowed-list": [
+      ["rgb", "rgba"],
+      {
+        "message": "rgb()/rgba() colors live only in shared/styles/theme.scss and variables.module.scss: use a role token (DESIGN.md)"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/styles/theme.scss", "src/shared/styles/variables.module.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "function-disallowed-list": null
+      }
+    }
+  ]
+}

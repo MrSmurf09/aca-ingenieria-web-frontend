@@ -1,0 +1,29 @@
+.git
+.gitignore
+.gitattributes
+**/node_modules
+dist
+.env
+.env.*
+!.env.example
+README.md
+AGENTS.md
+CLAUDE.md
+.lsp.json
+graphify-out/
+.claude/
+
+# Build outputs and test artifacts at any depth (src/dist, ...)
+**/dist
+**/coverage
+**/playwright-report
+**/test-results
+
+# Not needed in the image
+.playwright-mcp
+docs
+.sdd
+.gitlab
+.vscode
+.zed
+*.md

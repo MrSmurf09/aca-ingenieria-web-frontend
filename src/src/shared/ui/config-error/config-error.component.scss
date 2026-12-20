@@ -1,0 +1,40 @@
+.config-error {
+  &__container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  &__title {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 600, 28px);
+  }
+
+  &__description {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 400, 16px);
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__item {
+    font-family: monospace;
+
+    @include global-typography(var(--color-text), 500, 14px);
+  }
+}

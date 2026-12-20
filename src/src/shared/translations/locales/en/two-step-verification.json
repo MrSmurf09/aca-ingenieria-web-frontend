@@ -1,0 +1,79 @@
+{
+  "section": {
+    "title": "Two-step verification",
+    "description": "Protect your account by asking, besides the password, for a code from an authenticator app.",
+    "statusEnabled": "On",
+    "statusDisabled": "Off",
+    "recoveryRemaining_one": "You have {{count}} recovery code left.",
+    "recoveryRemaining_other": "You have {{count}} recovery codes left.",
+    "enableButton": "Turn on",
+    "regenerateButton": "Generate new codes",
+    "disableButton": "Turn off",
+    "loadError": "We could not load the state of the two-step verification.",
+    "retryButton": "Retry"
+  },
+  "setup": {
+    "title": "Turn on two-step verification",
+    "step": "Step {{current}} of {{total}}",
+    "qrTitle": "Scan the code",
+    "qrDescription": "Open your authenticator app and scan the QR code. If you cannot scan it, type the key into the app.",
+    "qrLabel": "QR code to set up the authenticator app",
+    "keyLabel": "Setup key",
+    "copyKey": "Copy key",
+    "copied": "Copied",
+    "openLink": "Open in the authenticator app",
+    "loadingLabel": "Preparing the setup",
+    "replayNotice": "For security, the key cannot be shown again. Start the setup again.",
+    "startAgain": "Start again",
+    "next": "Next",
+    "cancel": "Cancel",
+    "back": "Back",
+    "confirmTitle": "Enter the code",
+    "confirmDescription": "Enter the 6-digit code your app shows to confirm it is set up correctly.",
+    "codeLabel": "6-digit code",
+    "confirmButton": "Confirm and turn on",
+    "password": {
+      "title": "Confirm your password",
+      "description": "We ask for your password so that nobody else can add a device to your account.",
+      "label": "Current password",
+      "submit": "Continue"
+    }
+  },
+  "codes": {
+    "title": "Save your recovery codes",
+    "description": "If you lose your device, each of these codes lets you in once. They are only shown now.",
+    "listLabel": "Recovery codes",
+    "copyAll": "Copy codes",
+    "copied": "Copied",
+    "download": "Download .txt",
+    "savedCheckbox": "I saved my codes in a safe place",
+    "done": "Done",
+    "replayNotice": "The recovery codes were already shown and cannot be seen again. Generate a new set from your profile if you need them."
+  },
+  "disable": {
+    "title": "Turn off two-step verification",
+    "description": "To turn it off, confirm your password and a code from your app or a recovery code. You will have to log in again.",
+    "submit": "Turn off",
+    "success": "Two-step verification is off. Log in again."
+  },
+  "regenerate": {
+    "title": "Generate new recovery codes",
+    "description": "The previous codes will stop working. Confirm your password and a code from your app or a recovery code.",
+    "submit": "Generate codes"
+  },
+  "passwordCode": {
+    "passwordLabel": "Current password",
+    "codeLabel": "Code",
+    "codeHint": "6-digit code or recovery code",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "wrongPassword": "The password is not correct.",
+    "invalidCode": "The code is not correct. Check it and try again.",
+    "noSetup": "The setup expired. Start again.",
+    "alreadyEnabled": "Two-step verification is already on.",
+    "tooManyAttempts": "Too many attempts. Try again later.",
+    "generic": "We could not complete the action. Try again.",
+    "invalidPasswordOrCode": "The password or the code is not correct. Check them and try again."
+  }
+}

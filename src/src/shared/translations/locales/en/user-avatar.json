@@ -1,0 +1,24 @@
+{
+  "addButton": "Add photo",
+  "changeButton": "Change photo",
+  "removeButton": "Remove photo",
+  "chooseLabel": "Choose a profile photo",
+  "hint": "PNG, JPG, WebP or GIF, up to 5 MB.",
+  "updatedMessage": "Your photo was updated.",
+  "removedMessage": "Your photo was removed.",
+  "uploadErrorMessage": "The photo could not be saved. Try again.",
+  "removeErrorMessage": "The photo could not be removed. Try again.",
+  "confirmRemoveMessage": "Your photo will be removed and your initials will be shown instead.",
+  "adminRemoveButton": "Remove photo",
+  "adminRemoveMessage": "This user's photo will be removed and their initials will be shown instead.",
+  "adminRemovedMessage": "The user's photo was removed.",
+  "cancelButton": "Cancel",
+  "confirmButton": "Remove",
+  "problems": {
+    "empty": "The file is empty.",
+    "invalidType": "Choose a PNG, JPG, WebP or GIF image.",
+    "tooLarge": "The photo is larger than 5 MB.",
+    "tooManyPixels": "The image is too large to process. Choose a smaller one.",
+    "decodeFailed": "The image could not be read. Choose another one."
+  }
+}

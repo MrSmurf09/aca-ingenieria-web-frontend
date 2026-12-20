@@ -1,0 +1,109 @@
+.navbar-main {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  padding: 0 20px;
+  align-items: center;
+  flex-direction: row;
+  background-color: var(--color-surface);
+  box-shadow: 0 6px 6px -6px var(--color-box-shadow);
+
+  // Drawer title on phones; the drawer renders in a portal, so this is a standalone BEM class.
+  &__signature {
+    width: 80px;
+    height: 50px;
+  }
+
+  // Doubled class: beats Ant Design's icon-only button width without `!important`.
+  &__btn-menu#{&}__btn-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 40px;
+    border-radius: 10px;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+
+    // The SVG has no fill of its own (svgo strips it), so it takes the text color of each theme.
+    svg {
+      fill: currentcolor;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      background-color: var(--color-surface-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  &__content {
+    gap: 20px;
+    display: flex;
+    align-items: center;
+    width: calc(100% - 30px);
+    justify-content: flex-end;
+  }
+
+  &__user {
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    padding: 4px 8px;
+    align-items: center;
+    border-radius: 12px;
+    background-color: transparent;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-surface-muted);
+    }
+  }
+
+  &__name {
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    @include global-typography(var(--color-text), 500, 16px, 18px);
+  }
+
+  &__chevron {
+    color: var(--color-text-muted);
+  }
+
+  // Label of the dark-theme item in the profile dropdown (rendered in a portal, so it is not nested).
+  // The switch is always visible next to the language selector; the sun/moon icons are its only label.
+  &__theme {
+    flex-shrink: 0;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: media-query(tablet)) {
+  .navbar-main {
+    padding: 0 10px;
+
+    &__content {
+      gap: 10px;
+    }
+
+    // Avatar only on small screens: the name would crowd the language switcher.
+    &__name {
+      display: none;
+    }
+  }
+}

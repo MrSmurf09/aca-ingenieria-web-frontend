@@ -1,0 +1,24 @@
+.remove-photo-modal {
+  gap: 20px;
+  display: flex;
+  padding: 8px 0;
+  align-items: center;
+  flex-direction: column;
+
+  &__text {
+    margin: 0;
+    text-align: center;
+
+    @include global-typography(var(--color-text), 500, 15px, 20px);
+  }
+
+  &__actions {
+    gap: 20px;
+    display: flex;
+    justify-content: center;
+
+    & > .ant-btn {
+      min-width: 120px;
+    }
+  }
+}

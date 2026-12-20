@@ -1,0 +1,72 @@
+.maintenance-screen {
+  width: 100%;
+
+  // The screen lives inside `.app` (viewport tall, overflow hidden): on a short screen (a phone on its side) it
+  // scrolls by itself, and `safe center` keeps the top reachable instead of centering it out of view.
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 24px;
+  padding: 24px;
+  background-color: var(--color-surface);
+
+  &__img {
+    width: 100%;
+    max-width: 380px;
+    max-height: 230px;
+    object-fit: contain;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 520px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  &__badge {
+    @include global-typography(var(--color-link), 700, 12px, 14px);
+
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-surface-accent);
+  }
+
+  &__title {
+    @include global-typography(var(--color-text), 700, 28px, 30px);
+
+    margin: 0;
+  }
+
+  &__description {
+    @include global-typography(var(--color-text-muted), 400, 16px, 22px);
+
+    margin: 0;
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .maintenance-screen {
+    padding: 20px;
+    gap: 20px;
+
+    &__title {
+      @include global-typography(var(--color-text), 700, 24px, 26px);
+    }
+
+    &__description {
+      @include global-typography(var(--color-text-muted), 400, 15px, 21px);
+    }
+
+    &__button {
+      width: 100%;
+    }
+  }
+}

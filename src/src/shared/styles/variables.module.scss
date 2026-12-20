@@ -1,0 +1,94 @@
+@use 'sass:string';
+@use 'sass:list';
+
+$colors: (
+  'primary': #0aa8da,
+  'primary-strong': #077a9e,
+  'primary-stronger': #066a89,
+  'primary-strongest': #055873,
+  'cal-poly-pomona-green': #2a4720,
+  'mughal-green': #315625,
+  'japanese-laurel': #3b6c29,
+  'dollar-bill': #80c266,
+  'granny-smith-apple': #addb9a,
+  'nyanza': #dafcd0,
+  'tea-green': #edf4eb,
+  'chocolate': #7b3b0c,
+  'brown': #96480a,
+  'alloy-orange': #b95e04,
+  'fulvous': #e48900,
+  'marigold': #e9a133,
+  'wheat': #f7dcb3,
+  'old-lace': #fcf3e6,
+  'dark-red': #890000,
+  'ue-red': #b70000,
+  'lava': #d11a1a,
+  'electric-red': #e50000,
+  'light-carmine-pink': #ef6666,
+  'light-salmon-pink': #f59999,
+  'light-red': #facccc,
+  'lavender-blush': #fff4f5,
+  'american-violet': #50178c,
+  'grape': #611aaf,
+  'french-violet': #711ad6,
+  'blue-violet': #842af3,
+  'lavender-indigo': #9542ff,
+  'pale-violet': #b77eff,
+  'mauve': #d2b0ff,
+  'pale-lavender': #e6d3ff,
+  'lavender': #f1e7ff,
+  'magnolia': #f9f5ff,
+  'ateneo-blue': #133f67,
+  'dark-cerulean': #0f4a7d,
+  'yale-blue': #0d5797,
+  'green-blue': #0f6dba,
+  'blue-de-france': #1d8dde,
+  'picton-blue': #45a6eb,
+  'light-sky-blue': #85c4f4,
+  'diamond': #bedff9,
+  'lavender-blue': #e2effc,
+  'alice-blue': #f1f8fe,
+  'arsenic': #35334c,
+  'black-coral': #5c5b69,
+  'dim-gray': #69686f,
+  'gray': #808084,
+  'spanish-gray': #9c9c9c,
+  'philippine-silver': #b4b4b4,
+  'american-silver': #d0d0d0,
+  'platinum': #e4e4e4,
+  'bright-gray': #eee,
+  'cultured': #f5f5f5,
+  'white': #fff,
+  'box-shadow': #35334c4d,
+);
+
+@function camel-case($string) {
+  $parts: string.split($string, '-');
+  $result: '';
+
+  @for $i from 1 through list.length($parts) {
+    $part: list.nth($parts, $i);
+
+    @if $i == 1 {
+      $result: $part;
+    } @else {
+      $first: string.to-upper-case(string.slice($part, 1, 1));
+      $rest: string.slice($part, 2);
+      $result: $result + $first + $rest;
+    }
+  }
+
+  @return $result;
+}
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}
+
+:export {
+  @each $name, $value in $colors {
+    #{camel-case("color-#{$name}")}: $value;
+  }
+}

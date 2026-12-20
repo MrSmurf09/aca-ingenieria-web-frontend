@@ -1,0 +1,16 @@
+{
+  "mainTitle": "Página de Inicio",
+  "openModalButton": "Abrir modal",
+  "demo": {
+    "searchPlaceholder": "Buscar...",
+    "typeHerePlaceholder": "Escribe aquí...",
+    "numberPlaceholder": "Ingresa un número...",
+    "passwordPlaceholder": "Ingresa una contraseña...",
+    "modalTitle": "Modal de ejemplo",
+    "selectPlaceholder": "Selecciona...",
+    "tab1": "Pestaña 1",
+    "tab2": "Pestaña 2",
+    "columnName": "Nombre",
+    "columnAge": "Edad"
+  }
+}

@@ -1,0 +1,288 @@
+// Catalog administration (user-roles-permissions spec, Flow 24): same card, table and compact-card system as
+// /admin/users (Flow 21), see DESIGN.md. The create/edit forms are modals whose chrome (title, scrolling body,
+// footer actions) comes from `shared/ui/modal`; modals render in a portal, so the form and confirm blocks are not
+// nested under `.catalog` in the DOM — BEM classes keep them styled anyway.
+.catalog {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
+
+  &__header {
+    gap: 6px;
+    display: flex;
+    margin-bottom: 8px;
+    flex-direction: column;
+  }
+
+  &__title {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 700, 18px, 22px);
+  }
+
+  &__description,
+  &__section-description {
+    margin: 0;
+
+    @include global-typography(var(--color-text-muted), 400, 14px, 20px);
+  }
+
+  &__read-only {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--color-surface-muted);
+
+    @include global-typography(var(--color-text), 500, 13px, 18px);
+  }
+
+  &__tab {
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__toolbar {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__section-header {
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__section-title {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 700, 16px, 20px);
+  }
+
+  &__name {
+    gap: 2px;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  &__name-label {
+    @include global-typography(var(--color-text), 600, 14px, 18px);
+  }
+
+  // Tree indentation, one modifier per level up to MAX_INDENT_DEPTH (catalog.hooks.ts).
+  @for $depth from 1 through 4 {
+    &__name-label--depth-#{$depth} {
+      padding-left: $depth * 20px;
+    }
+
+    &__card-item--depth-#{$depth} {
+      margin-left: $depth * 16px;
+    }
+  }
+
+  &__key {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: var(--color-surface-muted);
+
+    @include global-typography(var(--color-text-muted), 500, 12px, 16px);
+  }
+
+  &__muted {
+    @include global-typography(var(--color-text-muted), 400, 13px, 16px);
+  }
+
+  &__icon {
+    gap: 6px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__row-actions {
+    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__error {
+    gap: 12px;
+    display: flex;
+    padding: 40px 0;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  &__error-text {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 500, 16px, 20px);
+  }
+
+  // Table chrome: rounded frame and a readable header, same as the users list.
+  .table {
+    &.ant-table-wrapper .ant-table {
+      overflow: hidden;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--color-border-muted);
+    }
+
+    &.ant-table-wrapper .ant-table-thead > tr > th {
+      background-color: var(--color-surface-muted);
+
+      @include global-typography(var(--color-text), 700, 14px, 16px);
+    }
+  }
+
+  &__cards {
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+  }
+
+  &__card-item {
+    gap: 10px;
+    display: flex;
+    padding: 12px;
+    border-radius: 8px;
+    flex-direction: column;
+    border: 1px solid var(--color-border-muted);
+  }
+
+  &__card-fields {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border-muted);
+  }
+
+  // Striped key/value rows, as in the users list cards.
+  &__card-field {
+    gap: 12px;
+    display: flex;
+    padding: 8px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: space-between;
+
+    &:nth-child(even) {
+      background-color: var(--color-surface-muted);
+    }
+
+    & > dt {
+      @include global-typography(var(--color-text-muted), 500, 12px, 14px);
+    }
+
+    & > dd {
+      margin: 0;
+      min-width: 0;
+      text-align: right;
+      overflow-wrap: anywhere;
+
+      @include global-typography(var(--color-text), 500, 12px, 14px);
+    }
+  }
+
+  &__card-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  // Read-only permissions matrix: a check where the permission exists, tags on compact cards.
+  &__matrix-check {
+    width: 18px;
+    height: 18px;
+    color: var(--color-link);
+  }
+
+  &__matrix-tags {
+    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border-muted);
+  }
+
+  // Sticky save bar of the role permissions editor, same as /admin/users/:id.
+  &__sticky-actions {
+    gap: 12px;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    padding: 12px 0;
+    position: sticky;
+    justify-content: flex-end;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border-muted);
+  }
+
+  &__form {
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__field {
+    gap: 6px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__field-label {
+    @include global-typography(var(--color-text), 500, 14px, 16px);
+  }
+
+  &__field-required {
+    margin-left: 2px;
+    color: var(--color-danger);
+  }
+
+  &__field-hint {
+    @include global-typography(var(--color-text-muted), 400, 12px, 16px);
+  }
+
+  &__field-error {
+    min-height: 16px;
+
+    @include global-typography(var(--color-danger), 400, 12px, 16px);
+  }
+
+  &__confirm {
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__confirm-text {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 500, 15px, 22px);
+  }
+
+  &__confirm-actions {
+    gap: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: media-query(desktop)) {
+  .catalog {
+    padding: 15px;
+
+    &__toolbar .ant-btn {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .catalog {
+    padding: 10px;
+  }
+}

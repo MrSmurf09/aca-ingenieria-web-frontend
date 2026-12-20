@@ -1,0 +1,64 @@
+{
+  "welcome": "Bienvenido",
+  "logout": "Cerrar sesión",
+  "rightsReserved": "© {{year}} Todos los derechos reservados",
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "description": "Ocurrió un error inesperado. Intenta recargar la página.",
+    "reloadButton": "Recargar página"
+  },
+  "notifications": {
+    "error": {
+      "title": "Error",
+      "description": "Por favor, verifica e inténtalo nuevamente"
+    },
+    "success": {
+      "title": "¡Perfecto!",
+      "description": "Operación exitosa."
+    },
+    "warning": {
+      "title": "Advertencia",
+      "description": "Ha ocurrido una advertencia."
+    }
+  },
+  "errors": {
+    "alertsApp": {
+      "paramsRequiredBuildAlerts": {
+        "message": "No pudo crear la alerta",
+        "description": "Comunícate con soporte del proyecto (configura tu correo)"
+      },
+      "paramsRequiredBuildToasts": {
+        "message": "No pudo crear la alerta emergente",
+        "description": "Comunícate con soporte del proyecto (configura tu correo)"
+      }
+    },
+    "infrastructure": {
+      "responseStatusFailed": {
+        "message": "Solicitud fallida",
+        "description": "Comunícate con soporte del proyecto (configura tu correo)"
+      },
+      "requestNeverReceived": {
+        "message": "Error de red",
+        "description": "Comunícate con soporte del proyecto (configura tu correo)"
+      },
+      "responseOtherFail": {
+        "message": "Solicitud fallida",
+        "description": "Comunícate con soporte del proyecto (configura tu correo)"
+      },
+      "responseErrorAxiosFound": {
+        "message": "Solicitud fallida"
+      },
+      "requestReference": "Referencia para soporte: {{requestId}}"
+    }
+  },
+  "configError": {
+    "title": "Error de configuración",
+    "description": "La aplicación no puede iniciar porque al compilarla faltan ajustes obligatorios:"
+  },
+  "pagination": {
+    "total": "{{from}}-{{to}} de {{total}} totales"
+  },
+  "skeleton": {
+    "loading": "Cargando contenido"
+  }
+}

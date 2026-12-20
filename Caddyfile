@@ -1,0 +1,22 @@
+:8080 {
+	root * /srv
+	encode gzip
+
+	# Security headers of the SPA (base-hardening phase 1). The API and Sentry live on other origins and
+	# VITE_API_URL is fixed at build time, so the deploy passes their origins in CSP_CONNECT_SRC (space-separated);
+	# unset, the app can only call its own origin. style-src keeps 'unsafe-inline' because Ant Design injects its
+	# styles at runtime; scripts stay strict.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' {$CSP_CONNECT_SRC}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	try_files {path} /index.html
+	file_server
+}

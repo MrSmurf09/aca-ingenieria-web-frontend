@@ -1,0 +1,65 @@
+.create-user {
+  &__form,
+  &__success {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__required {
+    margin-left: 4px;
+    color: var(--color-danger);
+  }
+
+  &__error {
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--color-danger);
+
+    &--form {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &__password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__password-value {
+    flex: 1;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+    border-radius: 8px;
+    background: var(--color-surface-muted);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  &__copied {
+    min-height: 18px;
+    font-size: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
