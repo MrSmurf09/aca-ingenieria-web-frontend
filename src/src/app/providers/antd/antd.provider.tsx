@@ -97,7 +97,7 @@ export const AntdProvider = (props: AntdProviderProps) => {
         // White text on the palette primary is 2.75:1: buttons use the primary-action role tokens in both themes.
         Button: roleTokens.button,
         Progress: {
-          defaultColor: varStyles['colorBlueDeFrance']!,
+          defaultColor: varStyles['colorPrimary']!,
           colorError: varStyles['colorElectricRed']!,
         },
         Table: {
