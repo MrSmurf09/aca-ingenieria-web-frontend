@@ -4,7 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 // Constants
-import { DEFAULT_LANGUAGE } from './languages.const';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages.const';
 
 export const i18n = i18next;
 
@@ -32,10 +32,14 @@ export const i18nReady: Promise<void> = i18n
   .use(initReactI18next)
   .init({
     fallbackLng: DEFAULT_LANGUAGE,
+    // Anything else (a stray cookie from another app on localhost, say) is ignored instead of showing raw keys.
+    supportedLngs: [...SUPPORTED_LANGUAGES],
     defaultNS: 'translation',
     detection: {
       order: ['querystring', 'cookie', 'localStorage', 'navigator'],
       caches: ['cookie'],
+      // Own name: cookies are shared by every app on the same host, whatever the port.
+      lookupCookie: 'vecindo_lang',
       convertDetectedLanguage: (lng) => {
         return lng.split('-')[0] ?? lng;
       },
