@@ -1,0 +1,5 @@
+/* Tailwind without preflight, so Ant Design and the existing screens keep their look. Styles outside a layer (Ant Design, SCSS)
+   win over utilities: use them on your own containers and components. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);

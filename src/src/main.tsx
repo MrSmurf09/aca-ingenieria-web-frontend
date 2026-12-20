@@ -33,6 +33,7 @@ import { QueryProvider } from './app/providers/query/query.provider';
 import { store } from './app/store/configure-store.prod.store';
 
 // Styles
+import './tailwind.css';
 import './index.scss';
 import './shared/styles/variables.module.scss';
 import './shared/styles/theme.scss';

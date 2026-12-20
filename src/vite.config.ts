@@ -3,6 +3,7 @@ import { configDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
 import svgr from 'vite-plugin-svgr';
+import tailwindcss from '@tailwindcss/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { removeSourceMapsPlugin, sentrySourceMapPlugins } from './build/source-maps.ts';
 
@@ -10,6 +11,7 @@ export default defineConfig({
   plugins: [
     react(),
     svgr(),
+    tailwindcss(),
     ...sentrySourceMapPlugins(process.env),
     removeSourceMapsPlugin(),
     // `bun run build:analyze` writes the size report outside dist, so it is never served.
