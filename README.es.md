@@ -13,7 +13,8 @@ nuevo no tenga que reconstruir lo básico desde cero.
 (`getPermissionsAuthenticationService`, `getUserRolesAuthenticationService`)
 devuelven datos simulados a propósito — son placeholders que deben
 reemplazarse por el backend real que integre el proyecto consumidor, no un
-bug. 
+bug.
+
 ## Por qué esta estructura
 
 - **`pages → features → shared`, no una división en capas clásica.** Un

@@ -1,7 +1,7 @@
 {
   "welcome": "Welcome",
   "logout": "Log out",
-  "rightsReserved": "© {{year}} All rights reserved",
+  "rightsReserved": "© {{year}} Vecindo",
   "errorBoundary": {
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Try reloading the page.",

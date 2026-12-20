@@ -87,7 +87,10 @@ export const AntdProvider = (props: AntdProviderProps) => {
       algorithm: theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
       token: {
         colorPrimary: varStyles['colorPrimary']!,
-        fontFamily: 'Inter, sans-serif',
+        fontFamily: 'var(--font-body)',
+        borderRadius: 10,
+        controlHeight: 38,
+        controlHeightLG: 52,
         ...roleTokens.global,
       },
       components: {

@@ -1,12 +1,11 @@
 {
   "login": {
-    "title": "Welcome back",
-    "subtitle": "Enter your login credentials",
-    "passwordPlaceholder": "Password",
-    "submitButton": "Log in",
+    "title": "Sign in to your building",
+    "subtitle": "Visits, bookings and reports in one place",
+    "passwordPlaceholder": "Your password",
+    "submitButton": "Sign in",
     "invalidCredentialsError": "Incorrect email or password",
-    "forgotCredentials": "Forgot your username and password?",
-    "recoverLink": "Recover login credentials",
+    "recoverLink": "Forgot your password?",
     "mfa": {
       "title": "Two-step verification",
       "descriptionApp": "Enter the 6-digit code shown by your authenticator app.",
@@ -24,17 +23,21 @@
     },
     "social": {
       "divider": "or"
-    }
+    },
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "tagline": "Your whole building at a glance"
   },
   "recoveryPassword": {
-    "title": "Recover password",
-    "subtitle": "Enter the email address associated with your account. In the next few minutes we'll send you a 6-digit recovery code so you can recover your login credentials.",
-    "submitButton": "Send recovery code",
+    "title": "Recover your password",
+    "subtitle": "We will email you a 6-digit code",
+    "submitButton": "Send code",
     "backButton": "Back",
-    "emailNotFoundError": "Email not found, please check and try again"
+    "emailNotFoundError": "Email not found, please check and try again",
+    "emailLabel": "Email"
   },
   "validateCode": {
-    "description": "Enter the 6-digit code we sent to your email to recover your password",
+    "description": "Enter the 6-digit code we emailed you",
     "boxTitle": "Recovery code",
     "resendQuestion": "Didn't receive the code?",
     "resendButton": "Resend code",
@@ -49,17 +52,17 @@
     "confirmPasswordPlaceholder": "Confirm password",
     "passwordRequiredHint": "Password is required",
     "requirementsTitle": "Your password must have",
-    "requirementMinLength": "At least 10 characters.",
-    "requirementNumber": "At least one number.",
-    "requirementUppercase": "At least one uppercase letter.",
-    "requirementSpecialChar": "At least 1 special character.",
+    "requirementMinLength": "At least 10 characters",
+    "requirementNumber": "One number",
+    "requirementUppercase": "One uppercase letter",
+    "requirementSpecialChar": "One special character",
     "submitButton": "Change password",
     "backLink": "Back",
     "successMessage": "Password successfully reset"
   },
   "passwordChangeRequired": {
     "title": "Change your password",
-    "description": "Your account was created with a temporary password. Choose your own to continue.",
+    "description": "Your account has a temporary password, choose your own to continue",
     "currentPlaceholder": "Temporary password",
     "wrongCurrentPassword": "The temporary password is not correct",
     "successMessage": "Password updated. Sign in with the new one."

@@ -20,6 +20,14 @@
   --color-success: var(--color-japanese-laurel);
   --color-overlay: rgb(60 58 91 / 45%);
 
+  // Side bar and login art: night blue with lit-window amber.
+  --color-nav: #1c2434;
+  --color-nav-hover: #2e3950;
+  --color-nav-text: #dfe4ee;
+  --color-nav-accent: #f4b942;
+  --color-brick: #a8432f;
+  --color-brick-shade: #87331f;
+
   // Brand-colored TEXT (links, headings, selected menu items): the palette primary is too light for text on a surface.
   --color-link: var(--color-green-blue);
 
@@ -45,27 +53,27 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #16151f;
-  --color-surface: #1f1e2b;
-  --color-surface-muted: #292839;
-  --color-surface-hover: #302f43;
-  --color-surface-accent: #17344a;
-  --color-border: #4a4960;
-  --color-border-muted: #32314a;
-  --color-border-strong: #6b6a85;
+  --color-bg: #121826;
+  --color-surface: #1a2132;
+  --color-surface-muted: #232c40;
+  --color-surface-hover: #2a344b;
+  --color-surface-accent: #3d211c;
+  --color-border: #3c465e;
+  --color-border-muted: #2a344b;
+  --color-border-strong: #66718c;
   --color-text: #ecebf3;
   --color-text-muted: #a9a8ba;
   --color-danger: #ff7b72;
   --color-success: #8fd37a;
   --color-overlay: rgb(0 0 0 / 60%);
-  --color-link: #7cc4f4;
-  --color-primary-action: #7cc4f4;
-  --color-primary-action-hover: #9fd3f7;
-  --color-primary-action-active: #5eb4ee;
-  --color-on-primary-action: #0f2230;
+  --color-link: #f2a38e;
+  --color-primary-action: #f2a38e;
+  --color-primary-action-hover: #f7bbab;
+  --color-primary-action-active: #e98b73;
+  --color-on-primary-action: #2b0f09;
   --color-box-shadow: rgb(0 0 0 / 50%);
-  --color-tag-primary-bg: #12344d;
-  --color-tag-primary-text: #7cc4f4;
+  --color-tag-primary-bg: #4a231b;
+  --color-tag-primary-text: #f7b4a3;
   --color-tag-info-bg: #2f2152;
   --color-tag-info-text: #cfb0ff;
   --color-tag-success-bg: #1d3a1a;

@@ -1,16 +1,8 @@
 {
   "version": "0.2",
   "language": "en",
-  "dictionaries": [
-    "typescript",
-    "node",
-    "html",
-    "css",
-    "en_US"
-  ],
-  "import": [
-    "./src/node_modules/@cspell/dict-es-es/cspell-ext.json"
-  ],
+  "dictionaries": ["typescript", "node", "html", "css", "en_US"],
+  "import": ["./src/node_modules/@cspell/dict-es-es/cspell-ext.json"],
   "words": [
     "Mailpit",
     "GHSA",
@@ -58,7 +50,9 @@
     "TOTP",
     "versiones",
     "anteriores",
-    "ingenieria"
+    "ingenieria",
+    "fontsource",
+    "Vecindo"
   ],
   "overrides": [
     {
@@ -84,7 +78,5 @@
     "**/*.es.md",
     "**/build/audit/fixtures/**"
   ],
-  "ignoreRegExpList": [
-    "GHSA(-[0-9a-z]{4}){3}"
-  ]
+  "ignoreRegExpList": ["GHSA(-[0-9a-z]{4}){3}"]
 }

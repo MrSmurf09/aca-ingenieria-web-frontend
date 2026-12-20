@@ -4,6 +4,8 @@ import { SharedIcons } from '@assets/index';
 // Components - shared
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
+import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
+
 // Libraries
 import { useFormik } from 'formik';
 import { Input, Progress } from 'antd';
@@ -269,11 +271,7 @@ export const ValidateCodePage = () => {
         </div>
       </div>
       <div className="validate-code__content-banner">
-        <img
-          alt="icon_banner"
-          src={SharedIcons.icon_banner}
-          className="validate-code__content-banner__icon"
-        />
+        <AuthArtComponent />
       </div>
     </div>
   );

@@ -37,6 +37,7 @@ import './tailwind.css';
 import './index.scss';
 import './shared/styles/variables.module.scss';
 import './shared/styles/theme.scss';
+import './shared/styles/fonts/fonts.scss';
 
 // Translations
 import { i18nReady } from './shared/translations/i18n';

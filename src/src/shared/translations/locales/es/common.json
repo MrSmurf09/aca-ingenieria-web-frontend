@@ -1,7 +1,7 @@
 {
   "welcome": "Bienvenido",
   "logout": "Cerrar sesión",
-  "rightsReserved": "© {{year}} Todos los derechos reservados",
+  "rightsReserved": "© {{year}} Vecindo",
   "errorBoundary": {
     "title": "Algo salió mal",
     "description": "Ocurrió un error inesperado. Intenta recargar la página.",

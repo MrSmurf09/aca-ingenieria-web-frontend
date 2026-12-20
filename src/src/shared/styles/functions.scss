@@ -20,7 +20,7 @@ $media-queries: (
   font-variant: normal;
   letter-spacing: 0;
   opacity: 1;
-  font-family: 'Rubik_Font', sans-serif;
+  font-family: var(--font-body);
 
   @if $weight {
     font-weight: $weight;

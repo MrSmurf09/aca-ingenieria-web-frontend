@@ -5,6 +5,8 @@ import { SharedIcons } from '@assets/index';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
+import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
+
 // Libraries
 import { useFormik } from 'formik';
 import { useNavigate } from 'react-router-dom';
@@ -77,9 +79,13 @@ export const RecoveryPasswordPage = () => {
             </span>
           </div>
           <div className="recovery-password__form__content-input">
+            <label className="recovery-password__form__label" htmlFor="recovery-email">
+              {t('recoveryPassword.emailLabel')}
+            </label>
             <InputMainComponent
+              id="recovery-email"
               height="lg"
-              placeholder="Email"
+              placeholder="nombre@correo.com"
               value={values.email}
               onBlur={() => setFieldTouched('email', true)}
               onChange={(e) => setFieldValue('email', e?.target?.value)}
@@ -112,11 +118,7 @@ export const RecoveryPasswordPage = () => {
         </div>
       </div>
       <div className="recovery-password__content-banner">
-        <img
-          alt="icon_banner"
-          src={SharedIcons.icon_banner}
-          className="recovery-password__content-banner__icon"
-        />
+        <AuthArtComponent />
       </div>
     </form>
   );

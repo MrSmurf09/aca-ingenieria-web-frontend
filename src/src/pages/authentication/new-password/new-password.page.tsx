@@ -5,6 +5,8 @@ import { SharedIcons } from '@assets/index';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
+import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
+
 // Libraries
 import { useState } from 'react';
 import { useFormik } from 'formik';
@@ -181,11 +183,7 @@ export const NewPasswordPage = () => {
         </form>
       </div>
       <div className="new-password__content-banner">
-        <img
-          alt="icon_banner"
-          className="new-password__content-banner__icon"
-          src={SharedIcons.icon_banner}
-        />
+        <AuthArtComponent />
       </div>
     </div>
   );

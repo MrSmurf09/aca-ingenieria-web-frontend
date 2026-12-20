@@ -1,17 +1,23 @@
-@font-face {
-  font-family: 'Rubik_Font';
-  src:
-    url('./Rubik-VariableFont_wght.ttf') format('truetype'),
-    url('./Rubik-Italic-VariableFont_wght.ttf') format('truetype');
-  font-style: normal;
+// Self-hosted (the CSP allows no font CDN).
+@use '@fontsource-variable/bricolage-grotesque';
+@use '@fontsource-variable/instrument-sans';
+
+:root {
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', var(--font-body);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  box-sizing: border-box;
-  font-family: 'Rubik_Font', sans-serif;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 body {

@@ -156,3 +156,46 @@
     }
   }
 }
+
+// The side bar is night blue in both themes: redefining the role tokens here recolors everything inside it.
+.side-nav-main__open,
+.side-nav-main__close {
+  --color-surface: var(--color-nav);
+  --color-surface-hover: var(--color-nav-hover);
+  --color-text: var(--color-nav-text);
+  --color-link: var(--color-nav-accent);
+
+  color: var(--color-nav-text);
+
+  .ant-menu,
+  .ant-menu-item,
+  .ant-menu-submenu-title {
+    color: var(--color-nav-text);
+  }
+
+  .ant-menu-item-selected {
+    color: var(--color-nav-accent);
+  }
+}
+
+// Beats the Ant Design selected and hover backgrounds, which are light and hide the amber text.
+.side-nav-main__open,
+.side-nav-main__close {
+  .ant-menu.ant-menu .ant-menu-item-selected,
+  .ant-menu.ant-menu .ant-menu-item:hover {
+    background-color: var(--color-nav-hover);
+  }
+}
+
+// The collapsed rail is too narrow for group titles.
+.side-nav-main__close .ant-menu-item-group-title {
+  display: none;
+}
+
+// One icon size in the rail and the open menu.
+.side-nav-main__open,
+.side-nav-main__close {
+  .ant-menu.ant-menu .ant-menu-item-icon {
+    font-size: 20px;
+  }
+}

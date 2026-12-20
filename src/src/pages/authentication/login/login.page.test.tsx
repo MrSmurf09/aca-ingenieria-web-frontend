@@ -44,7 +44,7 @@ const useSignInHandlers = (loginAnswer: JsonBodyType) =>
   );
 
 const fillCredentials = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.type(await screen.findByPlaceholderText('Email'), 'ada@example.com');
+  await user.type(await screen.findByLabelText(texts.login.emailLabel), 'ada@example.com');
   await user.type(screen.getByPlaceholderText(texts.login.passwordPlaceholder), PASSWORD);
   await user.click(screen.getByRole('button', { name: texts.login.submitButton }));
 };
@@ -159,7 +159,7 @@ describe('LoginPage', () => {
 
       const password = await screen.findByPlaceholderText(texts.login.passwordPlaceholder);
       expect(password).toHaveValue('');
-      expect(screen.getByPlaceholderText('Email')).toHaveValue('ada@example.com');
+      expect(screen.getByLabelText(texts.login.emailLabel)).toHaveValue('ada@example.com');
       expect(screen.queryByLabelText(mfa.appCodeLabel)).not.toBeInTheDocument();
     });
 

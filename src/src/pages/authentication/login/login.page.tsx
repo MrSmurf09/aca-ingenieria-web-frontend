@@ -6,6 +6,8 @@ import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-p
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
+import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
+
 // Libraries
 import { useState } from 'react';
 import { useFormik } from 'formik';
@@ -138,10 +140,14 @@ export const LoginPage = () => {
               )}
               <div className="login__form__box-inputs">
                 <div className="login__form__content-input">
+                  <label className="login__form__label" htmlFor="login-email">
+                    {t('login.emailLabel')}
+                  </label>
                   <InputMainComponent
+                    id="login-email"
                     height="lg"
                     value={values.email}
-                    placeholder="Email"
+                    placeholder="nombre@correo.com"
                     onChange={(e) => setFieldValue('email', e.target.value)}
                     onBlur={() => setFieldTouched('email', true)}
                     autoComplete="new-password"
@@ -152,7 +158,11 @@ export const LoginPage = () => {
                   </span>
                 </div>
                 <div className="login__form__content-input">
+                  <label className="login__form__label" htmlFor="login-password">
+                    {t('login.passwordLabel')}
+                  </label>
                   <InputPasswordComponent
+                    id="login-password"
                     height="lg"
                     value={values.password}
                     placeholder={t('login.passwordPlaceholder')}
@@ -177,7 +187,6 @@ export const LoginPage = () => {
               </ButtonComponent>
               <SocialLoginButtonsComponent providers={SOCIAL_PROVIDERS} />
               <div className="login__form__box-info-text">
-                <span className="login__form__info-text">{t('login.forgotCredentials')}</span>
                 <Link to="/passwordRecovery" className="login__form__info-text-link">
                   {t('login.recoverLink')}
                 </Link>
@@ -192,11 +201,7 @@ export const LoginPage = () => {
         </div>
       </div>
       <div className="login__content-banner">
-        <img
-          alt="icon_banner"
-          className="login__content-banner__icon"
-          src={SharedIcons.icon_banner}
-        />
+        <AuthArtComponent />
       </div>
     </div>
   );
