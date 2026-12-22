@@ -1,0 +1,48 @@
+{
+  "title": "Apartamentos",
+  "search": "Buscar por torre o número",
+  "create": "Nuevo apartamento",
+  "empty": "Todavía no hay apartamentos",
+  "noResults": "Ningún apartamento coincide",
+  "loadError": "No se pudieron cargar los apartamentos",
+  "retry": "Reintentar",
+  "columns": {
+    "apartment": "Apartamento",
+    "floor": "Piso",
+    "residents": "Residentes"
+  },
+  "label": "Torre {{tower}}, apto {{number}}",
+  "noResidents": "Sin residentes",
+  "actions": {
+    "residents": "Residentes de la torre {{tower}}, apto {{number}}",
+    "edit": "Editar torre {{tower}}, apto {{number}}",
+    "delete": "Eliminar torre {{tower}}, apto {{number}}"
+  },
+  "form": {
+    "createTitle": "Nuevo apartamento",
+    "editTitle": "Editar apartamento",
+    "tower": "Torre",
+    "number": "Número",
+    "floor": "Piso",
+    "required": "Campo obligatorio",
+    "tooLong": "Texto muy largo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "genericError": "No se pudo completar la acción"
+  },
+  "residents": {
+    "title": "Torre {{tower}}, apto {{number}}",
+    "empty": "Aún no vive nadie aquí",
+    "user": "Elegir residente",
+    "relation": "Tipo",
+    "owner": "Propietario",
+    "tenant": "Arrendatario",
+    "add": "Agregar",
+    "remove": "Quitar a {{name}}"
+  },
+  "delete": {
+    "title": "Eliminar apartamento",
+    "message": "Se eliminará la torre {{tower}}, apto {{number}}",
+    "confirm": "Eliminar"
+  }
+}

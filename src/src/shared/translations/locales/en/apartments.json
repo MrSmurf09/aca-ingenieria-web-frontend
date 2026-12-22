@@ -1,0 +1,48 @@
+{
+  "title": "Apartments",
+  "search": "Search by tower or number",
+  "create": "New apartment",
+  "empty": "No apartments yet",
+  "noResults": "No apartment matches",
+  "loadError": "Apartments could not be loaded",
+  "retry": "Retry",
+  "columns": {
+    "apartment": "Apartment",
+    "floor": "Floor",
+    "residents": "Residents"
+  },
+  "label": "Tower {{tower}}, apt {{number}}",
+  "noResidents": "No residents",
+  "actions": {
+    "residents": "Residents of tower {{tower}}, apt {{number}}",
+    "edit": "Edit tower {{tower}}, apt {{number}}",
+    "delete": "Delete tower {{tower}}, apt {{number}}"
+  },
+  "form": {
+    "createTitle": "New apartment",
+    "editTitle": "Edit apartment",
+    "tower": "Tower",
+    "number": "Number",
+    "floor": "Floor",
+    "required": "Required field",
+    "tooLong": "Too long",
+    "cancel": "Cancel",
+    "save": "Save",
+    "genericError": "The action could not be completed"
+  },
+  "residents": {
+    "title": "Tower {{tower}}, apt {{number}}",
+    "empty": "Nobody lives here yet",
+    "user": "Choose resident",
+    "relation": "Type",
+    "owner": "Owner",
+    "tenant": "Tenant",
+    "add": "Add",
+    "remove": "Remove {{name}}"
+  },
+  "delete": {
+    "title": "Delete apartment",
+    "message": "Tower {{tower}}, apt {{number}} will be deleted",
+    "confirm": "Delete"
+  }
+}
