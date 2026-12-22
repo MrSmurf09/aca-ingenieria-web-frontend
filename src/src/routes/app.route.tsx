@@ -67,6 +67,11 @@ const VisitsPage = lazy(() =>
     default: module.VisitsPage,
   }))
 );
+const IncidentsPage = lazy(() =>
+  import('@/pages/incidents/incidents.page').then((module) => ({
+    default: module.IncidentsPage,
+  }))
+);
 const ReservationsPage = lazy(() =>
   import('@/pages/reservations/reservations.page').then((module) => ({
     default: module.ReservationsPage,
@@ -112,6 +117,9 @@ export const AppRoutes: React.FC = () => {
             </Route>
             <Route element={<ProtectedRoutes roleRequired="VISITS" />}>
               <Route path="visits" element={<VisitsPage />} />
+            </Route>
+            <Route element={<ProtectedRoutes roleRequired="INCIDENTS" />}>
+              <Route path="incidents" element={<IncidentsPage />} />
             </Route>
             <Route element={<ProtectedRoutes roleRequired="RESERVATIONS" />}>
               <Route path="reservations" element={<ReservationsPage />} />

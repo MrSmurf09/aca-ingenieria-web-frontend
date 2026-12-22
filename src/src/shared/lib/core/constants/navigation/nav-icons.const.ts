@@ -1,6 +1,7 @@
 // Libraries
 import {
   FiActivity,
+  FiAlertTriangle,
   FiBookOpen,
   FiCalendar,
   FiCheckSquare,
@@ -22,6 +23,7 @@ import {
 // missing key just falls through to NAV_ICON_FALLBACK instead of breaking the build.
 export const NAV_ICONS = {
   FiHome,
+  FiAlertTriangle,
   FiLayers,
   FiSettings,
   FiShoppingBag,
