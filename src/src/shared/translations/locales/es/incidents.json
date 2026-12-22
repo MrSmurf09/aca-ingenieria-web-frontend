@@ -1,0 +1,69 @@
+{
+  "title": "Mis incidencias",
+  "manageTitle": "Incidencias",
+  "detailTitle": "Incidencia",
+  "search": "Buscar por título o descripción",
+  "create": "Reportar incidencia",
+  "allStatuses": "Todos los estados",
+  "allPriorities": "Todas las prioridades",
+  "empty": "No hay incidencias",
+  "noResults": "Ninguna incidencia coincide",
+  "loadError": "No se pudo cargar la información",
+  "retry": "Reintentar",
+  "apartment": "Torre {{tower}}, apto {{number}}",
+  "noApartment": "Sin apartamento",
+  "reportedBy": "Reportada por {{name}} el {{date}}",
+  "moveTo": "Pasar a:",
+  "editOf": "Editar la incidencia {{title}}",
+  "status": {
+    "open": "Abierta",
+    "in_progress": "En proceso",
+    "resolved": "Resuelta",
+    "closed": "Cerrada"
+  },
+  "priority": {
+    "low": "Baja",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "columns": {
+    "incident": "Incidencia",
+    "where": "Apartamento",
+    "date": "Fecha",
+    "status": "Estado"
+  },
+  "comments": {
+    "title": "Comentarios ({{count}})",
+    "empty": "Aún no hay comentarios",
+    "closed": "La incidencia está cerrada y no recibe más comentarios.",
+    "label": "Escribir un comentario",
+    "placeholder": "Escribe un comentario",
+    "send": "Comentar"
+  },
+  "form": {
+    "createTitle": "Reportar incidencia",
+    "editTitle": "Editar incidencia",
+    "title": "Título",
+    "description": "Descripción",
+    "priority": "Prioridad",
+    "required": "Campo obligatorio",
+    "tooShort": "Texto muy corto",
+    "tooLong": "Texto muy largo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "genericError": "No se pudo completar la acción"
+  },
+  "toast": {
+    "created": "Incidencia reportada",
+    "updated": "Incidencia actualizada",
+    "status": "Estado actualizado",
+    "commented": "Comentario enviado",
+    "removed": "Incidencia eliminada"
+  },
+  "confirm": {
+    "removeTitle": "Eliminar incidencia",
+    "removeMessage": "Se eliminará la incidencia «{{title}}» con sus comentarios.",
+    "removeYes": "Eliminar"
+  },
+  "removeOf": "Eliminar la incidencia {{title}}"
+}

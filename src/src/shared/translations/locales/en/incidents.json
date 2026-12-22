@@ -1,0 +1,69 @@
+{
+  "title": "My incidents",
+  "manageTitle": "Incidents",
+  "detailTitle": "Incident",
+  "search": "Search by title or description",
+  "create": "Report incident",
+  "allStatuses": "All statuses",
+  "allPriorities": "All priorities",
+  "empty": "No incidents",
+  "noResults": "No incident matches",
+  "loadError": "The information could not be loaded",
+  "retry": "Retry",
+  "apartment": "Tower {{tower}}, apt {{number}}",
+  "noApartment": "No apartment",
+  "reportedBy": "Reported by {{name}} on {{date}}",
+  "moveTo": "Move to:",
+  "editOf": "Edit the incident {{title}}",
+  "status": {
+    "open": "Open",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "columns": {
+    "incident": "Incident",
+    "where": "Apartment",
+    "date": "Date",
+    "status": "Status"
+  },
+  "comments": {
+    "title": "Comments ({{count}})",
+    "empty": "No comments yet",
+    "closed": "The incident is closed and takes no more comments.",
+    "label": "Write a comment",
+    "placeholder": "Write a comment",
+    "send": "Comment"
+  },
+  "form": {
+    "createTitle": "Report incident",
+    "editTitle": "Edit incident",
+    "title": "Title",
+    "description": "Description",
+    "priority": "Priority",
+    "required": "Required field",
+    "tooShort": "Text too short",
+    "tooLong": "Text too long",
+    "cancel": "Cancel",
+    "save": "Save",
+    "genericError": "The action could not be completed"
+  },
+  "toast": {
+    "created": "Incident reported",
+    "updated": "Incident updated",
+    "status": "Status updated",
+    "commented": "Comment sent",
+    "removed": "Incident deleted"
+  },
+  "confirm": {
+    "removeTitle": "Delete incident",
+    "removeMessage": "The incident \"{{title}}\" will be deleted with its comments.",
+    "removeYes": "Delete"
+  },
+  "removeOf": "Delete the incident {{title}}"
+}
