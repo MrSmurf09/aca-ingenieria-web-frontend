@@ -60,5 +60,8 @@
   },
   "skeleton": {
     "loading": "Loading content"
+  },
+  "confirm": {
+    "back": "Back"
   }
 }

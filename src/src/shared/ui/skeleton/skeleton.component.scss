@@ -43,11 +43,6 @@
       var(--color-surface-muted) 70%
     );
 
-    &--cell {
-      flex: 1;
-      width: auto;
-    }
-
     &--short {
       width: 30%;
     }
@@ -69,14 +64,107 @@
       height: 20px;
     }
 
+    // A status pill and a row button, the same sizes as the real ones.
+    &--pill {
+      width: 84px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 11px;
+    }
+
+    &--button {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+    // The icon square of a tile and a row of a short list.
+    &--icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+    }
+
+    &--line {
+      height: 40px;
+    }
+
     &--input {
       height: 40px;
       border-radius: 8px;
     }
   }
 
-  &__cell {
+  // One column of a table row. Widths follow the shape so the skeleton lines up with the real columns.
+  &__col {
+    gap: 6px;
     flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &--stack {
+      flex: 2;
+    }
+
+    &--narrow {
+      flex: 0 0 110px;
+    }
+
+    &--tag {
+      flex: 0 0 150px;
+    }
+
+    &--action {
+      gap: 8px;
+      flex: 0 0 120px;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+
+  &__tiles,
+  &__lists {
+    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  &__lists {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  &__tile {
+    gap: 14px;
+    display: flex;
+    padding: 16px;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+  }
+
+  &__tile-text {
+    gap: 8px;
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  &__card-head {
+    gap: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__card-actions {
+    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
   }
 
   &__table {

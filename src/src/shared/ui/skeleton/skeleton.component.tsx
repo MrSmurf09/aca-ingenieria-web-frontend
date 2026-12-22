@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next';
 import './skeleton.component.scss';
 
 // Types
-import type { SkeletonComponentProps } from './skeleton.component.type';
+import type { SkeletonColumn, SkeletonComponentProps } from './skeleton.component.type';
 
 const DEFAULT_ROWS = 5;
 const DEFAULT_DELAY_MS = 300;
-const TABLE_COLUMNS = 3;
+const DEFAULT_COLUMNS: SkeletonColumn[] = ['text', 'text', 'text'];
 const DETAIL_BLOCKS = 3;
 
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
@@ -19,31 +19,71 @@ const Bar = ({ modifier }: { modifier?: string }) => (
   <span className={`skeleton__bar${modifier ? ` skeleton__bar--${modifier}` : ''}`} />
 );
 
-const TableShapes = ({ rows }: { rows: number }) => (
+const CellShape = ({ shape }: { shape: SkeletonColumn }) => {
+  if (shape === 'stack') {
+    return (
+      <>
+        <Bar modifier="medium" />
+        <Bar modifier="short" />
+      </>
+    );
+  }
+  if (shape === 'tag') return <Bar modifier="pill" />;
+  if (shape === 'action') {
+    return (
+      <>
+        <Bar modifier="button" />
+        <Bar modifier="button" />
+      </>
+    );
+  }
+  return <Bar />;
+};
+
+const TableShapes = ({ rows, columns }: { rows: number; columns: SkeletonColumn[] }) => (
   <div className="skeleton__table">
     <div className="skeleton__row skeleton__row--head">
-      {range(TABLE_COLUMNS).map((column) => (
-        <span key={column} className="skeleton__cell">
-          <Bar modifier="label" />
+      {columns.map((shape, column) => (
+        <span key={column} className={`skeleton__col skeleton__col--${shape}`}>
+          {shape !== 'action' && <Bar modifier="label" />}
         </span>
       ))}
     </div>
     {range(rows).map((row) => (
       <div key={row} className="skeleton__row">
-        {range(TABLE_COLUMNS).map((column) => (
-          <Bar key={column} modifier="cell" />
+        {columns.map((shape, column) => (
+          <span key={column} className={`skeleton__col skeleton__col--${shape}`}>
+            <CellShape shape={shape} />
+          </span>
         ))}
       </div>
     ))}
   </div>
 );
 
-const CardShapes = ({ rows }: { rows: number }) =>
+const CardShapes = ({
+  rows,
+  badge,
+  actions,
+}: {
+  rows: number;
+  badge?: boolean | undefined;
+  actions?: boolean | undefined;
+}) =>
   range(rows).map((row) => (
     <div key={row} className="skeleton__card">
-      <Bar modifier="medium" />
+      <div className="skeleton__card-head">
+        <Bar modifier="medium" />
+        {badge && <Bar modifier="pill" />}
+      </div>
       <Bar />
       <Bar modifier="short" />
+      {actions && (
+        <div className="skeleton__card-actions">
+          <Bar modifier="button" />
+          <Bar modifier="button" />
+        </div>
+      )}
     </div>
   ));
 
@@ -57,6 +97,36 @@ const DetailShapes = () =>
     </div>
   ));
 
+const STAT_TILES = 4;
+const STAT_LISTS = 2;
+const LIST_ROWS = 4;
+
+const StatsShapes = () => (
+  <>
+    <div className="skeleton__tiles">
+      {range(STAT_TILES).map((tile) => (
+        <div key={tile} className="skeleton__tile">
+          <Bar modifier="icon" />
+          <div className="skeleton__tile-text">
+            <Bar modifier="title" />
+            <Bar modifier="medium" />
+          </div>
+        </div>
+      ))}
+    </div>
+    <div className="skeleton__lists">
+      {range(STAT_LISTS).map((list) => (
+        <div key={list} className="skeleton__block">
+          <Bar modifier="title" />
+          {range(LIST_ROWS).map((row) => (
+            <Bar key={row} modifier="line" />
+          ))}
+        </div>
+      ))}
+    </div>
+  </>
+);
+
 const FormShapes = ({ rows }: { rows: number }) =>
   range(rows).map((row) => (
     <div key={row} className="skeleton__field">
@@ -69,7 +139,10 @@ const FormShapes = ({ rows }: { rows: number }) =>
 // Spinner (`LoaderComponent`) is only for short actions or when the layout is unknown (see DESIGN.md "Loading").
 export const SkeletonComponent = (props: SkeletonComponentProps) => {
   const defaultProps = { rows: DEFAULT_ROWS, delayMs: DEFAULT_DELAY_MS };
-  const { variant, rows, delayMs, className } = { ...defaultProps, ...props };
+  const { variant, rows, delayMs, className, columns, cardBadge, cardActions } = {
+    ...defaultProps,
+    ...props,
+  };
   const [t] = useTranslation('common');
   const [isVisible, setIsVisible] = useState(delayMs <= 0);
 
@@ -90,10 +163,11 @@ export const SkeletonComponent = (props: SkeletonComponentProps) => {
         {t('skeleton.loading')}
       </span>
       <div className="skeleton__shapes" aria-hidden="true">
-        {variant === 'table' && <TableShapes rows={rows} />}
-        {variant === 'cards' && <CardShapes rows={rows} />}
+        {variant === 'table' && <TableShapes rows={rows} columns={columns ?? DEFAULT_COLUMNS} />}
+        {variant === 'cards' && <CardShapes rows={rows} badge={cardBadge} actions={cardActions} />}
         {variant === 'detail' && <DetailShapes />}
         {variant === 'form' && <FormShapes rows={rows} />}
+        {variant === 'stats' && <StatsShapes />}
       </div>
     </div>
   );
