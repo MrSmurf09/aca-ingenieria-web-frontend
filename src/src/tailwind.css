@@ -3,3 +3,6 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+/* These names are also BEM classes of the app: the utility would hide the collapse cards and reshape the tables. */
+@source not inline("{collapse,table,container}");

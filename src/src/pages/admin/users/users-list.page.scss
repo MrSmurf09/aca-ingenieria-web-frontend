@@ -225,5 +225,14 @@
 @media (max-width: media-query(mobile)) {
   .users-list {
     padding: 10px;
+
+    // The search takes its own row; side by side it shrinks to a few letters.
+    &__header-actions {
+      flex-wrap: wrap;
+    }
+
+    &__search {
+      flex-basis: 100%;
+    }
   }
 }
