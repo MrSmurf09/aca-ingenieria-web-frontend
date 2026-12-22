@@ -1,16 +1,47 @@
 {
-  "mainTitle": "Home Page",
-  "openModalButton": "Open modal",
-  "demo": {
-    "searchPlaceholder": "Search...",
-    "typeHerePlaceholder": "Type here...",
-    "numberPlaceholder": "Enter number...",
-    "passwordPlaceholder": "Enter password...",
-    "modalTitle": "Example Modal",
-    "selectPlaceholder": "Select...",
-    "tab1": "Tab 1",
-    "tab2": "Tab 2",
-    "columnName": "Name",
-    "columnAge": "Age"
+  "title": "Home",
+  "greeting": "Hello, {{name}}",
+  "today": "Today",
+  "seeAll": "See all",
+  "nothing": "There is nothing to show here yet",
+  "loadError": "The summary could not be loaded",
+  "retry": "Retry",
+  "apartment": "Tower {{tower}}, apt {{number}}",
+  "tiles": {
+    "visitsToday": "Visits today",
+    "inside": "Inside now",
+    "toApprove": "Reservations to approve",
+    "myPending": "My pending reservations",
+    "reservationsToday": "Reservations today",
+    "openIncidents": "Open incidents",
+    "inProgress": "Incidents in progress",
+    "withoutResidents": "Apartments without residents (of {{total}})"
+  },
+  "lists": {
+    "visits": "Upcoming visits",
+    "visitsEmpty": "No announced visits",
+    "reservations": "Upcoming reservations",
+    "reservationsEmpty": "No upcoming reservations",
+    "incidents": "Unclosed incidents",
+    "incidentsEmpty": "No unclosed incidents"
+  },
+  "visitStatus": {
+    "expected": "Announced",
+    "inside": "Inside"
+  },
+  "reservationStatus": {
+    "pending": "Pending",
+    "approved": "Approved"
+  },
+  "incidentStatus": {
+    "open": "Open",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
   }
 }

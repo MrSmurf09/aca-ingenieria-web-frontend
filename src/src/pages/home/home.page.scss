@@ -1,24 +1,56 @@
 .home {
-  &__container {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    padding: 20px;
-    flex-direction: column;
-  }
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
 
   &__title {
-    font-size: 1.5rem;
+    font-size: 22px;
+    color: var(--color-text);
   }
 
-  &__box {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+  // Only the first letter of the date in capitals ("Lunes, 21 de diciembre"), not every word.
+  &__date {
+    color: var(--color-text-muted);
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
   }
 
-  // Demo fields at a fixed width; nested under the box so it beats Ant Design's single-class widths.
-  &__box &__field {
-    width: 300px;
+  // Four tiles on a desktop, two on a tablet and one on a phone.
+  &__tiles {
+    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &__lists {
+    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+// Media queries
+@media (max-width: media-query(desktop)) {
+  .home {
+    padding: 12px;
+
+    &__tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: media-query(mobile)) {
+  .home {
+    &__tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__lists {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }

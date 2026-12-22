@@ -1,16 +1,47 @@
 {
-  "mainTitle": "Página de Inicio",
-  "openModalButton": "Abrir modal",
-  "demo": {
-    "searchPlaceholder": "Buscar...",
-    "typeHerePlaceholder": "Escribe aquí...",
-    "numberPlaceholder": "Ingresa un número...",
-    "passwordPlaceholder": "Ingresa una contraseña...",
-    "modalTitle": "Modal de ejemplo",
-    "selectPlaceholder": "Selecciona...",
-    "tab1": "Pestaña 1",
-    "tab2": "Pestaña 2",
-    "columnName": "Nombre",
-    "columnAge": "Edad"
+  "title": "Inicio",
+  "greeting": "Hola, {{name}}",
+  "today": "Hoy",
+  "seeAll": "Ver todo",
+  "nothing": "Aún no hay nada para mostrar aquí",
+  "loadError": "No se pudo cargar el resumen",
+  "retry": "Reintentar",
+  "apartment": "Torre {{tower}}, apto {{number}}",
+  "tiles": {
+    "visitsToday": "Visitas de hoy",
+    "inside": "Dentro ahora",
+    "toApprove": "Reservas por aprobar",
+    "myPending": "Mis reservas pendientes",
+    "reservationsToday": "Reservas de hoy",
+    "openIncidents": "Incidencias abiertas",
+    "inProgress": "Incidencias en proceso",
+    "withoutResidents": "Apartamentos sin residentes (de {{total}})"
+  },
+  "lists": {
+    "visits": "Próximas visitas",
+    "visitsEmpty": "No hay visitas anunciadas",
+    "reservations": "Próximas reservas",
+    "reservationsEmpty": "No hay reservas próximas",
+    "incidents": "Incidencias sin cerrar",
+    "incidentsEmpty": "No hay incidencias sin cerrar"
+  },
+  "visitStatus": {
+    "expected": "Anunciada",
+    "inside": "Dentro"
+  },
+  "reservationStatus": {
+    "pending": "Pendiente",
+    "approved": "Aprobada"
+  },
+  "incidentStatus": {
+    "open": "Abierta",
+    "in_progress": "En proceso",
+    "resolved": "Resuelta",
+    "closed": "Cerrada"
+  },
+  "priority": {
+    "low": "Baja",
+    "medium": "Media",
+    "high": "Alta"
   }
 }
