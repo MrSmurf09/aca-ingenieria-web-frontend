@@ -4,7 +4,9 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 // Services
 import {
   getMyPermissionKeysService,
+  getPermissionsAuthenticationService,
   getUserRolesAuthenticationService,
+  setRolesAuthenticationService,
   validateSessionService,
   verifyMfaAuthenticationService,
 } from './authentication.service';
@@ -21,7 +23,19 @@ export const authenticationQueryKeys = {
 export function useUserRolesQuery() {
   return useQuery({
     queryKey: authenticationQueryKeys.userRoles,
-    queryFn: async () => getUserRolesAuthenticationService(),
+    // The stored tree paints the menu at once; the current one replaces it (and the stored copy the route guards read)
+    // every time the app is opened or reloaded. If the request fails, the stored tree stays.
+    queryFn: async () => {
+      try {
+        const tree = await getPermissionsAuthenticationService();
+        setRolesAuthenticationService(tree);
+        return tree;
+      } catch {
+        return getUserRolesAuthenticationService();
+      }
+    },
+    initialData: getUserRolesAuthenticationService,
+    refetchOnMount: 'always',
   });
 }
 

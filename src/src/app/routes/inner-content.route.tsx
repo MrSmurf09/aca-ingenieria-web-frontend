@@ -1,4 +1,5 @@
 // Components
+import { LoaderComponent } from '@shared/ui/loader/loader.component';
 import { NavbarMainComponent } from '@app/layout/navbar-main/navbar-main.component';
 import { SideNavMainComponent } from '@app/layout/side-nav-main/side-nav-main.component';
 
@@ -76,7 +77,7 @@ export const InnerContent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { data: userRoles } = useUserRolesQuery();
+  const { data: userRoles, isFetchedAfterMount } = useUserRolesQuery();
 
   const permissionsState = useMemo<PermissionRouteModule[]>(() => {
     if (!userRoles) return [];
@@ -131,7 +132,8 @@ export const InnerContent = () => {
           items={permissionsState as ItemType[]}
         />
         <div className="inner-content__wrapper">
-          <Outlet />
+          {/* The guards read the tree: a page renders once the current one has arrived. */}
+          {isFetchedAfterMount ? <Outlet /> : <LoaderComponent />}
         </div>
       </div>
     </div>
