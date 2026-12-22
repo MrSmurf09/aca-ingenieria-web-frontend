@@ -2,15 +2,18 @@
 import {
   FiActivity,
   FiBookOpen,
+  FiCalendar,
   FiCheckSquare,
   FiFileText,
   FiGrid,
   FiHome,
+  FiLayers,
   FiPlayCircle,
   FiSettings,
   FiShield,
   FiShoppingBag,
   FiSliders,
+  FiUserCheck,
   FiUsers,
 } from 'react-icons/fi';
 
@@ -19,15 +22,18 @@ import {
 // missing key just falls through to NAV_ICON_FALLBACK instead of breaking the build.
 export const NAV_ICONS = {
   FiHome,
+  FiLayers,
   FiSettings,
   FiShoppingBag,
   FiActivity,
   FiPlayCircle,
   FiFileText,
+  FiUserCheck,
   FiUsers,
   FiShield,
   FiSliders,
   FiBookOpen,
+  FiCalendar,
   FiCheckSquare,
 } as const;
 

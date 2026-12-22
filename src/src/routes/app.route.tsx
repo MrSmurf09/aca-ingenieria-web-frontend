@@ -57,6 +57,21 @@ const ProfileSettingPage = lazy(() =>
     default: module.ProfileSettingPage,
   }))
 );
+const ApartmentsPage = lazy(() =>
+  import('@/pages/apartments/apartments.page').then((module) => ({
+    default: module.ApartmentsPage,
+  }))
+);
+const VisitsPage = lazy(() =>
+  import('@/pages/visits/visits.page').then((module) => ({
+    default: module.VisitsPage,
+  }))
+);
+const ReservationsPage = lazy(() =>
+  import('@/pages/reservations/reservations.page').then((module) => ({
+    default: module.ReservationsPage,
+  }))
+);
 const UsersListPage = lazy(() =>
   import('@/pages/admin/users/users-list.page').then((module) => ({
     default: module.UsersListPage,
@@ -92,6 +107,15 @@ export const AppRoutes: React.FC = () => {
             <Route index element={<Navigate replace to="home" />} />
             <Route path="home/*" element={<DashboardRoutes />} />
             <Route path="settings" element={<ProfileSettingPage />} />
+            <Route element={<ProtectedRoutes roleRequired="APARTMENTS" />}>
+              <Route path="apartments" element={<ApartmentsPage />} />
+            </Route>
+            <Route element={<ProtectedRoutes roleRequired="VISITS" />}>
+              <Route path="visits" element={<VisitsPage />} />
+            </Route>
+            <Route element={<ProtectedRoutes roleRequired="RESERVATIONS" />}>
+              <Route path="reservations" element={<ReservationsPage />} />
+            </Route>
             <Route element={<ProtectedRoutes roleRequired="USERS_ADMINISTRATION" />}>
               <Route path="admin/users" element={<UsersListPage />} />
               <Route path="admin/users/:id" element={<UserDetailPage />} />
