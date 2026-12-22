@@ -124,12 +124,22 @@ checked at **1440, 800 and 390 px** and must never scroll horizontally.
 A screen that waits for data — a page, a tab, a list, a detail, a form, a
 modal or a drawer — shows `SkeletonComponent` with the shape of what is
 coming, never a centered spinner. Variants: `table` (desktop list), `cards`
-(the same list at ≤ 1024 px), `detail` (titled blocks) and `form` (label and
-input pairs, also the body of a modal or drawer). Pass `rows={PAGE_SIZE}` on a
+(the same list at ≤ 1024 px), `detail` (titled blocks), `form` (label and
+input pairs, also the body of a modal or drawer) and `stats` (count tiles plus
+short lists, the home summary). Pass `rows={PAGE_SIZE}` on a
 paged list so the height matches.
 
 - **Same size as the content**: a skeleton that is taller or shorter than the
   real content makes the page jump. Change both together.
+- **Same silhouette as the row**: a list passes `columns` (one shape per
+  column: `text`, `stack` for a name with a second line, `narrow` for a date or
+  number, `tag` for a status pill, `action` for the row buttons) and, in the
+  compact view, `cardBadge` / `cardActions` when the real card has a pill or a
+  row of buttons. A bare skeleton is only for places where the content has no
+  recognisable shape.
+- **Rows**: draw about six (`SKELETON_ROWS`), not the whole page size. Checked
+  in the browser: ten placeholder rows over three real records made the
+  screen jump from 620 to 261 px.
 - **First load only**: a paged list keeps the previous rows while the next
   page loads (`keepPreviousData`), it does not go back to a skeleton.
 - **Delay**: the component draws nothing for the first 300 ms, so a fast
@@ -203,6 +213,27 @@ dismissed (`mask={{ closable: !isSubmitting }}` and an `onCancel` that ignores
 the click). `destroyOnHidden` is the component's default, so each opening
 starts clean.
 
+### Feedback after an action
+
+- **Success toast**: every action that changes data says so, with
+  `useNotify().success('Visita cancelada')` (`@app/store/notify.hooks`): create,
+  update, change of status, delete. The title is the default "¡Perfecto!"; the
+  text says what happened.
+- **Errors**: a form shows the API's message inside the modal and stays open;
+  an action in a list or a card uses `notify.error(errorText(error, fallback))`.
+  Never a silent failure.
+- **Confirm before anything that cannot be undone or that affects someone
+  else**: cancel, reject, delete, remove a resident. Use
+  `ConfirmModalComponent` (`shared/ui/confirm-modal`): a title, what will
+  happen in plain words, _Volver_ and a red confirm button named after the
+  action ("Cancelar visita", not "Aceptar"). It shows the API's error inside
+  and cannot be dismissed while it runs. A harmless action (approve, check-in)
+  needs no confirmation, only its toast.
+- **A list that creates must also be able to delete** where the API allows
+  it, with the same rules as the API (a resident deletes only `expected` or
+  `cancelled` visits; a finished one is the gate's record). Hide the button
+  when the API would refuse; the API stays the authority.
+
 ### Confirmation modal
 
 `ModalComponent`, centered, 420 px, no title, no close icon and no footer of
@@ -242,6 +273,19 @@ phones). Width: `size={widthSize < 768 ? '100%' : 380}`.
 - Inputs and selects are 40 px high and full width.
 - Validation with `yup` schemas from the feature's `lib/`; errors show after
   the field is touched or on submit.
+- **Every field says why it fails.** Never only a disabled button: required
+  (`Campo obligatorio`), too short or too long, out of range, and rules between
+  fields (end after start, close after open, inside the area's hours). A
+  selector with an action button (choose a user, then _Add_) keeps the button
+  enabled and shows its message under the selector when pressed empty; it
+  clears when a value is chosen. Say so when a list of options is empty.
+- **Text with a limit shows a counter and stops at it**: `maxLength` plus
+  `showCount` (`0 / 120`), with the same limit as the API's DTO. Use
+  `InputTextAreaComponent` for long text. The yup `max` stays as a safety net.
+- Numbers use `InputNumberComponent` with `min` and `max`, and a message that
+  states the range ("Escribe un piso entero entre 0 y 200").
+- Space above the form's action buttons (`mt-3`); error lines keep their
+  height so the layout does not jump.
 - Notifications after saving use the app's alert provider (success, or the
   backend's message on error).
 
@@ -383,6 +427,17 @@ will be designed in its own change when a project needs it.
 7. Checked at 1440, 800 and 390 px with no horizontal scroll, in `es` and
    `en`.
 8. An axe test for the page, and keyboard-only navigation checked.
+9. Every form: required messages, counters on limited text, rules between
+   fields, an error line that keeps its height (see _Forms_).
+10. Skeleton with the list's silhouette (`columns`, `cardBadge`,
+    `cardActions`) and about six rows (see _Loading_).
+11. Checked by hand in the browser as a user would (375, 767 and 1024 px, each
+    role that sees it), slowing the API to look at the skeleton. Always, not
+    only when asked: Playwright, reading the real toast text and the confirm
+    dialog, and cleaning the test data afterwards.
+12. Every action that changes data has its success toast and, if it cannot be
+    undone, its confirmation; the list can delete what it can create (see
+    _Feedback after an action_).
 
 ## Known gaps
 
