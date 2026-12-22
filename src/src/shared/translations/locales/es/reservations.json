@@ -1,0 +1,69 @@
+{
+  "title": "Reservas",
+  "tabs": {
+    "reservations": "Reservas",
+    "areas": "Zonas comunes"
+  },
+  "create": "Nueva reserva",
+  "empty": "No hay reservas",
+  "allStatuses": "Todos los estados",
+  "loadError": "No se pudieron cargar las reservas",
+  "retry": "Reintentar",
+  "apartment": "Torre {{tower}}, apto {{number}}",
+  "status": {
+    "pending": "Pendiente",
+    "approved": "Aprobada",
+    "rejected": "Rechazada",
+    "cancelled": "Cancelada"
+  },
+  "columns": {
+    "area": "Zona",
+    "apartment": "Apartamento",
+    "when": "Cuándo",
+    "status": "Estado"
+  },
+  "actions": {
+    "approve": "Aprobar la reserva de {{area}}",
+    "reject": "Rechazar la reserva de {{area}}",
+    "cancel": "Cancelar la reserva de {{area}}"
+  },
+  "form": {
+    "title": "Nueva reserva",
+    "apartment": "Apartamento",
+    "area": "Zona",
+    "choose": "Elegir",
+    "needsApproval": "Requiere aprobación",
+    "date": "Fecha",
+    "start": "Desde",
+    "end": "Hasta",
+    "cancel": "Cancelar",
+    "book": "Reservar",
+    "save": "Guardar",
+    "genericError": "No se pudo completar la acción"
+  },
+  "areas": {
+    "create": "Nueva zona",
+    "empty": "Todavía no hay zonas comunes",
+    "hours": "De {{open}} a {{close}}",
+    "capacity": "Aforo: {{count}} personas",
+    "approval": "Con aprobación",
+    "direct": "Se confirma al reservar",
+    "inactive": "Fuera de servicio",
+    "editOf": "Editar {{name}}",
+    "deleteOf": "Eliminar {{name}}",
+    "deleteTitle": "Eliminar zona",
+    "deleteMessage": "Se eliminará {{name}}",
+    "delete": "Eliminar"
+  },
+  "areaForm": {
+    "createTitle": "Nueva zona",
+    "editTitle": "Editar zona",
+    "name": "Nombre",
+    "description": "Descripción",
+    "capacity": "Aforo",
+    "openTime": "Abre",
+    "closeTime": "Cierra",
+    "requiresApproval": "Requiere aprobación",
+    "isActive": "Disponible"
+  }
+}

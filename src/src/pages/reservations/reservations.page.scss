@@ -1,0 +1,46 @@
+.reservations {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
+
+  &__title {
+    margin-bottom: 8px;
+    font-size: 22px;
+    color: var(--color-text);
+  }
+
+  &__area-name {
+    font-size: 17px;
+  }
+
+  &__status {
+    min-width: 180px;
+  }
+
+  &__muted {
+    color: var(--color-text-muted);
+  }
+
+  &__field-error {
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--color-danger);
+  }
+
+  &__card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+}
+
+// Media queries
+@media (max-width: media-query(desktop)) {
+  .reservations {
+    padding: 12px;
+  }
+}

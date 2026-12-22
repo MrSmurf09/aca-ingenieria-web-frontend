@@ -1,0 +1,69 @@
+{
+  "title": "Reservations",
+  "tabs": {
+    "reservations": "Reservations",
+    "areas": "Common areas"
+  },
+  "create": "New reservation",
+  "empty": "No reservations",
+  "allStatuses": "All statuses",
+  "loadError": "Reservations could not be loaded",
+  "retry": "Retry",
+  "apartment": "Tower {{tower}}, apt {{number}}",
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "columns": {
+    "area": "Area",
+    "apartment": "Apartment",
+    "when": "When",
+    "status": "Status"
+  },
+  "actions": {
+    "approve": "Approve the booking of {{area}}",
+    "reject": "Reject the booking of {{area}}",
+    "cancel": "Cancel the booking of {{area}}"
+  },
+  "form": {
+    "title": "New reservation",
+    "apartment": "Apartment",
+    "area": "Area",
+    "choose": "Choose",
+    "needsApproval": "Needs approval",
+    "date": "Date",
+    "start": "From",
+    "end": "To",
+    "cancel": "Cancel",
+    "book": "Book",
+    "save": "Save",
+    "genericError": "The action could not be completed"
+  },
+  "areas": {
+    "create": "New area",
+    "empty": "No common areas yet",
+    "hours": "{{open}} to {{close}}",
+    "capacity": "Capacity: {{count}} people",
+    "approval": "With approval",
+    "direct": "Confirmed on booking",
+    "inactive": "Out of service",
+    "editOf": "Edit {{name}}",
+    "deleteOf": "Delete {{name}}",
+    "deleteTitle": "Delete area",
+    "deleteMessage": "{{name}} will be deleted",
+    "delete": "Delete"
+  },
+  "areaForm": {
+    "createTitle": "New area",
+    "editTitle": "Edit area",
+    "name": "Name",
+    "description": "Description",
+    "capacity": "Capacity",
+    "openTime": "Opens",
+    "closeTime": "Closes",
+    "requiresApproval": "Needs approval",
+    "isActive": "Available"
+  }
+}
