@@ -1,0 +1,50 @@
+{
+  "title": "My visits",
+  "gateTitle": "Visit control",
+  "search": "Search name, document or plate",
+  "create": "New visit",
+  "allStatuses": "All statuses",
+  "empty": "No visits",
+  "noResults": "No visit matches",
+  "loadError": "Visits could not be loaded",
+  "retry": "Retry",
+  "today": "Today",
+  "apartment": "Tower {{tower}}, apt {{number}}",
+  "entered": "In {{time}}",
+  "exited": "out {{time}}",
+  "status": {
+    "expected": "Expected",
+    "inside": "Inside",
+    "left": "Left",
+    "cancelled": "Cancelled"
+  },
+  "columns": {
+    "visitor": "Visitor",
+    "apartment": "Apartment",
+    "date": "Date",
+    "status": "Status"
+  },
+  "actions": {
+    "checkIn": "Entry",
+    "checkOut": "Exit",
+    "checkInOf": "Register entry of {{name}}",
+    "checkOutOf": "Register exit of {{name}}",
+    "editOf": "Edit the visit of {{name}}",
+    "cancelOf": "Cancel the visit of {{name}}"
+  },
+  "form": {
+    "createTitle": "New visit",
+    "editTitle": "Edit visit",
+    "apartment": "Apartment",
+    "apartmentPlaceholder": "Choose apartment",
+    "visitorName": "Visitor name",
+    "visitorDocument": "Document",
+    "vehiclePlate": "Plate (optional)",
+    "visitDate": "Visit date",
+    "required": "Required field",
+    "tooLong": "Too long",
+    "cancel": "Cancel",
+    "save": "Save",
+    "genericError": "The action could not be completed"
+  }
+}

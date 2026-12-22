@@ -1,0 +1,50 @@
+{
+  "title": "Mis visitas",
+  "gateTitle": "Control de visitas",
+  "search": "Buscar nombre, documento o placa",
+  "create": "Nueva visita",
+  "allStatuses": "Todos los estados",
+  "empty": "No hay visitas",
+  "noResults": "Ninguna visita coincide",
+  "loadError": "No se pudieron cargar las visitas",
+  "retry": "Reintentar",
+  "today": "Hoy",
+  "apartment": "Torre {{tower}}, apto {{number}}",
+  "entered": "Entró {{time}}",
+  "exited": "salió {{time}}",
+  "status": {
+    "expected": "Anunciada",
+    "inside": "Dentro",
+    "left": "Salió",
+    "cancelled": "Cancelada"
+  },
+  "columns": {
+    "visitor": "Visitante",
+    "apartment": "Apartamento",
+    "date": "Fecha",
+    "status": "Estado"
+  },
+  "actions": {
+    "checkIn": "Ingreso",
+    "checkOut": "Salida",
+    "checkInOf": "Registrar ingreso de {{name}}",
+    "checkOutOf": "Registrar salida de {{name}}",
+    "editOf": "Editar la visita de {{name}}",
+    "cancelOf": "Cancelar la visita de {{name}}"
+  },
+  "form": {
+    "createTitle": "Nueva visita",
+    "editTitle": "Editar visita",
+    "apartment": "Apartamento",
+    "apartmentPlaceholder": "Elegir apartamento",
+    "visitorName": "Nombre del visitante",
+    "visitorDocument": "Documento",
+    "vehiclePlate": "Placa (opcional)",
+    "visitDate": "Fecha de la visita",
+    "required": "Campo obligatorio",
+    "tooLong": "Texto muy largo",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "genericError": "No se pudo completar la acción"
+  }
+}
