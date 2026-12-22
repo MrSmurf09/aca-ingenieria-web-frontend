@@ -8,6 +8,7 @@ import {
   listCommonAreasService,
   listReservationsService,
   removeCommonAreaService,
+  removeReservationService,
   saveCommonAreaService,
 } from './reservations.service';
 
@@ -54,6 +55,8 @@ export const useSaveCommonAreaMutation = () =>
   );
 
 export const useRemoveCommonAreaMutation = () => useReservationMutation(removeCommonAreaService);
+
+export const useRemoveReservationMutation = () => useReservationMutation(removeReservationService);
 
 export const useCreateReservationMutation = () =>
   useReservationMutation(async (body: ReservationBodyDto) => createReservationService(body));

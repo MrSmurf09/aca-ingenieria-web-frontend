@@ -36,6 +36,8 @@ import type { TableColumnsType } from 'antd';
 // Same breakpoint as the SCSS `media-query(desktop)`: at and below it the table becomes cards.
 const COMPACT_MAX_WIDTH = 1024;
 const PAGE_SIZE = 10;
+// Fewer than a page: with few records a full page of placeholders makes the screen jump when the data arrives.
+const SKELETON_ROWS = 6;
 const SEARCH_DEBOUNCE_MS = 300;
 const NO_FILTERS = [] as const;
 
@@ -119,7 +121,14 @@ export const ApartmentsPage = () => {
 
   const renderContent = () => {
     if (isLoading) {
-      return <SkeletonComponent variant={isCompact ? 'cards' : 'table'} rows={PAGE_SIZE} />;
+      return (
+        <SkeletonComponent
+          variant={isCompact ? 'cards' : 'table'}
+          rows={SKELETON_ROWS}
+          columns={['text', 'narrow', 'stack', 'action']}
+          cardActions
+        />
+      );
     }
     if (isError) {
       return (

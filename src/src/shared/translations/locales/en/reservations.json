@@ -25,7 +25,8 @@
   "actions": {
     "approve": "Approve the booking of {{area}}",
     "reject": "Reject the booking of {{area}}",
-    "cancel": "Cancel the booking of {{area}}"
+    "cancel": "Cancel the booking of {{area}}",
+    "remove": "Delete the {{area}} reservation"
   },
   "form": {
     "title": "New reservation",
@@ -39,7 +40,11 @@
     "cancel": "Cancel",
     "book": "Book",
     "save": "Save",
-    "genericError": "The action could not be completed"
+    "genericError": "The action could not be completed",
+    "required": "Required field",
+    "tooLong": "Text too long",
+    "endAfterStart": "The end time must be after the start time",
+    "outsideHours": "Must be between {{open}} and {{close}}"
   },
   "areas": {
     "create": "New area",
@@ -64,6 +69,28 @@
     "openTime": "Opens",
     "closeTime": "Closes",
     "requiresApproval": "Needs approval",
-    "isActive": "Available"
+    "isActive": "Available",
+    "capacityRange": "Enter a whole capacity between 1 and 1000",
+    "closeAfterOpen": "The closing time must be after the opening time"
+  },
+  "toast": {
+    "created": "Reservation created",
+    "approved": "Reservation approved",
+    "rejected": "Reservation rejected",
+    "cancelled": "Reservation cancelled",
+    "removed": "Reservation deleted",
+    "areaSaved": "Area saved",
+    "areaRemoved": "Area deleted"
+  },
+  "confirm": {
+    "cancelTitle": "Cancel reservation",
+    "cancelMessage": "The {{area}} reservation will be cancelled. This cannot be undone.",
+    "cancelYes": "Cancel reservation",
+    "rejectTitle": "Reject reservation",
+    "rejectMessage": "The {{area}} reservation of apartment {{tower}}-{{number}} will be rejected.",
+    "rejectYes": "Reject",
+    "removeTitle": "Delete reservation",
+    "removeMessage": "The {{area}} reservation will be removed from the history.",
+    "removeYes": "Delete"
   }
 }

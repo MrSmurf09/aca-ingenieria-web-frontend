@@ -34,6 +34,10 @@ export async function removeCommonAreaService(id: number) {
   return unwrap(await HttpInfrastructure.delete<boolean>({ url: `/common-area/${id}` }));
 }
 
+export async function removeReservationService(id: number) {
+  return unwrap(await HttpInfrastructure.delete<boolean>({ url: `/reservation/${id}` }));
+}
+
 export async function listReservationsService(
   page: number,
   limit: number,

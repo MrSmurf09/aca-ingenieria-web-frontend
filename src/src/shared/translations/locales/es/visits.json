@@ -30,7 +30,8 @@
     "checkInOf": "Registrar ingreso de {{name}}",
     "checkOutOf": "Registrar salida de {{name}}",
     "editOf": "Editar la visita de {{name}}",
-    "cancelOf": "Cancelar la visita de {{name}}"
+    "cancelOf": "Cancelar la visita de {{name}}",
+    "removeOf": "Eliminar la visita de {{name}}"
   },
   "form": {
     "createTitle": "Nueva visita",
@@ -46,5 +47,21 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "genericError": "No se pudo completar la acción"
+  },
+  "toast": {
+    "created": "Visita anunciada",
+    "updated": "Visita actualizada",
+    "cancelled": "Visita cancelada",
+    "checkedIn": "Ingreso registrado",
+    "checkedOut": "Salida registrada",
+    "removed": "Visita eliminada"
+  },
+  "confirm": {
+    "cancelTitle": "Cancelar visita",
+    "cancelMessage": "Se cancelará la visita de {{name}}. Esta acción no se puede deshacer.",
+    "cancelYes": "Cancelar visita",
+    "removeTitle": "Eliminar visita",
+    "removeMessage": "Se eliminará la visita de {{name}} del historial.",
+    "removeYes": "Eliminar"
   }
 }

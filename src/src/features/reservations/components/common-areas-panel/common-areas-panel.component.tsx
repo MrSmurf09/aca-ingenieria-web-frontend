@@ -1,16 +1,24 @@
 // Components
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { ConfirmModalComponent } from '@shared/ui/confirm-modal/confirm-modal.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.component';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
+import { InputNumberComponent } from '@shared/ui/inputs/input-number/input-number.component';
+import { InputTextAreaComponent } from '@shared/ui/inputs/input-textarea/input-textarea.component';
 import { ModalComponent } from '@shared/ui/modal/modal.component';
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
 import { SwitchComponent } from '@shared/ui/switch/switch.component';
 import { TagComponent } from '@shared/ui/tag/tag.component';
 
+// Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
+
 // Libraries
 import { useState } from 'react';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { FiEdit2, FiPlus, FiTrash2 } from 'react-icons/fi';
+import * as yup from 'yup';
 
 // Api
 import {
@@ -20,56 +28,79 @@ import {
 } from '../../api/reservations.queries';
 
 // Types
-import type { CommonAreaBodyDto, CommonAreaDto } from '../../types';
+import type { CommonAreaDto } from '../../types';
 
-const EMPTY: CommonAreaBodyDto = {
-  name: '',
-  description: '',
-  capacity: 10,
-  openTime: '08:00',
-  closeTime: '20:00',
-  requiresApproval: true,
-  isActive: true,
-};
+// Same limits as the API.
+const NAME_MAX = 80;
+const DESCRIPTION_MAX = 300;
+const CAPACITY_MAX = 1000;
 
 const AreaForm = ({ area, onClose }: { area: CommonAreaDto | null; onClose: () => void }) => {
   const [t] = useTranslation('reservations');
   const save = useSaveCommonAreaMutation();
-  const [values, setValues] = useState<CommonAreaBodyDto>(() => {
-    if (!area) return EMPTY;
-    const { name, description, capacity, openTime, closeTime, requiresApproval, isActive } = area;
-    return { name, description, capacity, openTime, closeTime, requiresApproval, isActive };
-  });
+  const notify = useNotify();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const set = <K extends keyof CommonAreaBodyDto>(key: K, value: CommonAreaBodyDto[K]) =>
-    setValues((current) => ({ ...current, [key]: value }));
-  const isComplete = values.name.trim() !== '' && values.capacity > 0;
 
-  const submit = async (event: { preventDefault: () => void }) => {
-    event.preventDefault();
-    if (!isComplete) return;
-    setErrorMessage(null);
-    try {
-      await save.mutateAsync({
-        id: area?.id ?? null,
-        body: { ...values, name: values.name.trim() },
-      });
-      onClose();
-    } catch (error) {
-      setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
-    }
-  };
+  const formik = useFormik({
+    initialValues: {
+      name: area?.name ?? '',
+      description: area?.description ?? '',
+      capacity: area?.capacity ?? (null as number | null),
+      openTime: area?.openTime ?? '08:00',
+      closeTime: area?.closeTime ?? '20:00',
+      requiresApproval: area?.requiresApproval ?? true,
+      isActive: area?.isActive ?? true,
+    },
+    validationSchema: yup.object({
+      name: yup.string().trim().required(t('form.required')).max(NAME_MAX, t('form.tooLong')),
+      description: yup.string().max(DESCRIPTION_MAX, t('form.tooLong')),
+      capacity: yup
+        .number()
+        .typeError(t('form.required'))
+        .required(t('form.required'))
+        .integer(t('areaForm.capacityRange'))
+        .min(1, t('areaForm.capacityRange'))
+        .max(CAPACITY_MAX, t('areaForm.capacityRange')),
+      openTime: yup.string().required(t('form.required')),
+      closeTime: yup
+        .string()
+        .required(t('form.required'))
+        .test('after', t('areaForm.closeAfterOpen'), function after(value) {
+          const open = this.parent.openTime as string;
+          return !value || !open || value > open;
+        }),
+    }),
+    onSubmit: async ({ capacity, name, ...values }) => {
+      setErrorMessage(null);
+      try {
+        await save.mutateAsync({
+          id: area?.id ?? null,
+          body: { ...values, name: name.trim(), capacity: capacity! },
+        });
+        notify.success(t('toast.areaSaved'));
+        onClose();
+      } catch (error) {
+        setErrorMessage(errorText(error, t('form.genericError')));
+      }
+    },
+  });
+  const { values, errors, touched, setFieldValue, setFieldTouched } = formik;
+  const errorOf = (field: 'name' | 'description' | 'capacity' | 'openTime' | 'closeTime') =>
+    touched[field] && errors[field] ? errors[field] : undefined;
 
-  const field = (key: 'name' | 'description' | 'openTime' | 'closeTime', type = 'text') => (
+  const timeField = (key: 'openTime' | 'closeTime') => (
     <label className="flex flex-col gap-1.5" htmlFor={`area-${key}`}>
       <span className="font-semibold">{t(`areaForm.${key}`)}</span>
       <InputMainComponent
         id={`area-${key}`}
-        type={type}
+        type="time"
         height="md"
         value={values[key]}
-        onChange={(event) => set(key, event.target.value)}
+        status={errorOf(key) ? 'error' : ''}
+        onChange={(event) => setFieldValue(key, event.target.value)}
+        onBlur={() => setFieldTouched(key, true)}
       />
+      <span className="reservations__field-error">{errorOf(key)}</span>
     </label>
   );
 
@@ -80,25 +111,54 @@ const AreaForm = ({ area, onClose }: { area: CommonAreaDto | null; onClose: () =
       width={460}
       title={t(area ? 'areaForm.editTitle' : 'areaForm.createTitle')}
       footer={null}
-      onCancel={onClose}
+      onCancel={() => !save.isPending && onClose()}
     >
-      <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
-        {field('name')}
-        {field('description')}
+      <form className="flex flex-col gap-2" onSubmit={formik.handleSubmit} noValidate>
+        <label className="flex flex-col gap-1.5" htmlFor="area-name">
+          <span className="font-semibold">{t('areaForm.name')}</span>
+          <InputMainComponent
+            id="area-name"
+            height="md"
+            maxLength={NAME_MAX}
+            showCount
+            value={values.name}
+            status={errorOf('name') ? 'error' : ''}
+            onChange={(event) => setFieldValue('name', event.target.value)}
+            onBlur={() => setFieldTouched('name', true)}
+          />
+          <span className="reservations__field-error">{errorOf('name')}</span>
+        </label>
+        <label className="flex flex-col gap-1.5" htmlFor="area-description">
+          <span className="font-semibold">{t('areaForm.description')}</span>
+          <InputTextAreaComponent
+            id="area-description"
+            rows={3}
+            maxLength={DESCRIPTION_MAX}
+            showCount
+            value={values.description}
+            status={errorOf('description') ? 'error' : ''}
+            onChange={(event) => setFieldValue('description', event.target.value)}
+            onBlur={() => setFieldTouched('description', true)}
+          />
+          <span className="reservations__field-error">{errorOf('description')}</span>
+        </label>
         <label className="flex flex-col gap-1.5" htmlFor="area-capacity">
           <span className="font-semibold">{t('areaForm.capacity')}</span>
-          <InputMainComponent
+          <InputNumberComponent
             id="area-capacity"
-            type="number"
+            className="!w-full"
             min={1}
-            height="md"
-            value={values.capacity || ''}
-            onChange={(event) => set('capacity', Number(event.target.value))}
+            max={CAPACITY_MAX}
+            value={values.capacity}
+            status={errorOf('capacity') ? 'error' : ''}
+            onChange={(value) => setFieldValue('capacity', value)}
+            onBlur={() => setFieldTouched('capacity', true)}
           />
+          <span className="reservations__field-error">{errorOf('capacity')}</span>
         </label>
         <div className="grid grid-cols-2 gap-3">
-          {field('openTime', 'time')}
-          {field('closeTime', 'time')}
+          {timeField('openTime')}
+          {timeField('closeTime')}
         </div>
         {(['requiresApproval', 'isActive'] as const).map((key) => (
           <div className="flex items-center justify-between gap-3" key={key}>
@@ -106,7 +166,7 @@ const AreaForm = ({ area, onClose }: { area: CommonAreaDto | null; onClose: () =
             <SwitchComponent
               aria-label={t(`areaForm.${key}`)}
               checked={values[key]}
-              onChange={(checked) => set(key, checked)}
+              onChange={(checked) => setFieldValue(key, checked)}
             />
           </div>
         ))}
@@ -115,16 +175,11 @@ const AreaForm = ({ area, onClose }: { area: CommonAreaDto | null; onClose: () =
             {errorMessage}
           </p>
         )}
-        <div className="flex justify-end gap-3">
+        <div className="mt-3 flex justify-end gap-3">
           <ButtonComponent color="primary" variant="outlined" onClick={onClose}>
             {t('form.cancel')}
           </ButtonComponent>
-          <ButtonComponent
-            type="primary"
-            htmlType="submit"
-            disabled={!isComplete}
-            loading={save.isPending}
-          >
+          <ButtonComponent type="primary" htmlType="submit" loading={save.isPending}>
             {t('form.save')}
           </ButtonComponent>
         </div>
@@ -137,6 +192,7 @@ export const CommonAreasPanel = ({ can }: { can: (action: string) => boolean }) 
   const [t] = useTranslation('reservations');
   const { data: areas = [], isLoading } = useCommonAreasQuery();
   const remove = useRemoveCommonAreaMutation();
+  const notify = useNotify();
   // `undefined` keeps the form closed; `null` opens it empty.
   const [editing, setEditing] = useState<CommonAreaDto | null | undefined>(undefined);
   const [removing, setRemoving] = useState<CommonAreaDto | null>(null);
@@ -146,9 +202,10 @@ export const CommonAreasPanel = ({ can }: { can: (action: string) => boolean }) 
     setErrorMessage(null);
     try {
       await remove.mutateAsync(removing!.id);
+      notify.success(t('toast.areaRemoved'));
       setRemoving(null);
     } catch (error) {
-      setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
+      setErrorMessage(errorText(error, t('form.genericError')));
     }
   };
 
@@ -207,36 +264,15 @@ export const CommonAreasPanel = ({ can }: { can: (action: string) => boolean }) 
       </ul>
       {editing !== undefined && <AreaForm area={editing} onClose={() => setEditing(undefined)} />}
       {removing && (
-        <ModalComponent
-          centered
-          open
-          width={420}
+        <ConfirmModalComponent
           title={t('areas.deleteTitle')}
-          footer={null}
+          message={t('areas.deleteMessage', { name: removing.name })}
+          confirmLabel={t('areas.delete')}
+          loading={remove.isPending}
+          errorMessage={errorMessage}
+          onConfirm={() => void confirmRemove()}
           onCancel={() => setRemoving(null)}
-        >
-          <div className="flex flex-col gap-4">
-            <p>{t('areas.deleteMessage', { name: removing.name })}</p>
-            {errorMessage && (
-              <p className="reservations__field-error" role="alert">
-                {errorMessage}
-              </p>
-            )}
-            <div className="flex justify-end gap-3">
-              <ButtonComponent color="primary" variant="outlined" onClick={() => setRemoving(null)}>
-                {t('form.cancel')}
-              </ButtonComponent>
-              <ButtonComponent
-                danger
-                type="primary"
-                loading={remove.isPending}
-                onClick={() => void confirmRemove()}
-              >
-                {t('areas.delete')}
-              </ButtonComponent>
-            </div>
-          </div>
-        </ModalComponent>
+        />
       )}
     </div>
   );

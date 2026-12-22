@@ -12,6 +12,9 @@ import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import * as yup from 'yup';
 
+// Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
+
 // Features
 import { useApartmentsQuery } from '@features/apartments';
 
@@ -30,6 +33,8 @@ interface VisitFormModalProps {
 }
 
 const DAY_FORMAT = 'YYYY-MM-DD';
+// Same limits as the API.
+const FIELD_MAX = { visitorName: 120, visitorDocument: 30, vehiclePlate: 10 } as const;
 
 // Mounted only for accounts that may list apartments.
 const ApartmentSelect = ({
@@ -63,6 +68,7 @@ const ApartmentSelect = ({
 export const VisitFormModal = ({ visit, choosesApartment, onClose }: VisitFormModalProps) => {
   const [t] = useTranslation('visits');
   const save = useSaveVisitMutation();
+  const notify = useNotify();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const picksApartment = choosesApartment && visit === null;
 
@@ -76,9 +82,9 @@ export const VisitFormModal = ({ visit, choosesApartment, onClose }: VisitFormMo
       apartmentId: null as number | null,
     },
     validationSchema: yup.object({
-      visitorName: required().max(120, t('form.tooLong')),
-      visitorDocument: required().max(30, t('form.tooLong')),
-      vehiclePlate: yup.string().max(10, t('form.tooLong')),
+      visitorName: required().max(FIELD_MAX.visitorName, t('form.tooLong')),
+      visitorDocument: required().max(FIELD_MAX.visitorDocument, t('form.tooLong')),
+      vehiclePlate: yup.string().max(FIELD_MAX.vehiclePlate, t('form.tooLong')),
       visitDate: required(),
       apartmentId: picksApartment
         ? yup.number().nullable().required(t('form.required'))
@@ -95,9 +101,10 @@ export const VisitFormModal = ({ visit, choosesApartment, onClose }: VisitFormMo
             ...(apartmentId !== null && { apartmentId }),
           },
         });
+        notify.success(t(visit ? 'toast.updated' : 'toast.created'));
         onClose();
       } catch (error) {
-        setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
+        setErrorMessage(errorText(error, t('form.genericError')));
       }
     },
   });
@@ -132,6 +139,8 @@ export const VisitFormModal = ({ visit, choosesApartment, onClose }: VisitFormMo
             <InputMainComponent
               id={`visit-${field}`}
               height="md"
+              maxLength={FIELD_MAX[field]}
+              showCount
               value={values[field]}
               status={errorOf(field) ? 'error' : ''}
               onChange={(event) => setFieldValue(field, event.target.value)}
@@ -159,7 +168,7 @@ export const VisitFormModal = ({ visit, choosesApartment, onClose }: VisitFormMo
             {errorMessage}
           </p>
         )}
-        <div className="flex justify-end gap-3">
+        <div className="mt-3 flex justify-end gap-3">
           <ButtonComponent color="primary" variant="outlined" onClick={onClose}>
             {t('form.cancel')}
           </ButtonComponent>

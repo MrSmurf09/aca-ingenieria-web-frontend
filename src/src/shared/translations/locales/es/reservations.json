@@ -25,7 +25,8 @@
   "actions": {
     "approve": "Aprobar la reserva de {{area}}",
     "reject": "Rechazar la reserva de {{area}}",
-    "cancel": "Cancelar la reserva de {{area}}"
+    "cancel": "Cancelar la reserva de {{area}}",
+    "remove": "Eliminar la reserva de {{area}}"
   },
   "form": {
     "title": "Nueva reserva",
@@ -39,7 +40,11 @@
     "cancel": "Cancelar",
     "book": "Reservar",
     "save": "Guardar",
-    "genericError": "No se pudo completar la acción"
+    "genericError": "No se pudo completar la acción",
+    "required": "Campo obligatorio",
+    "tooLong": "Texto muy largo",
+    "endAfterStart": "La hora final debe ser posterior a la inicial",
+    "outsideHours": "Debe estar entre {{open}} y {{close}}"
   },
   "areas": {
     "create": "Nueva zona",
@@ -64,6 +69,28 @@
     "openTime": "Abre",
     "closeTime": "Cierra",
     "requiresApproval": "Requiere aprobación",
-    "isActive": "Disponible"
+    "isActive": "Disponible",
+    "capacityRange": "Escribe un aforo entero entre 1 y 1000",
+    "closeAfterOpen": "La hora de cierre debe ser posterior a la de apertura"
+  },
+  "toast": {
+    "created": "Reserva creada",
+    "approved": "Reserva aprobada",
+    "rejected": "Reserva rechazada",
+    "cancelled": "Reserva cancelada",
+    "removed": "Reserva eliminada",
+    "areaSaved": "Zona guardada",
+    "areaRemoved": "Zona eliminada"
+  },
+  "confirm": {
+    "cancelTitle": "Cancelar reserva",
+    "cancelMessage": "Se cancelará la reserva de {{area}}. Esta acción no se puede deshacer.",
+    "cancelYes": "Cancelar reserva",
+    "rejectTitle": "Rechazar reserva",
+    "rejectMessage": "Se rechazará la reserva de {{area}} del apartamento {{tower}}-{{number}}.",
+    "rejectYes": "Rechazar",
+    "removeTitle": "Eliminar reserva",
+    "removeMessage": "Se eliminará la reserva de {{area}} del historial.",
+    "removeYes": "Eliminar"
   }
 }

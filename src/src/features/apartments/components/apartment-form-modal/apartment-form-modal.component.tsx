@@ -10,6 +10,9 @@ import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 
+// Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
+
 // Api
 import { useSaveApartmentMutation } from '../../api/apartments.queries';
 
@@ -22,9 +25,13 @@ interface ApartmentFormModalProps {
   onClose: () => void;
 }
 
+// Same limits as the API.
+const FIELD_MAX = { tower: 20, number: 10 } as const;
+
 export const ApartmentFormModal = ({ apartment, onClose }: ApartmentFormModalProps) => {
   const [t] = useTranslation('apartments');
   const save = useSaveApartmentMutation();
+  const notify = useNotify();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const formik = useFormik({
@@ -34,14 +41,23 @@ export const ApartmentFormModal = ({ apartment, onClose }: ApartmentFormModalPro
       floor: apartment?.floor ?? (null as number | null),
     },
     validationSchema: yup.object({
-      tower: yup.string().trim().required(t('form.required')).max(20, t('form.tooLong')),
-      number: yup.string().trim().required(t('form.required')).max(10, t('form.tooLong')),
+      tower: yup
+        .string()
+        .trim()
+        .required(t('form.required'))
+        .max(FIELD_MAX.tower, t('form.tooLong')),
+      number: yup
+        .string()
+        .trim()
+        .required(t('form.required'))
+        .max(FIELD_MAX.number, t('form.tooLong')),
       floor: yup
         .number()
         .typeError(t('form.required'))
         .required(t('form.required'))
-        .min(0)
-        .max(200),
+        .integer(t('form.floorRange'))
+        .min(0, t('form.floorRange'))
+        .max(200, t('form.floorRange')),
     }),
     onSubmit: async ({ tower, number, floor }) => {
       setErrorMessage(null);
@@ -55,9 +71,10 @@ export const ApartmentFormModal = ({ apartment, onClose }: ApartmentFormModalPro
             isActive: apartment?.isActive ?? true,
           },
         });
+        notify.success(t(apartment ? 'toast.updated' : 'toast.created'));
         onClose();
       } catch (error) {
-        setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
+        setErrorMessage(errorText(error, t('form.genericError')));
       }
     },
   });
@@ -81,6 +98,8 @@ export const ApartmentFormModal = ({ apartment, onClose }: ApartmentFormModalPro
             <InputMainComponent
               id={`apartment-${field}`}
               height="md"
+              maxLength={FIELD_MAX[field]}
+              showCount
               value={values[field]}
               status={errorOf(field) ? 'error' : ''}
               onChange={(event) => setFieldValue(field, event.target.value)}
@@ -108,7 +127,7 @@ export const ApartmentFormModal = ({ apartment, onClose }: ApartmentFormModalPro
             {errorMessage}
           </p>
         )}
-        <div className="flex justify-end gap-3">
+        <div className="mt-3 flex justify-end gap-3">
           <ButtonComponent color="primary" variant="outlined" onClick={onClose}>
             {t('form.cancel')}
           </ButtonComponent>

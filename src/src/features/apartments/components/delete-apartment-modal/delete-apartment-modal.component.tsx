@@ -1,10 +1,12 @@
 // Components
-import { ButtonComponent } from '@shared/ui/button/button.component';
-import { ModalComponent } from '@shared/ui/modal/modal.component';
+import { ConfirmModalComponent } from '@shared/ui/confirm-modal/confirm-modal.component';
 
 // Libraries
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+// Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
 
 // Api
 import { useRemoveApartmentMutation } from '../../api/apartments.queries';
@@ -20,48 +22,29 @@ interface DeleteApartmentModalProps {
 export const DeleteApartmentModal = ({ apartment, onClose }: DeleteApartmentModalProps) => {
   const [t] = useTranslation('apartments');
   const remove = useRemoveApartmentMutation();
+  const notify = useNotify();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const confirm = async () => {
     setErrorMessage(null);
     try {
       await remove.mutateAsync(apartment.id);
+      notify.success(t('toast.removed'));
       onClose();
     } catch (error) {
-      setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
+      setErrorMessage(errorText(error, t('form.genericError')));
     }
   };
 
   return (
-    <ModalComponent
-      centered
-      open
-      width={420}
+    <ConfirmModalComponent
       title={t('delete.title')}
-      footer={null}
+      message={t('delete.message', { tower: apartment.tower, number: apartment.number })}
+      confirmLabel={t('delete.confirm')}
+      loading={remove.isPending}
+      errorMessage={errorMessage}
+      onConfirm={() => void confirm()}
       onCancel={onClose}
-    >
-      <div className="flex flex-col gap-4">
-        <p>{t('delete.message', { tower: apartment.tower, number: apartment.number })}</p>
-        {errorMessage && (
-          <p className="apartments__field-error" role="alert">
-            {errorMessage}
-          </p>
-        )}
-        <div className="flex justify-end gap-3">
-          <ButtonComponent color="primary" variant="outlined" onClick={onClose}>
-            {t('form.cancel')}
-          </ButtonComponent>
-          <ButtonComponent
-            danger
-            type="primary"
-            loading={remove.isPending}
-            onClick={() => void confirm()}
-          >
-            {t('delete.confirm')}
-          </ButtonComponent>
-        </div>
-      </div>
-    </ModalComponent>
+    />
   );
 };

@@ -1,5 +1,6 @@
 // Components
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { ConfirmModalComponent } from '@shared/ui/confirm-modal/confirm-modal.component';
 import { ModalComponent } from '@shared/ui/modal/modal.component';
 import { SelectMainComponent } from '@shared/ui/select/select-main/select-main.component';
 
@@ -7,6 +8,9 @@ import { SelectMainComponent } from '@shared/ui/select/select-main/select-main.c
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiTrash2 } from 'react-icons/fi';
+
+// Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
 
 // Api
 import {
@@ -16,7 +20,7 @@ import {
 } from '../../api/apartments.queries';
 
 // Types
-import type { ApartmentDto, ResidentRelation } from '../../types';
+import type { ApartmentDto, ResidentDto, ResidentRelation } from '../../types';
 
 interface ResidentsModalProps {
   apartment: ApartmentDto;
@@ -30,6 +34,10 @@ export const ResidentsModal = ({ apartment, onClose }: ResidentsModalProps) => {
   const unassign = useUnassignResidentMutation();
   const [userId, setUserId] = useState<number | null>(null);
   const [relation, setRelation] = useState<ResidentRelation>('owner');
+  // Shown after pressing Add without choosing a user; cleared as soon as one is chosen.
+  const [missingUser, setMissingUser] = useState(false);
+  const notify = useNotify();
+  const [removing, setRemoving] = useState<ResidentDto | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const run = async (action: () => Promise<unknown>) => {
@@ -37,7 +45,7 @@ export const ResidentsModal = ({ apartment, onClose }: ResidentsModalProps) => {
     try {
       await action();
     } catch (error) {
-      setErrorMessage((error as { message?: string }).message ?? t('form.genericError'));
+      setErrorMessage(errorText(error, t('form.genericError')));
     }
   };
 
@@ -68,25 +76,35 @@ export const ResidentsModal = ({ apartment, onClose }: ResidentsModalProps) => {
                   variant="outlined"
                   icon={<FiTrash2 />}
                   aria-label={t('residents.remove', { name: resident.name })}
-                  onClick={() =>
-                    void run(() =>
-                      unassign.mutateAsync({ id: apartment.id, userId: resident.userId })
-                    )
-                  }
+                  onClick={() => {
+                    setErrorMessage(null);
+                    setRemoving(resident);
+                  }}
                 />
               </li>
             ))}
           </ul>
         )}
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <SelectMainComponent
-            className="flex-1"
-            aria-label={t('residents.user')}
-            placeholder={t('residents.user')}
-            value={userId}
-            options={available.map((user) => ({ label: user.name, value: user.id }))}
-            onChange={(value: number) => setUserId(value)}
-          />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+          <div className="flex flex-1 flex-col gap-1.5">
+            <SelectMainComponent
+              aria-label={t('residents.user')}
+              placeholder={t('residents.user')}
+              status={missingUser ? 'error' : ''}
+              value={userId}
+              options={available.map((user) => ({ label: user.name, value: user.id }))}
+              onChange={(value: number) => {
+                setUserId(value);
+                setMissingUser(false);
+              }}
+            />
+            <span className="apartments__field-error" role={missingUser ? 'alert' : undefined}>
+              {missingUser && t('residents.userRequired')}
+              {!missingUser && available.length === 0 && (
+                <span className="apartments__muted">{t('residents.noneAvailable')}</span>
+              )}
+            </span>
+          </div>
           <SelectMainComponent
             aria-label={t('residents.relation')}
             value={relation}
@@ -98,14 +116,18 @@ export const ResidentsModal = ({ apartment, onClose }: ResidentsModalProps) => {
           />
           <ButtonComponent
             type="primary"
-            disabled={userId === null}
             loading={assign.isPending}
-            onClick={() =>
+            onClick={() => {
+              if (userId === null) {
+                setMissingUser(true);
+                return;
+              }
               void run(async () => {
-                await assign.mutateAsync({ id: apartment.id, userId: userId!, relation });
+                await assign.mutateAsync({ id: apartment.id, userId, relation });
+                notify.success(t('toast.residentAdded'));
                 setUserId(null);
-              })
-            }
+              });
+            }}
           >
             {t('residents.add')}
           </ButtonComponent>
@@ -116,6 +138,23 @@ export const ResidentsModal = ({ apartment, onClose }: ResidentsModalProps) => {
           </p>
         )}
       </div>
+      {removing && (
+        <ConfirmModalComponent
+          title={t('residents.removeTitle')}
+          message={t('residents.removeMessage', { name: removing.name })}
+          confirmLabel={t('residents.removeYes')}
+          loading={unassign.isPending}
+          errorMessage={errorMessage}
+          onConfirm={() =>
+            void run(async () => {
+              await unassign.mutateAsync({ id: apartment.id, userId: removing.userId });
+              notify.success(t('toast.residentRemoved'));
+              setRemoving(null);
+            })
+          }
+          onCancel={() => setRemoving(null)}
+        />
+      )}
     </ModalComponent>
   );
 };

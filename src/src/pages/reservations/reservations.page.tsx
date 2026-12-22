@@ -1,5 +1,6 @@
 // Components
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { ConfirmModalComponent } from '@shared/ui/confirm-modal/confirm-modal.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.component';
 import { PageCardComponent } from '@shared/ui/page-card/page-card.component';
 import { PaginationComponent } from '@shared/ui/pagination/pagination.component';
@@ -10,13 +11,14 @@ import { TabsComponent } from '@shared/ui/tabs/tabs.component';
 import { TagComponent } from '@shared/ui/tag/tag.component';
 
 // Hooks
+import { errorText, useNotify } from '@app/store/notify.hooks';
 import { useDimensions } from '@shared/lib/hooks/dimensions.hooks';
 import { useListQueryParams } from '@shared/lib/hooks/list-query-params.hooks';
 
 // Libraries
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiCheck, FiPlus, FiSlash, FiX } from 'react-icons/fi';
+import { FiCheck, FiPlus, FiSlash, FiTrash2, FiX } from 'react-icons/fi';
 import dayjs from 'dayjs';
 
 // Features
@@ -25,6 +27,7 @@ import {
   CommonAreasPanel,
   RESERVATION_STATUSES,
   ReservationFormModal,
+  useRemoveReservationMutation,
   useReservationActionMutation,
   useReservationsQuery,
 } from '@features/reservations';
@@ -39,6 +42,8 @@ import type { TableColumnsType } from 'antd';
 // Same breakpoint as the SCSS `media-query(desktop)`: at and below it the table becomes cards.
 const COMPACT_MAX_WIDTH = 1024;
 const PAGE_SIZE = 10;
+// Fewer than a page: with few records a full page of placeholders makes the screen jump when the data arrives.
+const SKELETON_ROWS = 6;
 const FILTER_KEYS = ['status'] as const;
 const STATUS_VARIANT = {
   pending: 'warning',
@@ -60,6 +65,14 @@ export const ReservationsPage = () => {
   const manages = can('MANAGE');
   const [isBooking, setIsBooking] = useState(false);
   const action = useReservationActionMutation();
+  const remove = useRemoveReservationMutation();
+  const notify = useNotify();
+  // The reservation waiting for the person to confirm rejecting, cancelling or deleting it.
+  const [confirming, setConfirming] = useState<{
+    type: 'reject' | 'cancel' | 'remove';
+    reservation: ReservationDto;
+  } | null>(null);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
   const reservations = data?.items ?? [];
 
   const renderStatus = ({ status: value }: ReservationDto) => (
@@ -68,15 +81,48 @@ export const ReservationsPage = () => {
   const renderWhen = ({ date, startTime, endTime }: ReservationDto) =>
     `${dayjs(date).format('DD/MM/YYYY')}, ${startTime} a ${endTime}`;
 
+  const confirmRun = async () => {
+    if (!confirming) return;
+    const { type, reservation } = confirming;
+    setConfirmError(null);
+    try {
+      if (type === 'remove') await remove.mutateAsync(reservation.id);
+      else await action.mutateAsync({ id: reservation.id, action: type });
+      notify.success(
+        t(`toast.${type === 'reject' ? 'rejected' : type === 'cancel' ? 'cancelled' : 'removed'}`)
+      );
+      setConfirming(null);
+    } catch (error) {
+      setConfirmError(errorText(error, t('form.genericError')));
+    }
+  };
+
   const renderActions = (reservation: ReservationDto) => {
     const { id, commonAreaName: area, status: current } = reservation;
     const canDecide = manages && can('EDIT') && current === 'pending';
     const canCancel = can('EDIT') && (current === 'pending' || current === 'approved');
+    // Only finished ones can be cleared from the history.
+    const canRemove = can('DELETE') && (current === 'rejected' || current === 'cancelled');
     const options = [
       { key: 'approve', icon: <FiCheck />, show: canDecide },
       { key: 'reject', icon: <FiX />, show: canDecide },
       { key: 'cancel', icon: <FiSlash />, show: canCancel },
+      { key: 'remove', icon: <FiTrash2 />, show: canRemove },
     ] as const;
+    const onPress = (key: (typeof options)[number]['key']) => {
+      if (key === 'approve') {
+        action.mutate(
+          { id, action: 'approve' },
+          {
+            onSuccess: () => notify.success(t('toast.approved')),
+            onError: (error) => notify.error(errorText(error, t('form.genericError'))),
+          }
+        );
+        return;
+      }
+      setConfirmError(null);
+      setConfirming({ type: key, reservation });
+    };
     return (
       <div className="flex flex-wrap justify-end gap-2">
         {options
@@ -90,7 +136,7 @@ export const ReservationsPage = () => {
               loading={action.isPending && action.variables?.id === id}
               aria-label={t(`actions.${option.key}`, { area })}
               title={t(`actions.${option.key}`, { area })}
-              onClick={() => action.mutate({ id, action: option.key })}
+              onClick={() => onPress(option.key)}
             />
           ))}
       </div>
@@ -117,7 +163,15 @@ export const ReservationsPage = () => {
 
   const renderList = () => {
     if (isLoading) {
-      return <SkeletonComponent variant={isCompact ? 'cards' : 'table'} rows={PAGE_SIZE} />;
+      return (
+        <SkeletonComponent
+          variant={isCompact ? 'cards' : 'table'}
+          rows={SKELETON_ROWS}
+          columns={['text', 'text', 'stack', 'tag', 'action']}
+          cardBadge
+          cardActions
+        />
+      );
     }
     if (isError) {
       return (
@@ -197,11 +251,6 @@ export const ReservationsPage = () => {
           </ButtonComponent>
         )}
       </div>
-      {action.isError && (
-        <p className="reservations__field-error" role="alert">
-          {(action.error as { message?: string }).message ?? t('form.genericError')}
-        </p>
-      )}
       {renderList()}
     </div>
   );
@@ -225,6 +274,21 @@ export const ReservationsPage = () => {
           <div className="mt-4">{reservationsPanel}</div>
         )}
       </PageCardComponent>
+      {confirming && (
+        <ConfirmModalComponent
+          title={t(`confirm.${confirming.type}Title`)}
+          message={t(`confirm.${confirming.type}Message`, {
+            area: confirming.reservation.commonAreaName,
+            tower: confirming.reservation.tower,
+            number: confirming.reservation.number,
+          })}
+          confirmLabel={t(`confirm.${confirming.type}Yes`)}
+          loading={action.isPending || remove.isPending}
+          errorMessage={confirmError}
+          onConfirm={() => void confirmRun()}
+          onCancel={() => setConfirming(null)}
+        />
+      )}
       {isBooking && (
         <ReservationFormModal choosesApartment={manages} onClose={() => setIsBooking(false)} />
       )}

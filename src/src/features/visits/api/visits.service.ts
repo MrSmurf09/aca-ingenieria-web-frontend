@@ -37,6 +37,10 @@ export async function updateVisitService(id: number, body: VisitBodyDto) {
   return unwrap(await HttpInfrastructure.put<boolean>({ url: VisitsEndPoints.UPDATE(id), body }));
 }
 
+export async function removeVisitService(id: number) {
+  return unwrap(await HttpInfrastructure.delete<boolean>({ url: VisitsEndPoints.REMOVE(id) }));
+}
+
 export async function actOnVisitService(id: number, action: VisitAction) {
   return unwrap(
     await HttpInfrastructure.post<boolean>({ url: VisitsEndPoints.ACTION(id, action), body: {} })

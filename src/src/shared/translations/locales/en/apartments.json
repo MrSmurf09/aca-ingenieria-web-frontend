@@ -28,7 +28,8 @@
     "tooLong": "Too long",
     "cancel": "Cancel",
     "save": "Save",
-    "genericError": "The action could not be completed"
+    "genericError": "The action could not be completed",
+    "floorRange": "Enter a whole floor between 0 and 200"
   },
   "residents": {
     "title": "Tower {{tower}}, apt {{number}}",
@@ -38,11 +39,23 @@
     "owner": "Owner",
     "tenant": "Tenant",
     "add": "Add",
-    "remove": "Remove {{name}}"
+    "remove": "Remove {{name}}",
+    "userRequired": "Choose a user",
+    "noneAvailable": "There are no residents without an apartment",
+    "removeTitle": "Remove resident",
+    "removeMessage": "{{name}} will no longer belong to this apartment.",
+    "removeYes": "Remove"
   },
   "delete": {
     "title": "Delete apartment",
     "message": "Tower {{tower}}, apt {{number}} will be deleted",
     "confirm": "Delete"
+  },
+  "toast": {
+    "created": "Apartment created",
+    "updated": "Apartment updated",
+    "removed": "Apartment deleted",
+    "residentAdded": "Resident added",
+    "residentRemoved": "Resident removed"
   }
 }

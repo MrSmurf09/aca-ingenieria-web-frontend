@@ -4,6 +4,7 @@ import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.componen
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { PageCardComponent } from '@shared/ui/page-card/page-card.component';
 import { PaginationComponent } from '@shared/ui/pagination/pagination.component';
+import { ConfirmModalComponent } from '@shared/ui/confirm-modal/confirm-modal.component';
 import { SelectMainComponent } from '@shared/ui/select/select-main/select-main.component';
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
 import { TableComponent } from '@shared/ui/table/table.component';
@@ -13,11 +14,12 @@ import { TagComponent } from '@shared/ui/tag/tag.component';
 import { useDebouncedValue } from '@shared/lib/hooks/debounced-value.hooks';
 import { useDimensions } from '@shared/lib/hooks/dimensions.hooks';
 import { useListQueryParams } from '@shared/lib/hooks/list-query-params.hooks';
+import { errorText, useNotify } from '@app/store/notify.hooks';
 
 // Libraries
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiEdit2, FiLogIn, FiLogOut, FiPlus, FiSearch, FiXCircle } from 'react-icons/fi';
+import { FiEdit2, FiLogIn, FiLogOut, FiPlus, FiSearch, FiTrash2, FiXCircle } from 'react-icons/fi';
 import dayjs from 'dayjs';
 
 // Features
@@ -25,10 +27,11 @@ import { useMyPermissionKeysQuery } from '@features/authentication';
 import {
   VISIT_STATUSES,
   VisitFormModal,
+  useRemoveVisitMutation,
   useVisitActionMutation,
   useVisitsQuery,
 } from '@features/visits';
-import type { VisitAction, VisitDto, VisitStatus } from '@features/visits';
+import type { VisitDto, VisitStatus } from '@features/visits';
 
 // Styles
 import './visits.page.scss';
@@ -39,6 +42,8 @@ import type { TableColumnsType } from 'antd';
 // Same breakpoint as the SCSS `media-query(desktop)`: at and below it the table becomes cards.
 const COMPACT_MAX_WIDTH = 1024;
 const PAGE_SIZE = 10;
+// Fewer than a page: with few records a full page of placeholders makes the screen jump when the data arrives.
+const SKELETON_ROWS = 6;
 const SEARCH_DEBOUNCE_MS = 300;
 const FILTER_KEYS = ['status'] as const;
 const STATUS_VARIANT = {
@@ -67,6 +72,14 @@ export const VisitsPage = () => {
   // `undefined` keeps the form closed; `null` opens it empty.
   const [editing, setEditing] = useState<VisitDto | null | undefined>(undefined);
   const action = useVisitActionMutation();
+  const remove = useRemoveVisitMutation();
+  const notify = useNotify();
+  // The visit waiting for the person to confirm cancelling or deleting it.
+  const [confirming, setConfirming] = useState<{
+    type: 'cancel' | 'remove';
+    visit: VisitDto;
+  } | null>(null);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
 
   const visits = data?.items ?? [];
   const today = dayjs().format('YYYY-MM-DD');
@@ -84,9 +97,37 @@ export const VisitsPage = () => {
       </span>
     );
 
+  const confirmRun = async () => {
+    if (!confirming) return;
+    const { type, visit } = confirming;
+    setConfirmError(null);
+    try {
+      if (type === 'cancel') await action.mutateAsync({ id: visit.id, action: 'cancel' });
+      else await remove.mutateAsync(visit.id);
+      notify.success(t(type === 'cancel' ? 'toast.cancelled' : 'toast.removed'));
+      setConfirming(null);
+    } catch (error) {
+      setConfirmError(errorText(error, t('form.genericError')));
+    }
+  };
+
   const renderActions = (visit: VisitDto) => {
     const { id, visitorName: name } = visit;
-    const run = (value: VisitAction) => action.mutate({ id, action: value });
+    // The gate's own record of a finished visit is only erased by those who manage visits (the API enforces it too).
+    const canRemove =
+      can('DELETE') &&
+      (visit.status === 'expected' ||
+        visit.status === 'cancelled' ||
+        (manages && visit.status === 'left'));
+    const run = (value: 'check-in' | 'check-out') =>
+      action.mutate(
+        { id, action: value },
+        {
+          onSuccess: () =>
+            notify.success(t(value === 'check-in' ? 'toast.checkedIn' : 'toast.checkedOut')),
+          onError: (error) => notify.error(errorText(error, t('form.genericError'))),
+        }
+      );
     const busy = action.isPending && action.variables?.id === id;
     return (
       <div className="flex flex-wrap justify-end gap-2">
@@ -126,9 +167,24 @@ export const VisitsPage = () => {
               variant="outlined"
               icon={<FiXCircle />}
               aria-label={t('actions.cancelOf', { name })}
-              onClick={() => run('cancel')}
+              onClick={() => {
+                setConfirmError(null);
+                setConfirming({ type: 'cancel', visit });
+              }}
             />
           </>
+        )}
+        {canRemove && (
+          <ButtonComponent
+            color="danger"
+            variant="outlined"
+            icon={<FiTrash2 />}
+            aria-label={t('actions.removeOf', { name })}
+            onClick={() => {
+              setConfirmError(null);
+              setConfirming({ type: 'remove', visit });
+            }}
+          />
         )}
       </div>
     );
@@ -173,7 +229,15 @@ export const VisitsPage = () => {
 
   const renderContent = () => {
     if (isLoading) {
-      return <SkeletonComponent variant={isCompact ? 'cards' : 'table'} rows={PAGE_SIZE} />;
+      return (
+        <SkeletonComponent
+          variant={isCompact ? 'cards' : 'table'}
+          rows={SKELETON_ROWS}
+          columns={['stack', 'text', 'narrow', 'tag', 'action']}
+          cardBadge
+          cardActions
+        />
+      );
     }
     if (isError) {
       return (
@@ -270,14 +334,23 @@ export const VisitsPage = () => {
             )}
           </div>
         </header>
-        {action.isError && (
-          <p className="visits__field-error" role="alert">
-            {(action.error as { message?: string }).message ?? t('form.genericError')}
-          </p>
-        )}
         {renderContent()}
       </PageCardComponent>
 
+      {confirming && (
+        <ConfirmModalComponent
+          title={t(confirming.type === 'cancel' ? 'confirm.cancelTitle' : 'confirm.removeTitle')}
+          message={t(
+            confirming.type === 'cancel' ? 'confirm.cancelMessage' : 'confirm.removeMessage',
+            { name: confirming.visit.visitorName }
+          )}
+          confirmLabel={t(confirming.type === 'cancel' ? 'confirm.cancelYes' : 'confirm.removeYes')}
+          loading={action.isPending || remove.isPending}
+          errorMessage={confirmError}
+          onConfirm={() => void confirmRun()}
+          onCancel={() => setConfirming(null)}
+        />
+      )}
       {editing !== undefined && (
         <VisitFormModal
           visit={editing}

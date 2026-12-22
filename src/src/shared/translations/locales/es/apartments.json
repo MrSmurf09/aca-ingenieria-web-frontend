@@ -28,7 +28,8 @@
     "tooLong": "Texto muy largo",
     "cancel": "Cancelar",
     "save": "Guardar",
-    "genericError": "No se pudo completar la acción"
+    "genericError": "No se pudo completar la acción",
+    "floorRange": "Escribe un piso entero entre 0 y 200"
   },
   "residents": {
     "title": "Torre {{tower}}, apto {{number}}",
@@ -38,11 +39,23 @@
     "owner": "Propietario",
     "tenant": "Arrendatario",
     "add": "Agregar",
-    "remove": "Quitar a {{name}}"
+    "remove": "Quitar a {{name}}",
+    "userRequired": "Elige un usuario",
+    "noneAvailable": "No hay residentes sin apartamento",
+    "removeTitle": "Quitar residente",
+    "removeMessage": "{{name}} dejará de pertenecer a este apartamento.",
+    "removeYes": "Quitar"
   },
   "delete": {
     "title": "Eliminar apartamento",
     "message": "Se eliminará la torre {{tower}}, apto {{number}}",
     "confirm": "Eliminar"
+  },
+  "toast": {
+    "created": "Apartamento creado",
+    "updated": "Apartamento actualizado",
+    "removed": "Apartamento eliminado",
+    "residentAdded": "Residente agregado",
+    "residentRemoved": "Residente quitado"
   }
 }

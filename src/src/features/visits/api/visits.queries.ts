@@ -6,6 +6,7 @@ import {
   actOnVisitService,
   createVisitService,
   listVisitsService,
+  removeVisitService,
   updateVisitService,
 } from './visits.service';
 
@@ -35,6 +36,14 @@ export function useSaveVisitMutation() {
       body: VisitBodyDto;
     }): Promise<unknown> => (id === null ? createVisitService(body) : updateVisitService(id, body)),
     onSuccess: () => client.invalidateQueries({ queryKey: KEY }),
+  });
+}
+
+export function useRemoveVisitMutation() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) => removeVisitService(id),
+    onSettled: () => client.invalidateQueries({ queryKey: KEY }),
   });
 }
 
