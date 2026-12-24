@@ -13,6 +13,9 @@ const PNG = Buffer.from(
   'base64'
 );
 
+// The photo is stored in S3: it runs where a bucket exists (E2E_S3=1, the cloud deployment), not on the local stack.
+test.skip(!process.env['E2E_S3'], 'needs a real S3 bucket');
+
 test('adds, shows and removes the profile photo (AC11)', async ({ page }) => {
   await page.goto('/settings');
   await expect(

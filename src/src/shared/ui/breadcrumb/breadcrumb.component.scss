@@ -7,7 +7,7 @@
     line-height: 16px;
     align-items: center;
     justify-content: flex-start;
-    color: var(--color-light-sky-blue);
+    color: var(--color-text-muted);
     background-color: var(--color-surface);
 
     & > ol {
@@ -17,7 +17,7 @@
 
       & > .ant-breadcrumb-separator {
         cursor: default;
-        color: var(--color-light-sky-blue);
+        color: var(--color-text-muted);
       }
 
       & > li:last-child {

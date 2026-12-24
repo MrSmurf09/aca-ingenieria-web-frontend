@@ -13,7 +13,7 @@ export async function loginThroughForm(
   password: string = PASSWORD
 ): Promise<void> {
   await page.goto('/login');
-  await page.getByPlaceholder('Email').fill(email);
+  await page.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(email);
   await page.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(password);
   await page.getByRole('button', { name: TEXTS.login.submitButton }).click();
   await expect(page).toHaveURL(/\/home/);

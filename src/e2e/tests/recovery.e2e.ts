@@ -17,14 +17,17 @@ async function recoverPassword(page: Page, email: string, newPassword: string): 
   await page.goto('/login');
   await page.evaluate(() => window.localStorage.clear());
   await page.goto('/passwordRecovery');
-  await page.getByPlaceholder('Email').fill(email);
+  await page.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(email);
   await page.getByRole('button', { name: TEXTS.recovery.submitButton }).click();
   await expect(page).toHaveURL(/\/validateCode/);
 
   // The OTP input validates by itself when the sixth digit is typed.
-  await page.getByRole('textbox').first().click();
-  await page.keyboard.type(await readVerificationCode(email));
-  await expect(page).toHaveURL(/\/newPassword/);
+  const codeInput = page.getByRole('textbox').first();
+  await expect(codeInput).toBeVisible();
+  const code = await readVerificationCode(email);
+  await codeInput.click();
+  await page.keyboard.type(code, { delay: 80 });
+  await expect(page).toHaveURL(/\/newPassword/, { timeout: 15_000 });
 
   await page.getByPlaceholder(TEXTS.recovery.newPasswordPlaceholder).fill(newPassword);
   await page.getByPlaceholder(TEXTS.recovery.confirmPasswordPlaceholder).fill(newPassword);

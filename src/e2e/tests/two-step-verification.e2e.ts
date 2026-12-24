@@ -42,7 +42,7 @@ const clearPendingSecret = (): void => rmSync(PENDING_FILE, { force: true });
 
 const submitCredentials = async (page: Page): Promise<void> => {
   await page.goto('/login');
-  await page.getByPlaceholder('Email').fill(ACCOUNTS.mfa.email);
+  await page.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(ACCOUNTS.mfa.email);
   await page.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(PASSWORD);
   await page.getByRole('button', { name: TEXTS.login.submitButton }).click();
 };

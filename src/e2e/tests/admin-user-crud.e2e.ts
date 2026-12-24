@@ -59,7 +59,7 @@ test('creates a user, forces the password change, then deletes the user (AC10)',
   const other = await context.newPage();
   try {
     await other.goto('/login');
-    await other.getByPlaceholder('Email').fill(NEW_USER.email);
+    await other.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(NEW_USER.email);
     await other.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(temporaryPassword);
     await other.getByRole('button', { name: TEXTS.login.submitButton }).click();
     await expect(other).toHaveURL(/\/password-change-required/);
@@ -73,7 +73,7 @@ test('creates a user, forces the password change, then deletes the user (AC10)',
     await expect(other).toHaveURL(/\/login/);
 
     // The new password works; the temporary one no longer does.
-    await other.getByPlaceholder('Email').fill(NEW_USER.email);
+    await other.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(NEW_USER.email);
     await other.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(NEW_PASSWORD);
     await other.getByRole('button', { name: TEXTS.login.submitButton }).click();
     await expect(other).toHaveURL(/\/home/);
@@ -106,7 +106,7 @@ test('creates a user, forces the password change, then deletes the user (AC10)',
   const lastPage = await gone.newPage();
   try {
     await lastPage.goto('/login');
-    await lastPage.getByPlaceholder('Email').fill(NEW_USER.email);
+    await lastPage.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(NEW_USER.email);
     await lastPage.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(NEW_PASSWORD);
     await lastPage.getByRole('button', { name: TEXTS.login.submitButton }).click();
     await expect(lastPage.getByText(TEXTS.passwordChange.invalidCredentials)).toBeVisible();
