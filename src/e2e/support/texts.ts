@@ -33,8 +33,17 @@ export function spanishText(namespace: string, key: string): string {
   return value;
 }
 
+// Same, with the `{{name}}` placeholders of the translation filled in (labels such as "Edit tower {{tower}}").
+export function t(namespace: string, key: string, values: Record<string, string> = {}): string {
+  return Object.entries(values).reduce(
+    (text, [name, value]) => text.replaceAll(`{{${name}}}`, value),
+    spanishText(namespace, key)
+  );
+}
+
 export const TEXTS = {
   login: {
+    emailLabel: spanishText('authentication', 'login.emailLabel'),
     passwordPlaceholder: spanishText('authentication', 'login.passwordPlaceholder'),
     submitButton: spanishText('authentication', 'login.submitButton'),
     recoverLink: spanishText('authentication', 'login.recoverLink'),

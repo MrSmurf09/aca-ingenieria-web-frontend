@@ -20,6 +20,15 @@ export const ACCOUNTS = {
     email: fromEnv('E2E_MEMBER_EMAIL', 'member.uno@example.com'),
     storage: 'e2e/.auth/member.json',
   },
+  // Residential-complex roles (local seed): the porter works the gate, the resident lives in a seeded apartment.
+  porter: {
+    email: fromEnv('E2E_PORTER_EMAIL', 'porteria@example.com'),
+    storage: 'e2e/.auth/porter.json',
+  },
+  resident: {
+    email: fromEnv('E2E_RESIDENT_EMAIL', 'residente.dos@example.com'),
+    storage: 'e2e/.auth/resident.json',
+  },
   // Logs in and out through the form (login.e2e.ts).
   loginFlow: { email: fromEnv('E2E_LOGIN_EMAIL', 'usuario.ejemplo2@example.com') },
   // Recovers its password (recovery.e2e.ts); restored at the end.
