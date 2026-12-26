@@ -57,7 +57,7 @@ export const RecoveryPasswordPage = () => {
         setStateUiReducer('notificationAlert', {
           type: 'error',
           ...(apiError?.message !== undefined && { message: apiError.message }),
-          description: apiError?.description || t('recoveryPassword.emailNotFoundError'),
+          description: apiError?.description || t('recoveryPassword.startRecoveryError'),
         })
       );
     }

@@ -25,6 +25,7 @@ import {
   setStateAuthenticationReducer,
   validateCodeAuthenticationService,
   validateCodeSchema,
+  setCredentialIdAuthenticationService,
   validateEmailAuthenticationService,
 } from '@features/authentication';
 import type { LoginResponseDto } from '@features/authentication';
@@ -104,7 +105,9 @@ export const ValidateCodePage = () => {
       });
       const resEmail = getEmailAuthenticationService();
       if (resEmail) {
-        await validateEmailAuthenticationService({ email: resEmail });
+        // Each request issues a new ticket: keep it, the one from the first request expires with its code.
+        const { credential } = await validateEmailAuthenticationService({ email: resEmail });
+        setCredentialIdAuthenticationService(credential);
       }
     } catch (error) {
       const apiError = error as { message?: string; description?: string };

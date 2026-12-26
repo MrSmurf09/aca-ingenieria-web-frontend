@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // @vitest-environment-options { "url": "http://localhost:3001" }
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { screen } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { Route, Routes } from 'react-router-dom';
@@ -62,6 +62,35 @@ describe('ValidateCodePage', () => {
     await typeEmailCode(userEvent.setup());
 
     expect(await screen.findByText('new password screen')).toBeInTheDocument();
+  });
+
+  it('keeps the new ticket when the code is sent again (each request issues one)', async () => {
+    apiServer.use(
+      http.post(`${API}/authentication/validate-email`, () =>
+        HttpResponse.json({ credential: 'credential-2' })
+      )
+    );
+    window.localStorage.setItem(LocalStorageConst.EMAIL, JSON.stringify('user@example.com'));
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      await renderValidateCode();
+      // The countdown renews its interval after every tick, so it needs a render between one second and the next.
+      for (let second = 0; second < 61; second += 1) {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(1000);
+        });
+      }
+
+      const resend = await screen.findByRole('button', { name: texts.validateCode.resendButton });
+      await vi.waitFor(() => expect(resend).toBeEnabled());
+      await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(resend);
+
+      await vi.waitFor(() =>
+        expect(window.localStorage.getItem(LocalStorageConst.CREDENTIAL)).toContain('credential-2')
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('account with a second factor (AC5)', () => {

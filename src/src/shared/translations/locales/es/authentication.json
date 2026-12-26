@@ -30,10 +30,10 @@
   },
   "recoveryPassword": {
     "title": "Recupera tu contraseña",
-    "subtitle": "Te enviamos un código de 6 dígitos a tu correo",
+    "subtitle": "Si el correo está registrado, te enviamos un código de 6 dígitos",
     "submitButton": "Enviar código",
     "backButton": "Volver",
-    "emailNotFoundError": "Email no encontrado, verifica e inténtalo nuevamente",
+    "startRecoveryError": "No pudimos enviar el código, inténtalo de nuevo en unos minutos",
     "emailLabel": "Correo"
   },
   "validateCode": {
