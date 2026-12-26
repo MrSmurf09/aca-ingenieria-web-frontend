@@ -17,6 +17,13 @@ RUN --mount=type=cache,target=/var/cache/bun bun install --frozen-lockfile
 
 COPY src/ .
 
+# Vite inlines VITE_* at build time and .dockerignore drops every .env file, so the deploy passes them as build args
+# (docker build --build-arg VITE_API_URL=https://app.example.com). VITE_API_URL is required by the app at start.
+ARG VITE_API_URL
+ARG VITE_API=/api/v1
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_API=$VITE_API
+
 RUN bun run build
 
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
