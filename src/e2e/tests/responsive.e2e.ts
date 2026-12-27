@@ -19,6 +19,7 @@ const SCREENS = [
   { name: 'visits', path: '/visits', list: true },
   { name: 'reservations', path: '/reservations', list: true },
   { name: 'incidents', path: '/incidents', list: true },
+  { name: 'logs', path: '/admin/logs', list: true },
 ] as const;
 
 // With E2E_SCREENSHOTS=1 every screen is also saved as a picture (the evidence of the QA matrix).

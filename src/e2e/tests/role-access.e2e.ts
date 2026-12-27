@@ -6,6 +6,7 @@ import { ACCOUNTS } from '../support/config';
 import { TEXTS, t } from '../support/texts';
 
 const APARTMENTS = t('apartments', 'title');
+const LOGS = t('logs', 'title');
 
 test.describe('porter', () => {
   test.use({ storageState: ACCOUNTS.porter.storage });
@@ -18,8 +19,11 @@ test.describe('porter', () => {
     await expect(menu).toContainText(APARTMENTS);
     await expect(menu).not.toContainText(TEXTS.menu.users);
     await expect(menu).not.toContainText(TEXTS.menu.permissions);
+    await expect(menu).not.toContainText(LOGS);
 
     await page.goto('/admin/users');
+    await expect(page).toHaveURL(/\/denied/);
+    await page.goto('/admin/logs');
     await expect(page).toHaveURL(/\/denied/);
   });
 });
@@ -38,6 +42,8 @@ test.describe('resident', () => {
     await expect(page).toHaveURL(/\/denied/);
     await page.goto('/admin/catalog');
     await expect(page).toHaveURL(/\/denied/);
+    await page.goto('/admin/logs');
+    await expect(page).toHaveURL(/\/denied/);
   });
 });
 
@@ -51,5 +57,6 @@ test.describe('admin', () => {
     await expect(menu).toContainText(t('reservations', 'title'));
     await expect(menu).toContainText(t('incidents', 'manageTitle'));
     await expect(menu).toContainText(TEXTS.menu.users);
+    await expect(menu).toContainText(LOGS);
   });
 });
