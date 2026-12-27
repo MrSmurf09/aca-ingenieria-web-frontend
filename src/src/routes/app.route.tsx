@@ -92,6 +92,11 @@ const CatalogPage = lazy(() =>
     default: module.CatalogPage,
   }))
 );
+const LogsPage = lazy(() =>
+  import('@/pages/admin/logs/logs.page').then((module) => ({
+    default: module.LogsPage,
+  }))
+);
 const UserDetailPage = lazy(() =>
   import('@/pages/admin/users/user-detail.page').then((module) => ({
     default: module.UserDetailPage,
@@ -130,6 +135,9 @@ export const AppRoutes: React.FC = () => {
             </Route>
             <Route element={<ProtectedRoutes roleRequired={CATALOG_WORKSPACE_KEY} />}>
               <Route path="admin/catalog" element={<CatalogPage />} />
+            </Route>
+            <Route element={<ProtectedRoutes roleRequired="LOGS_ADMINISTRATION" />}>
+              <Route path="admin/logs" element={<LogsPage />} />
             </Route>
           </Route>
         </Route>

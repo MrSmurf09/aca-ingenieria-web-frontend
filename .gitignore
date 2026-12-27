@@ -1,6 +1,7 @@
 ### Bun — github/gitignore/bun.gitignore ###
 # Logs
-logs
+/logs
+/src/logs
 *.log
 npm-debug.log*
 yarn-debug.log*

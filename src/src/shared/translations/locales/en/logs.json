@@ -1,0 +1,62 @@
+{
+  "title": "Logs",
+  "tabs": {
+    "activity": "Activity",
+    "errors": "Errors"
+  },
+  "searchActivity": "Search by URL, user or request id",
+  "searchErrors": "Search by message, URL or request id",
+  "allModules": "All modules",
+  "allResults": "All results",
+  "allMethods": "All methods",
+  "allLevels": "All levels",
+  "dateFrom": "From",
+  "dateTo": "To",
+  "clearFilters": "Clear filters",
+  "emptyActivity": "No activity has been recorded yet",
+  "emptyErrors": "No errors have been recorded",
+  "noResults": "No logs match those filters",
+  "loadError": "The information could not be loaded",
+  "retry": "Retry",
+  "openAction": "See the detail of {{name}}",
+  "columns": {
+    "date": "Date",
+    "module": "Module",
+    "action": "Action",
+    "result": "Result",
+    "user": "User",
+    "duration": "Duration",
+    "level": "Level",
+    "code": "Code",
+    "message": "Message",
+    "route": "Route"
+  },
+  "result": {
+    "success": "Succeeded",
+    "failure": "Failed"
+  },
+  "level": {
+    "error": "Error",
+    "warn": "Warning"
+  },
+  "detail": {
+    "activityTitle": "Activity detail",
+    "errorTitle": "Error detail",
+    "none": "No data",
+    "noUser": "No session",
+    "request": "Request",
+    "requestId": "Request id",
+    "description": "Description",
+    "params": "Route params",
+    "query": "Query",
+    "body": "Body",
+    "relatedErrors": "Errors of the same request",
+    "relatedActivity": "Activity of the same request",
+    "context": "Route",
+    "status": "HTTP status",
+    "stack": "Stack",
+    "requestData": "Request data",
+    "additionalInfo": "Additional information",
+    "ms": "{{ms}} ms"
+  }
+}

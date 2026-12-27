@@ -1,0 +1,62 @@
+{
+  "title": "Registros",
+  "tabs": {
+    "activity": "Actividad",
+    "errors": "Errores"
+  },
+  "searchActivity": "Buscar por dirección, usuario o id de petición",
+  "searchErrors": "Buscar por mensaje, dirección o id de petición",
+  "allModules": "Todos los módulos",
+  "allResults": "Todos los resultados",
+  "allMethods": "Todos los métodos",
+  "allLevels": "Todos los niveles",
+  "dateFrom": "Desde",
+  "dateTo": "Hasta",
+  "clearFilters": "Limpiar filtros",
+  "emptyActivity": "Todavía no hay actividad registrada",
+  "emptyErrors": "No hay errores registrados",
+  "noResults": "No hay registros con esos filtros",
+  "loadError": "No se pudo cargar la información",
+  "retry": "Reintentar",
+  "openAction": "Ver el detalle de {{name}}",
+  "columns": {
+    "date": "Fecha",
+    "module": "Módulo",
+    "action": "Acción",
+    "result": "Resultado",
+    "user": "Usuario",
+    "duration": "Duración",
+    "level": "Nivel",
+    "code": "Código",
+    "message": "Mensaje",
+    "route": "Ruta"
+  },
+  "result": {
+    "success": "Exitosa",
+    "failure": "Fallida"
+  },
+  "level": {
+    "error": "Error",
+    "warn": "Advertencia"
+  },
+  "detail": {
+    "activityTitle": "Detalle de la actividad",
+    "errorTitle": "Detalle del error",
+    "none": "Sin dato",
+    "noUser": "Sin sesión",
+    "request": "Petición",
+    "requestId": "Id de petición",
+    "description": "Descripción",
+    "params": "Parámetros de ruta",
+    "query": "Consulta",
+    "body": "Cuerpo",
+    "relatedErrors": "Errores de la misma petición",
+    "relatedActivity": "Actividad de la misma petición",
+    "context": "Ruta",
+    "status": "Estado HTTP",
+    "stack": "Pila",
+    "requestData": "Datos de la petición",
+    "additionalInfo": "Información adicional",
+    "ms": "{{ms}} ms"
+  }
+}
