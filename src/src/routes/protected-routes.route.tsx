@@ -7,6 +7,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 // Features
 import {
   clearKeysAuthenticationService,
+  getLandingRoute,
   getTokenAuthenticationService,
   getUserRolesAuthenticationService,
   isMaintenanceSessionError,
@@ -33,7 +34,11 @@ const authProcess = () => {
   }
 };
 
-export const ProtectedRoutes = (props: { roleRequired?: string | string[] }) => {
+// `toLanding`: someone without the permission is sent to where they do belong, instead of the denied page (the panel).
+export const ProtectedRoutes = (props: {
+  roleRequired?: string | string[];
+  toLanding?: boolean;
+}) => {
   const { isAuth, role } = authProcess();
   // `enabled` only when a token is present at all — no point validating a session that doesn't exist,
   // and it would otherwise fire on every public route mount before the user ever logs in.
@@ -52,7 +57,13 @@ export const ProtectedRoutes = (props: { roleRequired?: string | string[] }) => 
 
   if (props.roleRequired) {
     const isValidRole = isContainedAnyRolesRequired(props.roleRequired, role);
-    return isValidRole ? <Outlet /> : <Navigate replace to="/denied" />;
+    if (isValidRole) return <Outlet />;
+    return (
+      <Navigate
+        replace
+        to={props.toLanding ? getLandingRoute(role as PermissionModule[]) : '/denied'}
+      />
+    );
   }
 
   return <Outlet />;

@@ -9,6 +9,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 
 // Routes
+import { LandingRedirect } from './landing-redirect.route';
 import { ProtectedRoutes } from './protected-routes.route';
 import { PublicRoutes } from './public-routes.route';
 import { InnerContent } from '@app/routes/inner-content.route';
@@ -35,6 +36,11 @@ const RecoveryPasswordPage = lazy(() =>
 const ValidateCodePage = lazy(() =>
   import('@/pages/authentication/validate-code/validate-code.page').then((module) => ({
     default: module.ValidateCodePage,
+  }))
+);
+const ActivatePage = lazy(() =>
+  import('@/pages/authentication/activate/activate.page').then((module) => ({
+    default: module.ActivatePage,
   }))
 );
 const NewPasswordPage = lazy(() =>
@@ -114,8 +120,10 @@ export const AppRoutes: React.FC = () => {
         <Route element={<ProtectedRoutes />}>
           <Route path="password-change-required" element={<PasswordChangeRequiredPage />} />
           <Route element={<InnerContent />}>
-            <Route index element={<Navigate replace to="home" />} />
-            <Route path="home/*" element={<DashboardRoutes />} />
+            <Route index element={<LandingRedirect />} />
+            <Route element={<ProtectedRoutes roleRequired="HOME" toLanding />}>
+              <Route path="home/*" element={<DashboardRoutes />} />
+            </Route>
             <Route path="settings" element={<ProfileSettingPage />} />
             <Route element={<ProtectedRoutes roleRequired="APARTMENTS" />}>
               <Route path="apartments" element={<ApartmentsPage />} />
@@ -151,6 +159,9 @@ export const AppRoutes: React.FC = () => {
           <Route path="validateCode" element={<ValidateCodePage />} />
           <Route path="newPassword" element={<NewPasswordPage />} />
         </Route>
+
+        {/* Outside PublicRoutes: the link works even in a browser that is already signed in. */}
+        <Route path="activate" element={<ActivatePage />} />
 
         {/* ---------- Static Routes ---------- */}
 

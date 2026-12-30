@@ -16,6 +16,8 @@ import { FiChevronLeft, FiSave } from 'react-icons/fi';
 // Features
 import {
   clearKeysAuthenticationService,
+  getLandingRoute,
+  getUserRolesAuthenticationService,
   setMultiStateAuthenticationReducer,
 } from '@features/authentication';
 import {
@@ -54,7 +56,10 @@ export const ProfileSettingPage = () => {
       <BreadcrumbComponent
         className="profile-setting__breadcrumb"
         items={[
-          { title: t('breadcrumbHome'), onClick: () => navigate('/home') },
+          {
+            title: t('breadcrumbHome'),
+            onClick: () => navigate(getLandingRoute(getUserRolesAuthenticationService())),
+          },
           { title: t('title') },
         ]}
       />
@@ -275,7 +280,7 @@ function ProfileForm({ profile }: { profile: MyProfileDto }) {
               variant="outlined"
               icon={<FiChevronLeft />}
               disabled={isSubmitting}
-              onClick={() => navigate('/home')}
+              onClick={() => navigate(getLandingRoute(getUserRolesAuthenticationService()))}
             >
               {t('backButton')}
             </ButtonComponent>

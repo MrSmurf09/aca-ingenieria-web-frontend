@@ -2,7 +2,11 @@
 import { Navigate, Outlet } from 'react-router-dom';
 
 // Features
-import { getTokenAuthenticationService } from '@features/authentication';
+import {
+  getLandingRoute,
+  getTokenAuthenticationService,
+  getUserRolesAuthenticationService,
+} from '@features/authentication';
 
 const useAuth = () => {
   const token = getTokenAuthenticationService();
@@ -15,5 +19,5 @@ const useAuth = () => {
 export const PublicRoutes = () => {
   const auth = useAuth();
 
-  return auth ? <Navigate to="/home" /> : <Outlet />;
+  return auth ? <Navigate to={getLandingRoute(getUserRolesAuthenticationService())} /> : <Outlet />;
 };

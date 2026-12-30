@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 // Features
 import {
+  getLandingRoute,
   getPermissionsAuthenticationService,
   INVALID_CREDENTIALS_ERROR,
   isMfaRequired,
@@ -87,7 +88,7 @@ export const LoginPage = () => {
       }
       const resPermissions = await getPermissionsAuthenticationService();
       setRolesAuthenticationService(resPermissions);
-      navigate('/home', { replace: true });
+      navigate(getLandingRoute(resPermissions), { replace: true });
     } catch (error) {
       reportError(error);
     }
