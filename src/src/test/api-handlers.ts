@@ -19,6 +19,7 @@ const users = [
     email: 'ada@example.com',
     isState: true,
     roleKey: 'admin',
+    pendingActivation: false,
   },
   {
     id: 2,
@@ -27,6 +28,7 @@ const users = [
     email: 'grace@example.com',
     isState: false,
     roleKey: 'member',
+    pendingActivation: false,
   },
 ];
 const roles = [

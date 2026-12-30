@@ -23,7 +23,7 @@ setup('sign in as porter', async ({ page }) => {
 });
 
 setup('sign in as resident', async ({ page }) => {
-  await loginThroughForm(page, ACCOUNTS.resident.email);
+  await loginThroughForm(page, ACCOUNTS.resident.email, undefined, /\/visits/);
   await page.context().storageState({ path: ACCOUNTS.resident.storage });
 });
 

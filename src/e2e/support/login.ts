@@ -10,11 +10,13 @@ import { TEXTS } from './texts';
 export async function loginThroughForm(
   page: Page,
   email: string,
-  password: string = PASSWORD
+  password: string = PASSWORD,
+  // Where the person lands: the panel, or for a role without it (the resident) their first module.
+  landing: RegExp = /\/home/
 ): Promise<void> {
   await page.goto('/login');
   await page.getByLabel(TEXTS.login.emailLabel, { exact: true }).fill(email);
   await page.getByPlaceholder(TEXTS.login.passwordPlaceholder).fill(password);
   await page.getByRole('button', { name: TEXTS.login.submitButton }).click();
-  await expect(page).toHaveURL(/\/home/);
+  await expect(page).toHaveURL(landing);
 }

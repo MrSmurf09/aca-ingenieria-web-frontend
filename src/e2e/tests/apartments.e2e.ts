@@ -78,6 +78,8 @@ test('admin creates an apartment, assigns and removes a resident, edits it and d
     .getByRole('button', { name: t('apartments', 'residents.removeYes'), exact: true })
     .click();
   await expectToast(page, t('apartments', 'toast.residentRemoved'));
+  // The remove button is gone, so the focus fell to the page: put it back inside the modal before closing it.
+  await page.getByRole('combobox', { name: t('apartments', 'residents.user') }).focus();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expectToastGone(page, t('apartments', 'toast.residentRemoved'));

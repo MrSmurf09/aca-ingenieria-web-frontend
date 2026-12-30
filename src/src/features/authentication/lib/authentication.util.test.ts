@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  getLandingRoute,
   buildPermissionTree,
   isContainedAnyRolesRequired,
   isMfaCodeComplete,
@@ -11,7 +12,7 @@ import {
   validateRecoveryPasswordSchema,
 } from './authentication.util';
 import { PASSWORD_MISMATCH_MESSAGE } from './authentication.messages.const';
-import type { WorkspaceTreeItem } from '../types';
+import type { PermissionModule, WorkspaceTreeItem } from '../types';
 
 describe('validateLoginSchema', () => {
   it('rejects an email without a valid domain', async () => {
@@ -249,5 +250,42 @@ describe('maskMfaCode and isMfaCodeComplete', () => {
     expect(isMfaCodeComplete('app', '123456')).toBe(true);
     expect(isMfaCodeComplete('recovery', 'ABCDE-ABCD')).toBe(false);
     expect(isMfaCodeComplete('recovery', 'ABCDE-ABCDE')).toBe(true);
+  });
+});
+
+describe('getLandingRoute', () => {
+  const module = (
+    workspaceKey: string,
+    route: string,
+    children?: PermissionModule[]
+  ): PermissionModule =>
+    ({
+      workspaceKey,
+      route,
+      key: 1,
+      label: workspaceKey,
+      icon: '',
+      ...(children && { children }),
+    }) as PermissionModule;
+
+  it('goes to the panel when the person holds it', () => {
+    expect(getLandingRoute([module('HOME', '/home'), module('VISITS', '/visits')])).toBe('/home');
+  });
+
+  it('goes to the first module they may open when they have no panel (a resident)', () => {
+    expect(
+      getLandingRoute([module('VISITS', '/visits'), module('RESERVATIONS', '/reservations')])
+    ).toBe('/visits');
+  });
+
+  it('looks inside groups, and falls back to the settings when there is nothing else', () => {
+    expect(
+      getLandingRoute([module('CONFIG', '', [module('USERS_ADMINISTRATION', '/admin/users')])])
+    ).toBe('/admin/users');
+    expect(getLandingRoute([module('GROUP', '')])).toBe('/settings');
+  });
+
+  it('keeps the panel as the default while the permissions are not loaded yet', () => {
+    expect(getLandingRoute([])).toBe('/home');
   });
 });

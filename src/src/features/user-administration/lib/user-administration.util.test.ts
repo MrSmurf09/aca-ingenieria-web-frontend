@@ -17,6 +17,7 @@ const user = (overrides: Partial<UserListItemDto>): UserListItemDto => ({
   isState: true,
   roleKey: 'admin',
   avatarFileId: null,
+  pendingActivation: false,
   ...overrides,
 });
 

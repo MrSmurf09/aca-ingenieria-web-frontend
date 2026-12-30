@@ -22,6 +22,8 @@ afterEach(() => apiServer.resetHandlers());
 afterAll(() => apiServer.close());
 
 const createUrl = `${env.apiUrl}${env.api}/user/create-user`;
+const resendUrl = `${env.apiUrl}${env.api}/user/9/resend-activation`;
+const temporaryUrl = `${env.apiUrl}${env.api}/user/9/temporary-password`;
 const meUrl = `${env.apiUrl}${env.api}/permissions-resolver/me`;
 const openRoleSelect = () =>
   fireEvent.mouseDown(screen.getByLabelText(new RegExp(texts.create.roleLabel)));
@@ -46,7 +48,7 @@ describe('CreateUserModal', () => {
     apiServer.use(
       http.post(createUrl, () => {
         called = true;
-        return HttpResponse.json({ id: 9, temporaryPassword: 'x' });
+        return HttpResponse.json({ id: 9 });
       })
     );
     await renderPage(<CreateUserModal onClose={vi.fn()} />);
@@ -57,12 +59,12 @@ describe('CreateUserModal', () => {
     expect(called).toBe(false);
   });
 
-  it('sends the role and an Idempotency-Key, then shows the temporary password masked until revealed', async () => {
+  it('sends the role and an Idempotency-Key, then says where the instructions went (no password)', async () => {
     let seen: { body: unknown; key: string | null } | undefined;
     apiServer.use(
       http.post(createUrl, async ({ request }) => {
         seen = { body: await request.json(), key: request.headers.get('Idempotency-Key') };
-        return HttpResponse.json({ id: 9, temporaryPassword: 'Tmp-Secret-123*' });
+        return HttpResponse.json({ id: 9 });
       })
     );
     await renderPage(<CreateUserModal onClose={vi.fn()} />);
@@ -70,7 +72,9 @@ describe('CreateUserModal', () => {
 
     fireEvent.click(screen.getByRole('button', { name: texts.create.submit }));
 
-    await waitFor(() => expect(screen.getByTestId('temporary-password')).toBeDefined());
+    expect(
+      await screen.findByText(texts.invitation.sentText.replace('{{email}}', 'grace@example.com'))
+    ).toBeDefined();
     expect(seen?.body).toEqual({
       name: 'Grace Hopper',
       nickName: 'grace',
@@ -78,22 +82,59 @@ describe('CreateUserModal', () => {
       roleId: 2,
     });
     expect(seen?.key).toMatch(/^[0-9a-f-]{36}$/);
-    expect(screen.getByTestId('temporary-password').textContent).not.toContain('Tmp-Secret');
-    fireEvent.click(screen.getByRole('button', { name: texts.create.showPassword }));
-    expect(screen.getByTestId('temporary-password').textContent).toBe('Tmp-Secret-123*');
+    expect(screen.queryByTestId('temporary-password')).toBeNull();
   });
 
-  it('explains that the password cannot be recovered when the answer is a replay', async () => {
+  it('sends the email again on request and says the previous link stopped working', async () => {
     apiServer.use(
-      http.post(createUrl, () => HttpResponse.json({ id: 9, temporaryPassword: null }))
+      http.post(createUrl, () => HttpResponse.json({ id: 9 })),
+      http.post(resendUrl, () => HttpResponse.json(true))
     );
     await renderPage(<CreateUserModal onClose={vi.fn()} />);
     await fill();
-
     fireEvent.click(screen.getByRole('button', { name: texts.create.submit }));
 
-    expect(await screen.findByText(texts.create.replayNotice)).toBeDefined();
-    expect(screen.queryByTestId('temporary-password')).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: texts.invitation.resend }));
+
+    expect(
+      await screen.findByText(texts.invitation.resent.replace('{{email}}', 'grace@example.com'))
+    ).toBeDefined();
+  });
+
+  it('shows the temporary password only when the backup is asked for, masked until revealed', async () => {
+    apiServer.use(
+      http.post(createUrl, () => HttpResponse.json({ id: 9 })),
+      http.post(temporaryUrl, () => HttpResponse.json({ temporaryPassword: 'Tmp-Secret-123*' }))
+    );
+    await renderPage(<CreateUserModal onClose={vi.fn()} />);
+    await fill();
+    fireEvent.click(screen.getByRole('button', { name: texts.create.submit }));
+
+    fireEvent.click(await screen.findByRole('button', { name: texts.invitation.generatePassword }));
+
+    await waitFor(() => expect(screen.getByTestId('temporary-password')).toBeDefined());
+    expect(screen.getByTestId('temporary-password').textContent).not.toContain('Tmp-Secret');
+    fireEvent.click(screen.getByRole('button', { name: texts.invitation.showPassword }));
+    expect(screen.getByTestId('temporary-password').textContent).toBe('Tmp-Secret-123*');
+  });
+
+  it('tells the administrator when the account is already active', async () => {
+    apiServer.use(
+      http.post(createUrl, () => HttpResponse.json({ id: 9 })),
+      http.post(resendUrl, () =>
+        HttpResponse.json(
+          { statusCode: 409, message: 'x', errorCode: 'ACTIVATION-002' },
+          { status: 409 }
+        )
+      )
+    );
+    await renderPage(<CreateUserModal onClose={vi.fn()} />);
+    await fill();
+    fireEvent.click(screen.getByRole('button', { name: texts.create.submit }));
+
+    fireEvent.click(await screen.findByRole('button', { name: texts.invitation.resend }));
+
+    expect(await screen.findByText(texts.invitation.alreadyActive)).toBeDefined();
   });
 
   it('shows a taken email next to the form and keeps it open', async () => {

@@ -42,14 +42,14 @@ test.describe('porter', () => {
 test.describe('resident', () => {
   test.use({ storageState: ACCOUNTS.resident.storage });
 
-  test('sees only what is theirs, with "my reservations" instead of "to approve" (RF08)', async ({
+  // The administrator took the panel out of the resident role: they start at their own modules.
+  test('has no panel: the home address and the site root lead to their visits (RF08)', async ({
     page,
   }) => {
     await page.goto('/home');
-    await expect(page.getByText(tile('tiles.myPending')).first()).toBeVisible();
-    await expect(page.getByText(tile('tiles.toApprove'))).toHaveCount(0);
-    await expect(page.getByText(tile('tiles.withoutResidents'))).toHaveCount(0);
-    await page.getByRole('link', { name: tile('tiles.myPending') }).click();
-    await expect(page).toHaveURL(/\/reservations\?status=pending/);
+    await expect(page).toHaveURL(/\/visits/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/visits/);
+    await expect(page.getByText(tile('tiles.visitsToday'))).toHaveCount(0);
   });
 });

@@ -31,10 +31,12 @@ test.describe('porter', () => {
 test.describe('resident', () => {
   test.use({ storageState: ACCOUNTS.resident.storage });
 
-  test('has no apartments in the menu and is denied that URL (RNF03)', async ({ page }) => {
-    await page.goto('/home');
+  test('has no panel or apartments in the menu and is denied the apartments URL (RNF03)', async ({
+    page,
+  }) => {
+    await page.goto('/visits');
     const menu = page.getByRole('menu').first();
-    await expect(menu).toContainText(TEXTS.menu.home);
+    await expect(menu).not.toContainText(TEXTS.menu.home);
     await expect(menu).not.toContainText(APARTMENTS);
     await expect(menu).not.toContainText(TEXTS.menu.users);
 
