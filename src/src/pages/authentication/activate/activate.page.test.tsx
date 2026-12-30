@@ -7,6 +7,8 @@ import { http, HttpResponse } from 'msw';
 import { Route, Routes } from 'react-router-dom';
 
 import { env } from '@shared/lib/core/env';
+import { LocalStorageInfrastructure } from '@shared/lib/infrastructure/local-storage.infrastructure';
+import { LocalStorageConst } from '@shared/lib/core/constants/infrastructure/local-storage.const';
 import { apiServer } from '../../../test/api-handlers';
 import { accessibilityViolations, renderPage } from '../../../test/render-page';
 import texts from '@shared/translations/locales/es/authentication.json';
@@ -19,7 +21,10 @@ const TOKEN = 'A'.repeat(43);
 const PASSWORD = 'Long-valid-pass-2026'; // pragma: allowlist secret
 
 beforeAll(() => apiServer.listen({ onUnhandledFrame: 'error' }));
-afterEach(() => apiServer.resetHandlers());
+afterEach(() => {
+  apiServer.resetHandlers();
+  window.localStorage.clear();
+});
 afterAll(() => apiServer.close());
 
 const renderActivate = (route = `/activate?token=${TOKEN}`) =>
@@ -91,6 +96,36 @@ describe('ActivatePage', () => {
     expect(seen?.key).toMatch(/^[0-9a-f-]{36}$/);
     expect(login?.body).toEqual({ email: 'ana@example.com' });
     expect(login?.credential).toBe(btoa(PASSWORD));
+  });
+
+  it('ends the session that was open in that browser before signing the new account in', async () => {
+    const user = userEvent.setup();
+    LocalStorageInfrastructure.set(LocalStorageConst.TOKEN_SESSION, 'old-access'); // pragma: allowlist secret
+    LocalStorageInfrastructure.set(LocalStorageConst.REFRESH_TOKEN, 'old-refresh'); // pragma: allowlist secret
+    let loggedOut: unknown;
+    apiServer.use(
+      http.post(activateUrl, () =>
+        HttpResponse.json({ email: 'ana@example.com' }, { status: 201 })
+      ),
+      http.post(`${env.apiUrl}${env.api}/authentication/logout`, async ({ request }) => {
+        loggedOut = await request.json();
+        return HttpResponse.json(true, { status: 201 });
+      }),
+      http.post(loginUrl, () =>
+        HttpResponse.json({ token: 'new-access', refreshToken: 'new-refresh' }, { status: 201 })
+      ), // pragma: allowlist secret
+      http.get(treeUrl, () => HttpResponse.json([]))
+    );
+    await renderActivate();
+    await fillPasswords(user);
+
+    await user.click(screen.getByRole('button', { name: texts.activate.submitButton }));
+
+    expect(await screen.findByText('home screen')).toBeDefined();
+    expect(loggedOut).toEqual({ refreshToken: 'old-refresh' });
+    expect(LocalStorageInfrastructure.get(LocalStorageConst.TOKEN_SESSION, true)).toBe(
+      'new-access'
+    );
   });
 
   it('falls back to a sign in button when the automatic sign in does not work', async () => {

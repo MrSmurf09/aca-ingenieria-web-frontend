@@ -11,10 +11,14 @@ import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 
 // Features
 import {
+  clearKeysAuthenticationService,
   getLandingRoute,
+  getTokenAuthenticationService,
+  logoutAuthenticationService,
   getPermissionsAuthenticationService,
   isMfaRequired,
   loginAuthenticationService,
@@ -41,6 +45,7 @@ export const ActivatePage = () => {
   const [status, setStatus] = useState<Status>(token ? 'form' : 'invalid');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const queryClient = useQueryClient();
   const activateAccount = useActivateAccountMutation();
 
   useEffect(() => {
@@ -52,6 +57,12 @@ export const ActivatePage = () => {
   const signIn = async (email: string, password: string) => {
     setIsSigningIn(true);
     try {
+      // The link works in any browser, also in one with someone else's session: end it and drop what it cached, so the
+      // new account never sees the data of the previous one.
+      const previousToken = getTokenAuthenticationService();
+      if (previousToken) await logoutAuthenticationService(previousToken).catch(() => undefined);
+      clearKeysAuthenticationService();
+      queryClient.clear();
       const answer = await loginAuthenticationService({ email, password });
       if (isMfaRequired(answer) || answer.mustChangePassword) {
         setStatus('done');
@@ -61,6 +72,8 @@ export const ActivatePage = () => {
       setRolesAuthenticationService(permissions);
       navigate(getLandingRoute(permissions), { replace: true });
     } catch {
+      // Whatever half-opened session is left is closed: the person signs in by hand.
+      clearKeysAuthenticationService();
       setStatus('done');
     } finally {
       setIsSigningIn(false);
