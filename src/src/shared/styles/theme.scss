@@ -45,7 +45,9 @@
   --color-tag-success-bg: var(--color-tea-green);
   --color-tag-success-text: var(--color-japanese-laurel);
   --color-tag-warning-bg: var(--color-old-lace);
-  --color-tag-warning-text: var(--color-alloy-orange);
+
+  // Darker than the palette orange: 4.09:1 on the tag background fails WCAG AA (4.5:1), this one reaches 5.4:1.
+  --color-tag-warning-text: #9a4f03;
   --color-tag-danger-bg: var(--color-lavender-blush);
   --color-tag-danger-text: var(--color-lava);
 }
