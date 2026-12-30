@@ -19,7 +19,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { FcSignature } from 'react-icons/fc';
 import { FiChevronDown, FiLogOut, FiMoon, FiSun, FiUser } from 'react-icons/fi';
 
 // Features
@@ -147,9 +146,11 @@ export const NavbarMainComponent = (props: SideNavMainComponentProps) => {
       {widthSize < 768 && (
         <DrawerComponent
           placement={'left'}
+          size={280}
+          rootClassName="nav-drawer"
           open={!isDrawer}
           onClose={() => handleDrawer()}
-          title={<FcSignature className="navbar-main__signature" />}
+          title={<SharedIcons.IconLogoNavContract className="nav-drawer__logo" />}
         >
           <MenuComponent mode="inline" inlineCollapsed={isDrawer} {...props} />
         </DrawerComponent>

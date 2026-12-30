@@ -8,12 +8,6 @@
   background-color: var(--color-surface);
   box-shadow: 0 6px 6px -6px var(--color-box-shadow);
 
-  // Drawer title on phones; the drawer renders in a portal, so this is a standalone BEM class.
-  &__signature {
-    width: 80px;
-    height: 50px;
-  }
-
   // Doubled class: beats Ant Design's icon-only button width without `!important`.
   &__btn-menu#{&}__btn-menu {
     display: flex;
@@ -105,5 +99,70 @@
     &__name {
       display: none;
     }
+  }
+}
+
+// Phone menu: the same night-blue panel as the desktop side bar. The drawer renders in a portal, so this is a
+// standalone block, and the tripled class beats the shared drawer rules without `!important`.
+.nav-drawer {
+  --color-surface: var(--color-nav);
+  --color-surface-hover: var(--color-nav-hover);
+  --color-text: var(--color-nav-text);
+  --color-link: var(--color-nav-accent);
+
+  &.nav-drawer.nav-drawer .ant-drawer-section {
+    padding: 0 12px;
+    background-color: var(--color-nav);
+  }
+
+  &.nav-drawer.nav-drawer .ant-drawer-header {
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--color-nav-hover);
+  }
+
+  &.nav-drawer.nav-drawer .ant-drawer-body {
+    padding: 12px 0;
+  }
+
+  &.nav-drawer.nav-drawer .ant-drawer-close {
+    color: var(--color-nav-text);
+  }
+
+  &.nav-drawer .drawer__close-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-nav-text);
+  }
+
+  &__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ant-menu {
+    border: 0;
+    background-color: transparent;
+    color: var(--color-nav-text);
+  }
+
+  .ant-menu .ant-menu-item {
+    height: 48px;
+    line-height: 48px;
+    border-radius: 10px;
+    color: var(--color-nav-text);
+  }
+
+  .ant-menu .ant-menu-item-icon {
+    font-size: 20px;
+  }
+
+  .ant-menu.ant-menu .ant-menu-item-selected,
+  .ant-menu.ant-menu .ant-menu-item:hover {
+    color: var(--color-nav-accent);
+    background-color: var(--color-nav-hover);
+  }
+
+  .ant-menu-item-group-title {
+    color: var(--color-nav-accent);
   }
 }
