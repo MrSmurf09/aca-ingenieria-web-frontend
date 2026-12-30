@@ -32,6 +32,8 @@ function containsWorkspaceKey(required: string[], modules: PermissionModule[]): 
   );
 }
 
+const HOME_WORKSPACE_KEY = 'HOME';
+
 export function isContainedAnyRolesRequired(
   rolesRequired: string | string[],
   roleToVerify: string | PermissionModule[]
@@ -48,6 +50,22 @@ export function isContainedAnyRolesRequired(
   }
 
   return containsWorkspaceKey(requiredUpper, roleToVerify);
+}
+
+// Where a person lands after signing in or opening the site: the panel if they hold it, otherwise the first module they
+// may open (the tree comes in menu order). A resident has no panel, so they start at their own modules.
+export function getLandingRoute(modules: PermissionModule[]): string {
+  const flat: PermissionModule[] = [];
+  const walk = (nodes: PermissionModule[]) => {
+    for (const node of nodes) {
+      flat.push(node);
+      walk(node.children ?? node.module ?? []);
+    }
+  };
+  walk(modules);
+  if (flat.length === 0 || flat.some((node) => node.workspaceKey === HOME_WORKSPACE_KEY))
+    return '/home';
+  return flat.find((node) => node.route)?.route ?? '/settings';
 }
 
 // Keeps a tree node if the caller has any effective permission on it ("<workspaceKey>.<action>" in

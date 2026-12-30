@@ -66,5 +66,17 @@
     "currentPlaceholder": "Temporary password",
     "wrongCurrentPassword": "The temporary password is not correct",
     "successMessage": "Password updated. Sign in with the new one."
+  },
+  "activate": {
+    "title": "Activate your account",
+    "subtitle": "Choose the password you will use to sign in to Vecindo.",
+    "submitButton": "Activate account",
+    "successTitle": "Account activated",
+    "successText": "You can now sign in with your email and the password you chose.",
+    "goToLogin": "Sign in",
+    "invalidTitle": "This link is no longer valid",
+    "invalidText": "It may have expired (it lasts 48 hours), been used already or been replaced by a newer one. Ask the administrator to send you another.",
+    "genericError": "The account could not be activated. Please try again.",
+    "backToLogin": "Go to sign in"
   }
 }

@@ -32,6 +32,8 @@ import type {
   ValidateEmailDto,
   ValidateCodeDto,
   RecoveryPasswordDto,
+  ActivateAccountDto,
+  ActivatedAccountDto,
   LoginApiResponseDto,
   LoginResponseDto,
   MfaRequiredResponseDto,
@@ -191,6 +193,24 @@ export async function recoveryPasswordAuthenticationService(body: RecoveryPasswo
     headers: {
       Authorization: `Bearer ${recoveryToken}`,
       [HeadersConst.CREDENTIAL_AUTH_HEADER]: passwordEncoded,
+    },
+  });
+
+  if (data) return data;
+  throw error || new Error(ErrorApiConst.ERROR_DEFAULT_API.message);
+}
+
+// Public: the person has no session yet. The token travels in the body and the password in the credential header, like
+// the rest of the API; the one-time key makes a double click harmless.
+export async function activateAccountAuthenticationService(body: ActivateAccountDto) {
+  const { token, password } = body;
+
+  const { data, error } = await HttpInfrastructure.post<ActivatedAccountDto>({
+    url: AuthenticationEndPoints.ACTIVATE,
+    body: { token },
+    headers: {
+      [HeadersConst.CREDENTIAL_AUTH_HEADER]: btoa(password),
+      'Idempotency-Key': crypto.randomUUID(),
     },
   });
 

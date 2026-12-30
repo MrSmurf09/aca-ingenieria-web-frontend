@@ -138,13 +138,6 @@
     "noAssignableRoles": "No tienes permisos para asignar ningún rol, así que no puedes crear usuarios.",
     "roleNotAssignable": "No puedes asignar un rol con más permisos que los tuyos.",
     "successTitle": "Usuario creado",
-    "successText": "{{name}} ya puede iniciar sesión.",
-    "passwordHint": "Esta es su contraseña temporal. Se muestra solo una vez: guárdala y entrégala de forma segura. Deberá cambiarla al entrar.",
-    "showPassword": "Mostrar contraseña",
-    "hidePassword": "Ocultar contraseña",
-    "copyPassword": "Copiar contraseña",
-    "copied": "Copiada",
-    "replayNotice": "El usuario ya fue creado, pero la contraseña temporal solo se muestra una vez y no se puede recuperar. Elimina el usuario y créalo de nuevo si la perdiste.",
     "done": "Listo",
     "button": "Nuevo usuario"
   },
@@ -158,5 +151,24 @@
     "genericError": "No fue posible eliminar el usuario.",
     "action": "Eliminar a {{name}}",
     "success": "Usuario eliminado."
+  },
+  "invitation": {
+    "title": "Invitación pendiente",
+    "sentText": "Enviamos las instrucciones a {{email}}.",
+    "pendingText": "{{name}} aún no activa su cuenta. La invitación se envió a {{email}}.",
+    "linkHint": "El correo trae un enlace para elegir su contraseña; vale 48 horas y se usa una sola vez.",
+    "resend": "Reenviar correo",
+    "resent": "Enviamos un enlace nuevo a {{email}}; el anterior ya no sirve.",
+    "generatePassword": "No le llegó: generar contraseña temporal",
+    "passwordHint": "Esta es su contraseña temporal. Se muestra solo una vez: guárdala y entrégala de forma segura. Deberá cambiarla al entrar, y el enlace del correo ya no funciona.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "copyPassword": "Copiar contraseña",
+    "copied": "Copiada",
+    "alreadyActive": "Esta cuenta ya está activa: no se puede reenviar ni generar una contraseña.",
+    "genericError": "No fue posible completar la acción. Inténtalo de nuevo.",
+    "done": "Listo",
+    "pendingTag": "Pendiente",
+    "action": "Invitación de {{name}}"
   }
 }

@@ -7,6 +7,7 @@ export {
   validateEmailAuthenticationService,
   validateCodeAuthenticationService,
   recoveryPasswordAuthenticationService,
+  activateAccountAuthenticationService,
   validateSessionService,
   isMaintenanceSessionError,
   logoutAuthenticationService,
@@ -24,6 +25,7 @@ export {
 
 // Queries
 export {
+  useActivateAccountMutation,
   useMyPermissionKeysQuery,
   useUserRolesQuery,
   useValidateSessionQuery,
@@ -44,6 +46,7 @@ export { SocialLoginButtonsComponent } from './components/social-login-buttons/s
 
 // Lib
 export {
+  getLandingRoute,
   isContainedAnyRolesRequired,
   isMfaRequired,
   validateLoginSchema,

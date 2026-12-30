@@ -3,13 +3,13 @@ import { ButtonComponent } from '@shared/ui/button/button.component';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { ModalComponent } from '@shared/ui/modal/modal.component';
 import { SelectMainComponent } from '@shared/ui/select/select-main/select-main.component';
+import { InvitationPanel } from '../invitation-panel/invitation-panel.component';
 
 // Libraries
 import { useMemo, useState } from 'react';
 import { useFormik } from 'formik';
 import { useMyPermissionKeysQuery } from '@features/authentication';
 import { useTranslation } from 'react-i18next';
-import { FiCopy, FiEye, FiEyeOff } from 'react-icons/fi';
 
 // Api
 import {
@@ -45,8 +45,8 @@ interface CreateUserModalProps {
 
 const INITIAL_VALUES: CreateUserFormValues = { name: '', nickName: '', email: '', roleId: null };
 
-// Two steps in one modal. The form creates the account; the answer carries the temporary password, which lives only
-// in this component's state (never in the query cache) and disappears when the modal closes.
+// Two steps in one modal. The form creates the account and the server emails the activation link; the second step
+// tells the administrator where it went and offers the backups (resend, temporary password) in the invitation panel.
 export const CreateUserModal = ({ onClose }: CreateUserModalProps) => {
   const [t] = useTranslation('user-administration');
   const { data: roles } = useRolesQuery();
@@ -65,11 +65,7 @@ export const CreateUserModal = ({ onClose }: CreateUserModalProps) => {
   // One key per opening: submitting twice (double click, retry after a timeout) never creates two accounts.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [created, setCreated] = useState<{ name: string; temporaryPassword: string | null } | null>(
-    null
-  );
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
+  const [created, setCreated] = useState<{ id: number; name: string; email: string } | null>(null);
 
   const formik = useFormik<CreateUserFormValues>({
     initialValues: INITIAL_VALUES,
@@ -80,7 +76,7 @@ export const CreateUserModal = ({ onClose }: CreateUserModalProps) => {
       setErrorMessage(null);
       try {
         const answer = await createUser.mutateAsync({ body, idempotencyKey });
-        setCreated({ name: body.name, temporaryPassword: answer.temporaryPassword });
+        setCreated({ id: answer.id, name: body.name, email: body.email });
       } catch (error) {
         const apiError = error as { code?: string; message?: string };
         if (apiError.code === USER_EMAIL_TAKEN_CODE) setErrorMessage(t('create.emailTaken'));
@@ -94,12 +90,6 @@ export const CreateUserModal = ({ onClose }: CreateUserModalProps) => {
   });
   const { values, errors, touched, setFieldValue, setFieldTouched } = formik;
   const isSaving = createUser.isPending;
-
-  const copyPassword = async () => {
-    if (!created?.temporaryPassword) return;
-    await navigator.clipboard.writeText(created.temporaryPassword);
-    setIsCopied(true);
-  };
 
   const renderField = (field: 'name' | 'nickName' | 'email') => {
     const error = touched[field] && errors[field] ? errors[field] : undefined;
@@ -134,45 +124,13 @@ export const CreateUserModal = ({ onClose }: CreateUserModalProps) => {
         footer={null}
         onCancel={onClose}
       >
-        <div className="create-user__success">
-          <p className="create-user__text">{t('create.successText', { name: created.name })}</p>
-          {created.temporaryPassword ? (
-            <>
-              <p className="create-user__text">{t('create.passwordHint')}</p>
-              <div className="create-user__password">
-                <code className="create-user__password-value" data-testid="temporary-password">
-                  {isPasswordVisible ? created.temporaryPassword : '•'.repeat(16)}
-                </code>
-                <ButtonComponent
-                  color="primary"
-                  variant="outlined"
-                  size="small"
-                  icon={isPasswordVisible ? <FiEyeOff /> : <FiEye />}
-                  aria-label={t(isPasswordVisible ? 'create.hidePassword' : 'create.showPassword')}
-                  onClick={() => setIsPasswordVisible((visible) => !visible)}
-                />
-                <ButtonComponent
-                  color="primary"
-                  variant="outlined"
-                  size="small"
-                  icon={<FiCopy />}
-                  aria-label={t('create.copyPassword')}
-                  onClick={() => void copyPassword()}
-                />
-              </div>
-              <span className="create-user__copied" role="status">
-                {isCopied ? t('create.copied') : ''}
-              </span>
-            </>
-          ) : (
-            <p className="create-user__text">{t('create.replayNotice')}</p>
-          )}
-          <div className="create-user__actions">
-            <ButtonComponent type="primary" onClick={onClose}>
-              {t('create.done')}
-            </ButtonComponent>
-          </div>
-        </div>
+        <InvitationPanel
+          userId={created.id}
+          name={created.name}
+          email={created.email}
+          justSent
+          onDone={onClose}
+        />
       </ModalComponent>
     );
   }

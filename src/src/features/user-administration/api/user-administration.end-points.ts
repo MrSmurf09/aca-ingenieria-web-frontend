@@ -3,6 +3,8 @@ export const UserAdministrationEndPoints = {
   FIND_ONE: (id: number) => `/user/find-one/${id}`,
   ADMIN_UPDATE: (id: number) => `/user/admin-update/${id}`,
   CREATE_USER: `/user/create-user`,
+  RESEND_ACTIVATION: (id: number) => `/user/${id}/resend-activation`,
+  TEMPORARY_PASSWORD: (id: number) => `/user/${id}/temporary-password`,
   REMOVE_USER: (id: number) => `/user/${id}`,
   WORKSPACE_TREE: `/permissions-administration/workspace-tree`,
   GET_USER_PERMISSIONS: (userId: number) => `/permissions-administration/users/${userId}`,

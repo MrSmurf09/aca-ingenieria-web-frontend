@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 
 // Services
 import {
+  activateAccountAuthenticationService,
   getMyPermissionKeysService,
   getPermissionsAuthenticationService,
   getUserRolesAuthenticationService,
@@ -12,7 +13,7 @@ import {
 } from './authentication.service';
 
 // Types
-import type { VerifyMfaDto } from '../types';
+import type { ActivateAccountDto, VerifyMfaDto } from '../types';
 
 export const authenticationQueryKeys = {
   userRoles: ['authentication', 'user-roles'] as const,
@@ -65,5 +66,12 @@ export function useVerifyMfaMutation() {
     mutationFn: ({ body, persistSession }: { body: VerifyMfaDto; persistSession: boolean }) =>
       verifyMfaAuthenticationService(body, { persistSession }),
     gcTime: 0,
+  });
+}
+
+// The page of the invitation link. The token and the password live only in the form: nothing goes to the query cache.
+export function useActivateAccountMutation() {
+  return useMutation({
+    mutationFn: (body: ActivateAccountDto) => activateAccountAuthenticationService(body),
   });
 }

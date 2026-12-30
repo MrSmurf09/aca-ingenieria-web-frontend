@@ -8,6 +8,8 @@ import {
   assignUserPermissionsService,
   createRoleService,
   createUserService,
+  generateTemporaryPasswordService,
+  resendActivationService,
   findOneUserService,
   getUserPermissionsService,
   getWorkspaceAdminTreeService,
@@ -108,6 +110,22 @@ export function useCreateUserMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: userAdministrationQueryKeys.list });
     },
+  });
+}
+
+// Both calls act on one account and answer nothing the list shows, so they do not touch the query cache.
+export function useResendActivationMutation() {
+  return useMutation({
+    mutationFn: ({ id, idempotencyKey }: { id: number; idempotencyKey: string }) =>
+      resendActivationService(id, idempotencyKey),
+  });
+}
+
+export function useGenerateTemporaryPasswordMutation() {
+  return useMutation({
+    mutationFn: ({ id, idempotencyKey }: { id: number; idempotencyKey: string }) =>
+      generateTemporaryPasswordService(id, idempotencyKey),
+    // The account is still pending afterwards, so the list does not change.
   });
 }
 

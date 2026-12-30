@@ -1,0 +1,56 @@
+.invitation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__text,
+  &__hint {
+    margin: 0;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  &__backup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  &__password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__password-value {
+    flex: 1;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+    border-radius: 8px;
+    background: var(--color-surface-muted);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  &__status {
+    min-height: 18px;
+    font-size: 12px;
+    flex-basis: 100%;
+  }
+
+  &__error {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-danger);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}

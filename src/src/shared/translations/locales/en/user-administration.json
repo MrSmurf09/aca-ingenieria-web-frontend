@@ -138,13 +138,6 @@
     "noAssignableRoles": "You cannot assign any role, so you cannot create users.",
     "roleNotAssignable": "You cannot assign a role with more permissions than your own.",
     "successTitle": "User created",
-    "successText": "{{name}} can now sign in.",
-    "passwordHint": "This is their temporary password. It is shown only once: copy it and hand it over securely. They must change it on first sign-in.",
-    "showPassword": "Show password",
-    "hidePassword": "Hide password",
-    "copyPassword": "Copy password",
-    "copied": "Copied",
-    "replayNotice": "The user was already created, but the temporary password is shown only once and cannot be recovered. Delete the user and create it again if you lost it.",
     "done": "Done",
     "button": "New user"
   },
@@ -158,5 +151,24 @@
     "genericError": "The user could not be deleted.",
     "action": "Delete {{name}}",
     "success": "User deleted."
+  },
+  "invitation": {
+    "title": "Pending invitation",
+    "sentText": "We sent the instructions to {{email}}.",
+    "pendingText": "{{name}} has not activated their account yet. The invitation was sent to {{email}}.",
+    "linkHint": "The email carries a link to choose their password; it lasts 48 hours and works once.",
+    "resend": "Resend email",
+    "resent": "We sent a new link to {{email}}; the previous one no longer works.",
+    "generatePassword": "It did not arrive: generate a temporary password",
+    "passwordHint": "This is their temporary password. It is shown only once: save it and hand it over securely. They must change it on first sign-in, and the link in the email no longer works.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "copyPassword": "Copy password",
+    "copied": "Copied",
+    "alreadyActive": "This account is already active: nothing can be resent or generated.",
+    "genericError": "The action could not be completed. Please try again.",
+    "done": "Done",
+    "pendingTag": "Pending",
+    "action": "Invitation for {{name}}"
   }
 }

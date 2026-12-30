@@ -19,6 +19,7 @@ import type {
   CatalogWorkspaceDto,
   CreateRoleDto,
   CreatedUserDto,
+  TemporaryPasswordDto,
   CreateUserDto,
   RoleDto,
   UserListItemDto,
@@ -63,6 +64,28 @@ export async function createUserService(body: CreateUserDto, idempotencyKey: str
   const { data, error } = await HttpInfrastructure.post<CreatedUserDto>({
     url: UserAdministrationEndPoints.CREATE_USER,
     body,
+    headers: { 'Idempotency-Key': idempotencyKey },
+  });
+
+  if (data) return data;
+  throw error || new Error(ErrorApiConst.ERROR_DEFAULT_API.message);
+}
+
+// One key per opening of the invitation panel: a double click never sends two emails.
+export async function resendActivationService(id: number, idempotencyKey: string) {
+  const { data, error } = await HttpInfrastructure.post<boolean>({
+    url: UserAdministrationEndPoints.RESEND_ACTIVATION(id),
+    headers: { 'Idempotency-Key': idempotencyKey },
+  });
+
+  if (data !== null) return data;
+  throw error || new Error(ErrorApiConst.ERROR_DEFAULT_API.message);
+}
+
+// The answer carries a password once: it is never cached and the caller keeps it in component state only.
+export async function generateTemporaryPasswordService(id: number, idempotencyKey: string) {
+  const { data, error } = await HttpInfrastructure.post<TemporaryPasswordDto>({
+    url: UserAdministrationEndPoints.TEMPORARY_PASSWORD(id),
     headers: { 'Idempotency-Key': idempotencyKey },
   });
 

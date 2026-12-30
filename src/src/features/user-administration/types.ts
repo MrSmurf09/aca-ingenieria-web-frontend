@@ -6,6 +6,8 @@ export interface UserListItemDto {
   isState: boolean;
   roleKey: string | null;
   avatarFileId: number | null;
+  // Never activated: the person has not chosen a password yet.
+  pendingActivation: boolean;
 }
 
 // Query of GET /user/list-users (the backend pages, searches and filters).
@@ -140,6 +142,9 @@ export interface CreateUserDto {
 // What the API answers once. `temporaryPassword` is null when the answer is an idempotent replay: the secret is not kept.
 export interface CreatedUserDto {
   id: number;
+}
+
+export interface TemporaryPasswordDto {
   temporaryPassword: string | null;
 }
 

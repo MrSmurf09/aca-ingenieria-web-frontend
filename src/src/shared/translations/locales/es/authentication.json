@@ -66,5 +66,17 @@
     "currentPlaceholder": "Contraseña temporal",
     "wrongCurrentPassword": "La contraseña temporal no es correcta",
     "successMessage": "Contraseña actualizada. Inicia sesión con la nueva."
+  },
+  "activate": {
+    "title": "Activa tu cuenta",
+    "subtitle": "Elige la contraseña con la que vas a entrar a Vecindo.",
+    "submitButton": "Activar cuenta",
+    "successTitle": "Cuenta activada",
+    "successText": "Ya puedes iniciar sesión con tu correo y la contraseña que elegiste.",
+    "goToLogin": "Iniciar sesión",
+    "invalidTitle": "El enlace ya no es válido",
+    "invalidText": "Pudo vencer (dura 48 horas), ya fue usado o fue reemplazado por uno nuevo. Pide al administrador que te envíe otro.",
+    "genericError": "No fue posible activar la cuenta. Inténtalo de nuevo.",
+    "backToLogin": "Ir al inicio de sesión"
   }
 }

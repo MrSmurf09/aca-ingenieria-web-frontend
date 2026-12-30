@@ -1,6 +1,7 @@
 export * from './api/user-administration.queries';
 export * from './types';
 export { CreateUserModal } from './components/create-user-modal/create-user-modal.component';
+export { InvitationModal } from './components/invitation-modal/invitation-modal.component';
 export { DeleteUserModal } from './components/delete-user-modal/delete-user-modal.component';
 export { PermissionsEditorComponent } from './components/permissions-editor/permissions-editor.component';
 export {

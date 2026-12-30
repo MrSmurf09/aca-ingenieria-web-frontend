@@ -20,4 +20,6 @@ export const USER_NICKNAME_TAKEN_CODE = 'USER-002';
 export const USER_NOT_FOUND_CODE = 'USER-004';
 export const USER_DELETE_SELF_CODE = 'USER-005';
 export const USER_DELETE_LAST_ADMIN_CODE = 'USER-006';
+// The account was already activated (account-activation.errors.json).
+export const USER_ALREADY_ACTIVE_CODE = 'ACTIVATION-002';
 export const USER_ROLE_NOT_ASSIGNABLE_CODE = 'USER-007';

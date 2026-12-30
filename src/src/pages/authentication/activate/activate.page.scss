@@ -1,0 +1,170 @@
+.activate {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+
+  &__form {
+    width: 45%;
+    height: 100%;
+    display: flex;
+    padding: 24px 0;
+    overflow-y: auto;
+
+    &__info {
+      // `margin: auto` instead of `align-items: center` on the parent: it centers the same way but,
+      // unlike `center`, never pushes the top out of reach when the content is taller than the viewport.
+      margin: auto;
+      gap: 24px;
+      width: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__logo {
+      width: 180px;
+      align-self: flex-start;
+    }
+
+    &__box-inputs {
+      gap: 10px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__content-input {
+      width: 100%;
+      height: 65px;
+      display: flex;
+      align-items: flex-end;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    &__input-text-error {
+      margin-right: 8px;
+
+      @include global-typography(var(--color-danger), 400, 12px, 14px);
+    }
+
+    &__requirements {
+      gap: 4px;
+      width: 100%;
+      padding: 10px;
+      display: flex;
+      border-radius: 6px;
+      flex-direction: column;
+
+      &__title {
+        @include global-typography(var(--color-text), 700, 18px);
+      }
+
+      &__description {
+        @include global-typography(var(--color-text), 400, 14px, 16px);
+      }
+
+      &__description-success {
+        @include global-typography(var(--color-link), 400, 14px, 16px);
+      }
+    }
+
+    &__button {
+      font-size: 18px;
+    }
+
+    &__back {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &__text {
+        @include global-typography(var(--color-link), 500, 16px);
+      }
+    }
+
+    &__text-rights-reserved {
+      width: 100%;
+      text-align: left;
+
+      @include global-typography(var(--color-text-muted), 400, 16px);
+    }
+  }
+
+  &__content-banner {
+    width: 54%;
+    height: 100%;
+  }
+}
+
+// Media queries
+@media (max-width: media-query(desktop)) {
+  .activate {
+    flex-direction: column;
+
+    &__form {
+      width: 100%;
+      height: 100%;
+
+      &__info {
+        gap: 18px;
+        width: 80%;
+        max-width: 400px;
+        padding: 0 20px;
+      }
+
+      &__logo {
+        width: 170px;
+      }
+
+      &__requirements {
+        &__title {
+          font-size: 16px;
+        }
+      }
+
+      &__button {
+        font-size: 16px;
+      }
+
+      &__back {
+        &__text {
+          font-size: 14px;
+        }
+      }
+
+      &__text-rights-reserved {
+        font-size: 14px;
+      }
+    }
+
+    &__content-banner {
+      display: none;
+
+      &__icon {
+        display: none;
+      }
+    }
+  }
+}
+
+// The link is wrong, the account was activated or the title of the form: short texts instead of the inputs.
+.activate-status {
+  gap: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &__title {
+    margin: 0;
+
+    @include global-typography(var(--color-text), 700, 22px, 28px);
+  }
+
+  &__text {
+    margin: 0;
+
+    @include global-typography(var(--color-text-muted), 400, 14px, 20px);
+  }
+}

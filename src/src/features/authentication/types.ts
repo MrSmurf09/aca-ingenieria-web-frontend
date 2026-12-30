@@ -14,6 +14,17 @@ export interface ValidateCodeDto {
   code: string;
 }
 
+// The invitation link of the welcome email: its single-use token and the password the person chooses.
+export interface ActivateAccountDto {
+  token: string;
+  password: string;
+}
+
+// The answer of the activation: the address of the account, to sign the person in with the password just chosen.
+export interface ActivatedAccountDto {
+  email: string;
+}
+
 export interface RecoveryPasswordDto {
   password: string;
   // Short-lived access token (amr "otp") returned by POST /authentication/verification-code: the backend only

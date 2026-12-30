@@ -20,7 +20,7 @@ import { useListQueryParams } from '@shared/lib/hooks/list-query-params.hooks';
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiEye, FiFilter, FiPlus, FiSearch, FiTrash2 } from 'react-icons/fi';
+import { FiEye, FiFilter, FiMail, FiPlus, FiSearch, FiTrash2 } from 'react-icons/fi';
 
 // Features
 import { UserAvatarComponent } from '@features/user-avatar';
@@ -29,6 +29,7 @@ import { useMyProfileQuery } from '@features/settings-profile';
 import {
   CreateUserModal,
   DeleteUserModal,
+  InvitationModal,
   USERS_CREATE_PERMISSION_KEY,
   USERS_DELETE_PERMISSION_KEY,
   getRoleTagVariant,
@@ -71,6 +72,7 @@ export const UsersListPage = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState<UserListItemDto | null>(null);
+  const [userToInvite, setUserToInvite] = useState<UserListItemDto | null>(null);
   const { data: permissionKeys } = useMyPermissionKeysQuery();
   const canCreate = permissionKeys?.has(USERS_CREATE_PERMISSION_KEY) ?? false;
   const canDelete = permissionKeys?.has(USERS_DELETE_PERMISSION_KEY) ?? false;
@@ -110,11 +112,28 @@ export const UsersListPage = () => {
     </TagComponent>
   );
 
-  const renderStatus = (isState: boolean) => (
-    <TagComponent variant={isState ? 'success' : 'danger'}>
-      {t(isState ? 'list.statusActive' : 'list.statusInactive')}
-    </TagComponent>
-  );
+  const renderStatus = (isState: boolean, pendingActivation = false) =>
+    pendingActivation ? (
+      <TagComponent variant="warning">{t('invitation.pendingTag')}</TagComponent>
+    ) : (
+      <TagComponent variant={isState ? 'success' : 'danger'}>
+        {t(isState ? 'list.statusActive' : 'list.statusInactive')}
+      </TagComponent>
+    );
+
+  // Only for accounts that never chose a password, and only for who can create users (the backend asks the same).
+  const renderInviteButton = (user: UserListItemDto) =>
+    canCreate && user.pendingActivation ? (
+      <ButtonComponent
+        color="primary"
+        variant="outlined"
+        size="small"
+        className="users-list__view-button"
+        icon={<FiMail />}
+        aria-label={t('invitation.action', { name: user.name })}
+        onClick={() => setUserToInvite(user)}
+      />
+    ) : null;
 
   const renderViewButton = (user: UserListItemDto) => (
     <ButtonComponent
@@ -190,14 +209,15 @@ export const UsersListPage = () => {
       key: 'isState',
       align: 'center',
       width: 120,
-      render: renderStatus,
+      render: (_, user) => renderStatus(user.isState, user.pendingActivation),
     },
     {
       key: 'actions',
       align: 'center',
-      width: canDelete ? 100 : 70,
+      width: canDelete || canCreate ? 136 : 70,
       render: (_, user) => (
         <div className="users-list__row-actions">
+          {renderInviteButton(user)}
           {renderViewButton(user)}
           {renderDeleteButton(user)}
         </div>
@@ -253,11 +273,12 @@ export const UsersListPage = () => {
                     </div>
                     <div className="users-list__card-field">
                       <dt>{t('list.columns.status')}</dt>
-                      <dd>{renderStatus(user.isState)}</dd>
+                      <dd>{renderStatus(user.isState, user.pendingActivation)}</dd>
                     </div>
                   </dl>
                   <div className="users-list__card-footer">
                     {renderDeleteButton(user)}
+                    {renderInviteButton(user)}
                     {renderViewButton(user)}
                   </div>
                 </div>
@@ -348,6 +369,9 @@ export const UsersListPage = () => {
       </PageCardComponent>
 
       {isCreateOpen && <CreateUserModal onClose={() => setIsCreateOpen(false)} />}
+      {userToInvite && (
+        <InvitationModal user={userToInvite} onClose={() => setUserToInvite(null)} />
+      )}
       {userToDelete && (
         <DeleteUserModal
           user={userToDelete}
