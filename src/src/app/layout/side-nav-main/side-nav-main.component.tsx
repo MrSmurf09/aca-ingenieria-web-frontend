@@ -6,7 +6,7 @@ import { MenuComponent } from '@shared/ui/menu/menu.component';
 
 //Libraries
 import { useSelector } from 'react-redux';
-import { FcSignature } from 'react-icons/fc';
+import { useTranslation } from 'react-i18next';
 
 //Styles
 import './side-nav-main.component.scss';
@@ -16,6 +16,7 @@ import type { RootState } from '@/app/store/root-reducer.store';
 import type { SideNavMainComponentProps } from './side-nav-main.component.type';
 
 export const SideNavMainComponent = (props: SideNavMainComponentProps) => {
+  const { t } = useTranslation('common');
   const { isDrawer } = useSelector((state: RootState) => state.AuthenticationReducer);
 
   return (
@@ -24,7 +25,10 @@ export const SideNavMainComponent = (props: SideNavMainComponentProps) => {
         {isDrawer ? (
           <SharedIcons.IconLogoNavContract className="side-nav-main__info__logo" />
         ) : (
-          <FcSignature className="side-nav-main__signature" />
+          <div className="side-nav-main__brand">
+            <SharedIcons.IconLogoNavContract className="side-nav-main__brand-logo" />
+            <span className="side-nav-main__brand-name">{t('appName')}</span>
+          </div>
         )}
       </div>
       <MenuComponent
