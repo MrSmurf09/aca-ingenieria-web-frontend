@@ -2,6 +2,7 @@
 import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { PasswordRequirementsComponent } from '@shared/ui/password-requirements/password-requirements.component';
 
 import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
 
@@ -129,39 +130,32 @@ export const NewPasswordPage = () => {
               </span>
             </div>
           </div>
-          <div className="new-password__form__requirements">
-            <span className="new-password__form__requirements__title">
-              {t('newPassword.requirementsTitle')}
-            </span>
-            <span
-              className={`new-password__form__requirements__description${
-                !errorValidPassword(['0', '1']) ? '-success' : ''
-              }`}
-            >
-              {t('newPassword.requirementMinLength')}
-            </span>
-            <span
-              className={`new-password__form__requirements__description${
-                !errorValidPassword(['0', '2']) ? '-success' : ''
-              }`}
-            >
-              {t('newPassword.requirementNumber')}
-            </span>
-            <span
-              className={`new-password__form__requirements__description${
-                !errorValidPassword(['0', '3']) ? '-success' : ''
-              }`}
-            >
-              {t('newPassword.requirementUppercase')}
-            </span>
-            <span
-              className={`new-password__form__requirements__description${
-                !errorValidPassword(['0', '4']) ? '-success' : ''
-              }`}
-            >
-              {t('newPassword.requirementSpecialChar')}
-            </span>
-          </div>
+          <PasswordRequirementsComponent
+            className="new-password__form__requirements"
+            title={t('newPassword.requirementsTitle')}
+            items={[
+              {
+                key: 'min',
+                label: t('newPassword.requirementMinLength'),
+                met: !errorValidPassword(['0', '1']),
+              },
+              {
+                key: 'number',
+                label: t('newPassword.requirementNumber'),
+                met: !errorValidPassword(['0', '2']),
+              },
+              {
+                key: 'upper',
+                label: t('newPassword.requirementUppercase'),
+                met: !errorValidPassword(['0', '3']),
+              },
+              {
+                key: 'special',
+                label: t('newPassword.requirementSpecialChar'),
+                met: !errorValidPassword(['0', '4']),
+              },
+            ]}
+          />
           <ButtonComponent
             height="lg"
             htmlType="submit"

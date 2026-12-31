@@ -64,5 +64,9 @@
   "confirm": {
     "back": "Volver"
   },
-  "appName": "Vecindo"
+  "appName": "Vecindo",
+  "passwordRequirements": {
+    "met": "cumple",
+    "pending": "pendiente"
+  }
 }

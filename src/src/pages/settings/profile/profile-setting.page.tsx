@@ -1,6 +1,7 @@
 // Components
 import { BreadcrumbComponent } from '@shared/ui/breadcrumb/breadcrumb.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { PasswordRequirementsComponent } from '@shared/ui/password-requirements/password-requirements.component';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
@@ -255,22 +256,15 @@ function ProfileForm({ profile }: { profile: MyProfileDto }) {
                   type: 'password',
                 })}
               </div>
-              <div className="profile-setting__requirements">
-                <span className="profile-setting__requirements-title">
-                  {t('requirementsTitle')}
-                </span>
-                <ul className="profile-setting__requirements-list">
-                  {PASSWORD_RULES.map((rule) => (
-                    <li
-                      key={rule}
-                      className={`profile-setting__requirement${passwordRules[rule] ? ' profile-setting__requirement--met' : ''}`}
-                    >
-                      <span className="profile-setting__requirement-dot" aria-hidden="true" />
-                      {t(`requirements.${rule}`)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <PasswordRequirementsComponent
+                className="profile-setting__requirements"
+                title={t('requirementsTitle')}
+                items={PASSWORD_RULES.map((rule) => ({
+                  key: rule,
+                  label: t(`requirements.${rule}`),
+                  met: Boolean(passwordRules[rule]),
+                }))}
+              />
             </div>
           </div>
 

@@ -2,6 +2,7 @@
 import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
+import { PasswordRequirementsComponent } from '@shared/ui/password-requirements/password-requirements.component';
 
 // Libraries
 import { useFormik } from 'formik';
@@ -131,18 +132,13 @@ export const PasswordChangeRequiredPage = () => {
         <span className="password-change-required__error">
           {touched.passwordConfirmation ? errors.passwordConfirmation : ''}
         </span>
-        <ul className="password-change-required__requirements">
-          {requirements.map(({ codes, key }) => (
-            <li
-              key={key}
-              className={`password-change-required__requirement${
-                hasRuleError(codes) ? '' : ' password-change-required__requirement--met'
-              }`}
-            >
-              {t(key)}
-            </li>
-          ))}
-        </ul>
+        <PasswordRequirementsComponent
+          items={requirements.map(({ codes, key }) => ({
+            key,
+            label: t(key),
+            met: !hasRuleError(codes),
+          }))}
+        />
         <ButtonComponent
           height="lg"
           htmlType="submit"
