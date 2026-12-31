@@ -1,5 +1,5 @@
 // The app's single modal design (DESIGN.md › Modals), the same chrome the drawers use: blurred mask, title in the
-// primary color over a divider, a body that scrolls on short screens and a divided footer for the actions.
+// text color with no rule under it, a body that scrolls on short screens and a divided footer for the actions.
 .modal {
   &__mask {
     &.ant-modal-mask {
@@ -10,16 +10,15 @@
 
   &__header {
     &.ant-modal-header {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-right: 40px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--color-blue-de-france);
+      border-bottom: 0;
     }
   }
 
   &__title {
     &.ant-modal-title {
-      @include global-typography(var(--color-link), 500, 20px, 24px);
+      @include global-typography(var(--color-text), 600, 19px, 24px);
     }
   }
 
