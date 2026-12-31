@@ -18,6 +18,9 @@ export default defineConfig({
   use: {
     baseURL: WEB_URL,
     locale: 'es-ES',
+    // The interface animates (entrances, fades); the tests measure contrast and positions, so they run with the system
+    // setting "reduce motion", which the interface honors by switching its animations off.
+    reducedMotion: 'reduce',
     trace: 'retain-on-failure',
   },
   projects: [
