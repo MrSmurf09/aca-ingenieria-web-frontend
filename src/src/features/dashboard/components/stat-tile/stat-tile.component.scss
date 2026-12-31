@@ -1,51 +1,49 @@
+// The counts of the home are cells of one strip (the grid in home.page.scss draws the dividers), not seven cards.
+// The number is what you read; the color only appears when something needs attention.
 .stat-tile {
-  gap: 14px;
+  gap: 2px;
   display: flex;
   min-width: 0;
-  padding: 16px;
-  align-items: center;
-  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  flex-direction: column;
   text-decoration: none;
   color: var(--color-text);
-  border: 1px solid var(--color-border);
-  transition: border-color 0.15s ease;
+  background-color: var(--color-surface);
+  transition: background-color 160ms ease;
 
   &:hover,
   &:focus-visible {
-    border-color: var(--color-primary);
+    background-color: var(--color-surface-hover);
   }
 
+  // The icon stays in the markup for tests and screen readers but is not drawn: the number carries the cell.
   &__icon {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    display: flex;
-    font-size: 20px;
-    align-items: center;
-    border-radius: 10px;
-    justify-content: center;
-    color: var(--color-primary);
-    background-color: var(--color-surface-muted);
+    display: none;
   }
 
   &__body {
+    gap: 4px;
     display: flex;
     min-width: 0;
     flex-direction: column;
   }
 
   &__value {
-    font-size: 28px;
-    line-height: 1.1;
-    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
   }
 
   &__label {
+    font-size: 13px;
     color: var(--color-text-muted);
     overflow-wrap: anywhere;
   }
 
   &--attention &__value {
-    color: var(--color-primary);
+    color: var(--color-tag-warning-text);
   }
 }

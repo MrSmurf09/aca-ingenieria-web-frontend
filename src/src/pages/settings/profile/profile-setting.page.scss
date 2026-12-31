@@ -8,9 +8,17 @@
   flex-direction: column;
   background-color: var(--color-bg);
 
-  &__breadcrumb {
-    padding: 12px 20px;
-    background-color: var(--color-surface);
+  // Doubled with the shared breadcrumb class: that one sets its own padding and background.
+  &__breadcrumb.breadcrumb {
+    padding: 16px 28px 0;
+    background-color: transparent;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.02em;
   }
 
   &__error {
@@ -31,7 +39,7 @@
     width: 100%;
     display: flex;
     min-height: 0;
-    padding: 20px 20px 0;
+    padding: 16px 28px 0;
   }
 
   &__security {
