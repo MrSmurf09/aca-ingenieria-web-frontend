@@ -51,6 +51,61 @@
         align-items: center;
         flex-direction: column;
         justify-content: space-between;
+
+        .ant-otp-input {
+          transition:
+            border-color 0.2s ease,
+            background-color 0.2s ease,
+            color 0.2s ease;
+        }
+
+        // Checking: the six boxes breathe one after another while the server answers.
+        &--checking .ant-otp-input {
+          animation: validate-code-pulse 0.9s ease-in-out infinite;
+          border-color: var(--color-primary-action);
+        }
+
+        // Accepted: they turn green and pop in sequence.
+        &--success .ant-otp-input {
+          animation: validate-code-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+          color: var(--color-success);
+          border-color: var(--color-success);
+          background-color: color-mix(in srgb, var(--color-success) 12%, transparent);
+        }
+
+        // Wrong: the row shakes once and turns red.
+        &--error {
+          animation: validate-code-shake 0.45s ease both;
+
+          .ant-otp-input {
+            color: var(--color-danger);
+            border-color: var(--color-danger);
+          }
+        }
+
+        @for $i from 2 through 6 {
+          .ant-otp-input:nth-child(#{$i}) {
+            animation-delay: #{($i - 1) * 0.06}s;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          &--error,
+          &--checking .ant-otp-input,
+          &--success .ant-otp-input {
+            animation: none;
+          }
+        }
+      }
+
+      &__status {
+        gap: 8px;
+        display: flex;
+        min-height: 40px;
+        margin-top: 8px;
+        align-items: center;
+
+        @include global-typography(var(--color-text-muted), 500, 13px, 18px);
       }
 
       &__text-error {
@@ -175,5 +230,43 @@
         display: none;
       }
     }
+  }
+}
+
+@keyframes validate-code-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes validate-code-pop {
+  from {
+    transform: scale(0.88);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes validate-code-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(8px);
   }
 }

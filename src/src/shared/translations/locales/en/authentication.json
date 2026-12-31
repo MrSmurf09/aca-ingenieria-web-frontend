@@ -45,6 +45,8 @@
     "codeExpiredError": "The code you entered has expired",
     "invalidCodeError": "The verification code you entered is incorrect. Please check the code and try again",
     "timeLeftSeconds": "{{seconds}}s",
+    "checking": "Checking the code…",
+    "verified": "Code accepted",
     "timeLeftLabel": "Time left to use the code"
   },
   "newPassword": {
@@ -77,6 +79,9 @@
     "invalidTitle": "This link is no longer valid",
     "invalidText": "It may have expired (it lasts 48 hours), been used already or been replaced by a newer one. Ask the administrator to send you another.",
     "genericError": "The account could not be activated. Please try again.",
-    "backToLogin": "Go to sign in"
+    "backToLogin": "Go to sign in",
+    "welcomeTitle": "Welcome to Vecindo!",
+    "welcomeText": "Your account is active. We are getting your community ready…",
+    "enterNow": "Enter now"
   }
 }

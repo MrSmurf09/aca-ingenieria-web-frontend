@@ -49,24 +49,7 @@
     }
 
     &__requirements {
-      gap: 4px;
-      width: 100%;
       padding: 10px;
-      display: flex;
-      border-radius: 6px;
-      flex-direction: column;
-
-      &__title {
-        @include global-typography(var(--color-text), 700, 18px);
-      }
-
-      &__description {
-        @include global-typography(var(--color-text), 400, 14px, 16px);
-      }
-
-      &__description-success {
-        @include global-typography(var(--color-link), 400, 14px, 16px);
-      }
     }
 
     &__button {
@@ -119,12 +102,6 @@
         width: 170px;
       }
 
-      &__requirements {
-        &__title {
-          font-size: 16px;
-        }
-      }
-
       &__button {
         font-size: 16px;
       }
@@ -167,5 +144,60 @@
     margin: 0;
 
     @include global-typography(var(--color-text-muted), 400, 14px, 20px);
+  }
+}
+
+.activate-welcome {
+  gap: 14px;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  animation: activate-welcome-rise 0.45s ease both;
+
+  &__progress {
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--color-border-muted);
+  }
+
+  &__progress-bar {
+    height: 100%;
+    display: block;
+    transform-origin: left;
+    background-color: var(--color-success);
+    animation: activate-welcome-fill 2.4s linear both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    .activate-welcome__progress-bar {
+      animation: none;
+    }
+  }
+}
+
+@keyframes activate-welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes activate-welcome-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
   }
 }

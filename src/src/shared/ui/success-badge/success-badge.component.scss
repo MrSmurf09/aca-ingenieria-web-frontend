@@ -1,0 +1,87 @@
+.success-badge {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+  flex-shrink: 0;
+
+  &--small {
+    width: 40px;
+    height: 40px;
+  }
+
+  &__halo {
+    fill: var(--color-success);
+    opacity: 0;
+    transform-origin: center;
+    animation: success-badge-halo 1.2s ease-out 0.5s both;
+  }
+
+  &__ring {
+    fill: none;
+    stroke: var(--color-success);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    animation: success-badge-draw 0.7s ease-out 0.1s forwards;
+  }
+
+  &__check {
+    fill: none;
+    stroke: var(--color-success);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: success-badge-draw 0.45s ease-out 0.7s forwards;
+  }
+
+  // The small one sits beside a line of text and has to be done in half a second: it draws faster, with no halo.
+  &--small &__halo {
+    animation: none;
+  }
+
+  &--small &__ring {
+    animation-duration: 0.3s;
+    animation-delay: 0s;
+  }
+
+  &--small &__check {
+    animation-duration: 0.25s;
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes success-badge-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes success-badge-halo {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-badge .success-badge__halo,
+  .success-badge .success-badge__ring,
+  .success-badge .success-badge__check {
+    animation: none;
+  }
+
+  .success-badge .success-badge__ring,
+  .success-badge .success-badge__check {
+    stroke-dashoffset: 0;
+  }
+}

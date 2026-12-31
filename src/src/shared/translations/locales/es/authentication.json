@@ -45,6 +45,8 @@
     "codeExpiredError": "El código que ingresaste ha expirado",
     "invalidCodeError": "el código de verificación ingresado es incorrecto. Por favor, verifica el código e inténtalo nuevamente",
     "timeLeftSeconds": "{{seconds}} seg",
+    "checking": "Validando el código…",
+    "verified": "Código correcto",
     "timeLeftLabel": "Tiempo restante para usar el código"
   },
   "newPassword": {
@@ -77,6 +79,9 @@
     "invalidTitle": "El enlace ya no es válido",
     "invalidText": "Pudo vencer (dura 48 horas), ya fue usado o fue reemplazado por uno nuevo. Pide al administrador que te envíe otro.",
     "genericError": "No fue posible activar la cuenta. Inténtalo de nuevo.",
-    "backToLogin": "Ir al inicio de sesión"
+    "backToLogin": "Ir al inicio de sesión",
+    "welcomeTitle": "¡Bienvenido a Vecindo!",
+    "welcomeText": "Tu cuenta quedó activada. Estamos preparando tu conjunto…",
+    "enterNow": "Entrar ahora"
   }
 }

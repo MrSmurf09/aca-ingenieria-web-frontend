@@ -37,8 +37,8 @@ export async function readVerificationCode(to: string): Promise<string> {
         const message = (await (
           await fetch(`${MAIL_URL}/api/v1/message/${latest.ID}`)
         ).json()) as MailMessage;
-        // The email shows each digit in its own cell, so the text reads "6 1 4 7 3 5".
-        code = (/\b(?:\d\s+){5}\d\b/.exec(message.Text)?.[0] ?? '').replace(/\s+/g, '');
+        // The code is one contiguous text in the email (so copying it pastes only the digits).
+        code = /\b\d{6}\b/.exec(message.Text)?.[0] ?? '';
         return code;
       },
       { message: `no verification email for ${to} reached the mail sink`, timeout: 15_000 }

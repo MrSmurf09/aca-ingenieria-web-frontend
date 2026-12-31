@@ -3,6 +3,8 @@ import { SharedIcons } from '@assets/index';
 
 // Components - shared
 import { LogoComponent } from '@shared/ui/logo/logo.component';
+import { SuccessBadgeComponent } from '@shared/ui/success-badge/success-badge.component';
+import { useNavigateWithTransition } from '@shared/lib/hooks/view-transition.hooks';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
 import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
@@ -10,7 +12,8 @@ import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
 // Libraries
 import { useFormik } from 'formik';
 import { Input, Progress } from 'antd';
-import { useEffect, useState } from 'react';
+import type { GetRef } from 'antd';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { useImmer } from 'use-immer';
@@ -41,12 +44,22 @@ import varStyles from '@/shared/styles/variables.module.scss';
 // Types
 import type { ValidateCodeState } from './validate-code.page.type';
 
+// How long the green confirmation stays on screen before moving on, and how long a wrong code is shaken.
+const SUCCESS_PAUSE_MS = 900;
+const ERROR_SHAKE_MS = 550;
+
+type CodePhase = 'idle' | 'checking' | 'success' | 'error';
+
 export const ValidateCodePage = () => {
   const navigate = useNavigate();
+  const navigateWithTransition = useNavigateWithTransition();
   const dispatch = useDispatch();
   const [t] = useTranslation('authentication');
   // Set when the account has a second factor: the recovery continues only after that code too. Component state only.
   const [challengeToken, setChallengeToken] = useState<string | null>(null);
+  // What the boxes show: pulsing while the code is checked, green when accepted, shaken when wrong.
+  const [phase, setPhase] = useState<CodePhase>('idle');
+  const otpRef = useRef<GetRef<typeof Input.OTP>>(null);
 
   const { errors, touched, resetForm, setFieldValue, setFieldTouched, values } = useFormik({
     initialValues: {
@@ -125,7 +138,7 @@ export const ValidateCodePage = () => {
   // Kept in memory only; the new-password screen sends it as the Bearer token of the reset.
   const continueToNewPassword = (session: LoginResponseDto) => {
     dispatch(setStateAuthenticationReducer('recoveryToken', session.token));
-    navigate('/newPassword', { replace: true });
+    navigateWithTransition('/newPassword', { replace: true });
   };
 
   const backToEmailCode = () => {
@@ -158,16 +171,27 @@ export const ValidateCodePage = () => {
         navigate('/passwordRecovery', { replace: true });
         return;
       }
+      setPhase('checking');
       const answer = await validateCodeAuthenticationService({ code }, credentialIdentifier);
       setState((draft) => {
         draft.error = '';
       });
       if (isMfaRequired(answer)) {
+        setPhase('idle');
         setChallengeToken(answer.challengeToken);
         return;
       }
+      setPhase('success');
+      await new Promise((resolve) => setTimeout(resolve, SUCCESS_PAUSE_MS));
       continueToNewPassword(answer);
     } catch (error) {
+      // Shake the boxes, then empty them and put the cursor back on the first one to type again.
+      setPhase('error');
+      window.setTimeout(() => {
+        setFieldValue('code', []);
+        setPhase('idle');
+        otpRef.current?.focus();
+      }, ERROR_SHAKE_MS);
       const apiError = error as { message?: string; description?: string };
       if (apiError?.message === INVALID_CODE_ERROR) {
         dispatch(
@@ -210,8 +234,11 @@ export const ValidateCodePage = () => {
                 <span className="validate-code__form__box__title">
                   {t('validateCode.boxTitle')}
                 </span>
-                <div className="validate-code__form__box__content-pin-code">
+                <div
+                  className={`validate-code__form__box__content-pin-code validate-code__form__box__content-pin-code--${phase}`}
+                >
                   <Input.OTP
+                    ref={otpRef}
                     onBlur={() => setFieldTouched('code', true)}
                     onChange={(value) => processValidateCode(value)}
                     onInput={(value) => {
@@ -228,6 +255,15 @@ export const ValidateCodePage = () => {
                     value={values.code.join('')}
                     type="tel"
                   />
+                  <span className="validate-code__form__box__status" role="status">
+                    {phase === 'checking' && t('validateCode.checking')}
+                    {phase === 'success' && (
+                      <>
+                        <SuccessBadgeComponent size="small" />
+                        {t('validateCode.verified')}
+                      </>
+                    )}
+                  </span>
                   <span className="validate-code__form__box__text-error">
                     {((errors?.code && touched.code) || error) && (errors.code || error)}
                   </span>

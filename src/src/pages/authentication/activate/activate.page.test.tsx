@@ -90,7 +90,8 @@ describe('ActivatePage', () => {
 
     await user.click(screen.getByRole('button', { name: texts.activate.submitButton }));
 
-    expect(await screen.findByText('home screen')).toBeDefined();
+    expect(await screen.findByText(texts.activate.welcomeTitle)).toBeDefined();
+    expect(await screen.findByText('home screen', {}, { timeout: 5000 })).toBeDefined();
     expect(seen?.body).toEqual({ token: TOKEN });
     expect(seen?.credential).toBe(btoa(PASSWORD));
     expect(seen?.key).toMatch(/^[0-9a-f-]{36}$/);
@@ -121,7 +122,7 @@ describe('ActivatePage', () => {
 
     await user.click(screen.getByRole('button', { name: texts.activate.submitButton }));
 
-    expect(await screen.findByText('home screen')).toBeDefined();
+    expect(await screen.findByText('home screen', {}, { timeout: 5000 })).toBeDefined();
     expect(loggedOut).toEqual({ refreshToken: 'old-refresh' });
     expect(LocalStorageInfrastructure.get(LocalStorageConst.TOKEN_SESSION, true)).toBe(
       'new-access'
