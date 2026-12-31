@@ -3,30 +3,33 @@
 // A client replaces this file to rebrand both themes. Together with variables.module.scss it is the only place
 // where color literals (hex, rgb) are allowed (stylelint).
 
+// Look: graphite and a blue-violet accent. Red is only for danger and attention, amber only for "pending / to approve",
+// so a primary action and a destructive one never share a color. Every text pair holds 4.5:1 in its theme.
+
 :root {
   color-scheme: light;
 
   --color-bg: var(--color-cultured);
   --color-surface: var(--color-white);
-  --color-surface-muted: var(--color-cultured);
-  --color-surface-hover: var(--color-bright-gray);
+  --color-surface-muted: #eef0f8;
+  --color-surface-hover: #e9ecfb;
   --color-surface-accent: var(--color-alice-blue);
   --color-border: var(--color-platinum);
   --color-border-muted: var(--color-bright-gray);
-  --color-border-strong: var(--color-american-silver);
+  --color-border-strong: #868faa;
   --color-text: var(--color-arsenic);
   --color-text-muted: var(--color-dim-gray);
-  --color-danger: var(--color-lava);
-  --color-success: var(--color-japanese-laurel);
-  --color-overlay: rgb(60 58 91 / 45%);
+  --color-danger: #c62828;
+  --color-success: #137a4a;
+  --color-overlay: rgb(18 21 28 / 45%);
 
-  // Side bar and login art: night blue with lit-window amber.
-  --color-nav: #1c2434;
-  --color-nav-hover: #2e3950;
-  --color-nav-text: #dfe4ee;
-  --color-nav-accent: #f4b942;
-  --color-brick: #a8432f;
-  --color-brick-shade: #87331f;
+  // Side bar and the art of the sign in: light surface with the accent, swapped in the dark theme.
+  --color-nav: var(--color-white);
+  --color-nav-hover: #eaedfd;
+  --color-nav-text: #4a5268;
+  --color-nav-accent: #4450d2;
+  --color-brand-from: #5b6cf0;
+  --color-brand-to: #3b44b8;
 
   // Brand-colored TEXT (links, headings, selected menu items): the palette primary is too light for text on a surface.
   --color-link: var(--color-green-blue);
@@ -38,50 +41,52 @@
   --color-on-primary-action: var(--color-white);
 
   // Status colors (tags, avatar initials): background / text pairs, each readable at 4.5:1 in its theme.
-  --color-tag-primary-bg: var(--color-lavender-blue);
-  --color-tag-primary-text: var(--color-green-blue);
-  --color-tag-info-bg: var(--color-lavender);
-  --color-tag-info-text: var(--color-french-violet);
-  --color-tag-success-bg: var(--color-tea-green);
-  --color-tag-success-text: var(--color-japanese-laurel);
-  --color-tag-warning-bg: var(--color-old-lace);
-
-  // Darker than the palette orange: 4.09:1 on the tag background fails WCAG AA (4.5:1), this one reaches 5.4:1.
-  --color-tag-warning-text: #9a4f03;
-  --color-tag-danger-bg: var(--color-lavender-blush);
-  --color-tag-danger-text: var(--color-lava);
+  --color-tag-primary-bg: #eaedfd;
+  --color-tag-primary-text: #3f4bc4;
+  --color-tag-info-bg: #eaedfd;
+  --color-tag-info-text: #3f4bc4;
+  --color-tag-success-bg: #ddf5e8;
+  --color-tag-success-text: #137a4a;
+  --color-tag-warning-bg: #fdf0d5;
+  --color-tag-warning-text: #8a5200;
+  --color-tag-danger-bg: #fde8e8;
+  --color-tag-danger-text: #b42323;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #121826;
-  --color-surface: #1a2132;
-  --color-surface-muted: #232c40;
-  --color-surface-hover: #2a344b;
-  --color-surface-accent: #3d211c;
-  --color-border: #3c465e;
-  --color-border-muted: #2a344b;
-  --color-border-strong: #66718c;
-  --color-text: #ecebf3;
-  --color-text-muted: #a9a8ba;
-  --color-danger: #ff7b72;
-  --color-success: #8fd37a;
+  --color-bg: #0a0c10;
+  --color-surface: #0e1117;
+  --color-surface-muted: #151a27;
+  --color-surface-hover: #1a2033;
+  --color-surface-accent: #1a2033;
+  --color-border: #1f2638;
+  --color-border-muted: #151a27;
+  --color-border-strong: #626e94;
+  --color-text: #e7eaf0;
+  --color-text-muted: #9aa3b8;
+  --color-danger: #ff7a7a;
+  --color-success: #5ee0a0;
   --color-overlay: rgb(0 0 0 / 60%);
-  --color-link: #f2a38e;
-  --color-primary-action: #f2a38e;
-  --color-primary-action-hover: #f7bbab;
-  --color-primary-action-active: #e98b73;
-  --color-on-primary-action: #2b0f09;
+  --color-nav: #0e1117;
+  --color-nav-hover: #1a2033;
+  --color-nav-text: #9aa3b8;
+  --color-nav-accent: #aab4ff;
+  --color-link: #aab4ff;
+  --color-primary-action: #7c8cff;
+  --color-primary-action-hover: #95a2ff;
+  --color-primary-action-active: #6878f0;
+  --color-on-primary-action: #0a0c10;
   --color-box-shadow: rgb(0 0 0 / 50%);
-  --color-tag-primary-bg: #4a231b;
-  --color-tag-primary-text: #f7b4a3;
-  --color-tag-info-bg: #2f2152;
-  --color-tag-info-text: #cfb0ff;
-  --color-tag-success-bg: #1d3a1a;
-  --color-tag-success-text: #9fdc8a;
-  --color-tag-warning-bg: #45300f;
-  --color-tag-warning-text: #f2b660;
-  --color-tag-danger-bg: #4a1d22;
+  --color-tag-primary-bg: #1a2033;
+  --color-tag-primary-text: #aab4ff;
+  --color-tag-info-bg: #1a2033;
+  --color-tag-info-text: #aab4ff;
+  --color-tag-success-bg: #14281f;
+  --color-tag-success-text: #5ee0a0;
+  --color-tag-warning-bg: #2b2112;
+  --color-tag-warning-text: #f5b14c;
+  --color-tag-danger-bg: #2e1517;
   --color-tag-danger-text: #ff9c94;
 }

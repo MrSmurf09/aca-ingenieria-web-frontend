@@ -1,10 +1,9 @@
 // Self-hosted (the CSP allows no font CDN).
-@use '@fontsource-variable/bricolage-grotesque';
-@use '@fontsource-variable/instrument-sans';
+@use '@fontsource-variable/geist';
 
 :root {
-  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', var(--font-body);
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --font-display: var(--font-body);
 }
 
 * {
@@ -17,7 +16,7 @@ h3,
 h4,
 h5 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 body {
@@ -27,5 +26,19 @@ body {
     &:disabled {
       cursor: not-allowed;
     }
+  }
+}
+
+// The theme change cross-fades (see changeTheme in the navbar); a little slower than the default, and off for reduced motion.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }
