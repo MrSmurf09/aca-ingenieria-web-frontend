@@ -1,7 +1,5 @@
-// Assets
-import { SharedIcons } from '@assets/index';
-
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
@@ -116,7 +114,7 @@ export const ActivatePage = () => {
 
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="activate__form__info" noValidate>
-      <img alt="icon_app" className="activate__form__logo" src={SharedIcons.icon_app} />
+      <LogoComponent className="activate__form__logo" />
       <div className="activate-status">
         <h1 className="activate-status__title">{t('activate.title')}</h1>
         <p className="activate-status__text">{t('activate.subtitle')}</p>

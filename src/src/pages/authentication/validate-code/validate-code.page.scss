@@ -112,7 +112,8 @@
   }
 
   &__content-banner {
-    width: 54%;
+    flex: 1;
+    min-width: 0;
     height: 100%;
   }
 }

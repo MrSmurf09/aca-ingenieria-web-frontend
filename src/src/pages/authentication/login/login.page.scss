@@ -5,7 +5,7 @@
   flex-direction: row;
 
   &__form {
-    width: 46%;
+    width: 44%;
     height: 100%;
     display: flex;
     padding: 24px 0;
@@ -47,10 +47,10 @@
 
     &__title {
       font-family: var(--font-display);
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
       color: var(--color-text);
       margin-bottom: 8px;
     }
@@ -116,7 +116,8 @@
   }
 
   &__content-banner {
-    width: 54%;
+    flex: 1;
+    min-width: 0;
     height: 100%;
   }
 }

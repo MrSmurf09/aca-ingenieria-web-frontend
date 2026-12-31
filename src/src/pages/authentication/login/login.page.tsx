@@ -1,7 +1,5 @@
-// Assets
-import { SharedIcons } from '@/assets';
-
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
@@ -120,7 +118,7 @@ export const LoginPage = () => {
     <div className="login">
       <div className="login__form">
         <div className="login__form__info">
-          <img alt="icon_app" className="login__form__logo" src={SharedIcons.icon_app} />
+          <LogoComponent className="login__form__logo" />
           {challengeToken ? (
             <MfaChallengeComponent
               challengeToken={challengeToken}

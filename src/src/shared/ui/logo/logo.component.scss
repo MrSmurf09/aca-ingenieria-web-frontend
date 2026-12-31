@@ -1,0 +1,36 @@
+.logo {
+  gap: 10px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+
+  &__mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  &__stop--from {
+    stop-color: var(--color-brand-from);
+  }
+
+  &__stop--to {
+    stop-color: var(--color-brand-to);
+  }
+
+  &__v {
+    color: var(--color-white);
+  }
+
+  &__window {
+    fill: var(--color-white);
+    fill-opacity: 0.85;
+  }
+
+  &__name {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: currentcolor;
+  }
+}

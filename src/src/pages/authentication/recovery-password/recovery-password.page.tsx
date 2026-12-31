@@ -1,7 +1,5 @@
-// Assets
-import { SharedIcons } from '@assets/index';
-
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputMainComponent } from '@shared/ui/inputs/input-main/input-main.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
@@ -67,11 +65,7 @@ export const RecoveryPasswordPage = () => {
     <form onSubmit={handleSubmit} className="recovery-password">
       <div className="recovery-password__form">
         <div className="recovery-password__form__info">
-          <img
-            alt="icon_app"
-            src={SharedIcons.icon_app}
-            className="recovery-password__form__logo"
-          />
+          <LogoComponent className="recovery-password__form__logo" />
           <div className="recovery-password__form__box-titles">
             <span className="recovery-password__form__title">{t('recoveryPassword.title')}</span>
             <span className="recovery-password__form__sub-title">

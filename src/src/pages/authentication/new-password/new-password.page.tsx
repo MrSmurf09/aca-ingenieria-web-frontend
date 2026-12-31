@@ -1,7 +1,5 @@
-// Assets
-import { SharedIcons } from '@assets/index';
-
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
@@ -93,7 +91,7 @@ export const NewPasswordPage = () => {
     <div className="new-password">
       <div className="new-password__form">
         <form onSubmit={handleSubmit} className="new-password__form__info">
-          <img alt="icon_app" className="new-password__form__logo" src={SharedIcons.icon_app} />
+          <LogoComponent className="new-password__form__logo" />
           <div className="new-password__form__box-inputs">
             <div className="new-password__form__content-input">
               <InputPasswordComponent

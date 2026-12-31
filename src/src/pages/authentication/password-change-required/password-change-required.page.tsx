@@ -1,7 +1,5 @@
-// Assets
-import { SharedIcons } from '@assets/index';
-
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { InputPasswordComponent } from '@shared/ui/inputs/input-password/input-password.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
@@ -95,7 +93,7 @@ export const PasswordChangeRequiredPage = () => {
   return (
     <div className="password-change-required">
       <form onSubmit={handleSubmit} className="password-change-required__form" noValidate>
-        <img alt="icon_app" className="password-change-required__logo" src={SharedIcons.icon_app} />
+        <LogoComponent className="password-change-required__logo" />
         <h1 className="password-change-required__title">{t('passwordChangeRequired.title')}</h1>
         <p className="password-change-required__text">{t('passwordChangeRequired.description')}</p>
         <InputPasswordComponent

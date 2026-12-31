@@ -2,6 +2,7 @@
 import { SharedIcons } from '@assets/index';
 
 // Components - shared
+import { LogoComponent } from '@shared/ui/logo/logo.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 
 import { AuthArtComponent } from '@shared/ui/auth-art/auth-art.component';
@@ -191,7 +192,7 @@ export const ValidateCodePage = () => {
     <div className="validate-code">
       <div className="validate-code__form">
         <div className="validate-code__form__info">
-          <img alt="icon_app" className="validate-code__form__logo" src={SharedIcons.icon_app} />
+          <LogoComponent className="validate-code__form__logo" />
           {challengeToken ? (
             <MfaChallengeComponent
               challengeToken={challengeToken}
