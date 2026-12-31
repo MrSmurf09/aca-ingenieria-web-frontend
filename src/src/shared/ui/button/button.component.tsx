@@ -1,6 +1,9 @@
 // Libraries
 import { Button } from 'antd';
 
+// Styles
+import './button.component.scss';
+
 // Utils
 import { controlClassName } from '@shared/ui/control-height/control-height.util';
 

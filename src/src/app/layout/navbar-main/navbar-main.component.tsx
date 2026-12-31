@@ -7,7 +7,7 @@ import { MenuComponent } from '@shared/ui/menu/menu.component';
 import { DrawerComponent } from '@shared/ui/drawer/drawer.component';
 import { AvatarComponent } from '@shared/ui/avatar/avatar.component';
 import { ButtonComponent } from '@shared/ui/button/button.component';
-import { SwitchComponent } from '@shared/ui/switch/switch.component';
+import { ThemeToggleComponent } from '@shared/ui/theme-toggle/theme-toggle.component';
 
 // Hooks
 import { useDimensions } from '@shared/lib/hooks/dimensions.hooks';
@@ -15,11 +15,12 @@ import { useTheme } from '@shared/lib/hooks/theme.hooks';
 
 // Libraries
 import { Dropdown } from 'antd';
+import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { FiChevronDown, FiLogOut, FiMoon, FiSun, FiUser } from 'react-icons/fi';
+import { FiChevronDown, FiLogOut, FiSidebar, FiUser } from 'react-icons/fi';
 
 // Features
 import {
@@ -101,6 +102,17 @@ export const NavbarMainComponent = (props: SideNavMainComponentProps) => {
     { key: 'logout', icon: <FiLogOut />, label: t('logout'), danger: true, onClick: handleLogout },
   ];
 
+  // The whole screen cross-fades between the themes where the browser can (View Transitions), instead of jumping.
+  const changeTheme = (next: 'light' | 'dark') => {
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reduceMotion) {
+      setTheme(next);
+      return;
+    }
+    doc.startViewTransition(() => flushSync(() => setTheme(next)));
+  };
+
   const handleDrawer = () => {
     dispatch(setStateAuthenticationReducer('isDrawer', !isDrawer));
   };
@@ -109,20 +121,16 @@ export const NavbarMainComponent = (props: SideNavMainComponentProps) => {
     <>
       <div className="navbar-main">
         <ButtonComponent
-          icon={<SharedIcons.IconMenu />}
-          className="navbar-main__btn-menu"
+          icon={<FiSidebar />}
+          className={`navbar-main__btn-menu${isDrawer ? '' : ' navbar-main__btn-menu--open'}`}
           aria-label={t('toggleMenu')}
           onClick={() => handleDrawer()}
         />
         <div className="navbar-main__content">
-          <SwitchComponent
-            className="navbar-main__theme"
+          <ThemeToggleComponent
             checked={isDark}
-            checkedChildren={<FiMoon />}
-            unCheckedChildren={<FiSun />}
-            aria-label={t('darkTheme')}
-            title={t('darkTheme')}
-            onChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+            label={t('darkTheme')}
+            onChange={(checked) => changeTheme(checked ? 'dark' : 'light')}
           />
           <ChangeTranslationsComponent />
           <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">

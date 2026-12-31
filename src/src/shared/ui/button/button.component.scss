@@ -1,0 +1,52 @@
+// Icon-only buttons (the row actions of the tables) are quiet: no frame, muted icon, and the color only appears on hover.
+// A destructive one is not red until you point at it, so a column of them does not shout.
+.ant-btn.ant-btn-icon-only.ant-btn-variant-outlined {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    transform 120ms ease;
+
+  &:not(:disabled):hover {
+    color: var(--color-link);
+    border-color: transparent;
+    background-color: var(--color-surface-muted);
+  }
+
+  &:not(:disabled):active {
+    transform: scale(0.92);
+  }
+
+  &.ant-btn-dangerous:not(:disabled):hover,
+  &.ant-btn-color-dangerous:not(:disabled):hover {
+    color: var(--color-danger);
+    background-color: var(--color-tag-danger-bg);
+  }
+}
+
+// Every button gives a little under the finger and changes color smoothly.
+.ant-btn:not(:disabled) {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ant-btn:not(:disabled) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

@@ -6,8 +6,8 @@
     white-space: nowrap;
     box-sizing: border-box;
     background-color: var(--color-surface);
-    box-shadow: 6px 0 6px -6px var(--color-box-shadow);
-    transition: width 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
+    border-right: 1px solid var(--color-border);
+    transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1) 0ms;
     overflow-x: hidden;
   }
 
@@ -15,8 +15,8 @@
     width: 80px;
     overflow-x: hidden;
     background-color: var(--color-surface);
-    box-shadow: 6px 0 6px -6px var(--color-box-shadow);
-    transition: width 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
+    border-right: 1px solid var(--color-border);
+    transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1) 0ms;
   }
 
   // Same height open and closed, and logos with a fixed size: a size in percent follows the width while it animates,
@@ -140,7 +140,7 @@
         }
 
         & > .ant-menu-item-group-title {
-          @include global-typography(var(--color-link), 700, 16px, normal);
+          @include global-typography(var(--color-nav-text), 600, 12px, normal);
         }
       }
 

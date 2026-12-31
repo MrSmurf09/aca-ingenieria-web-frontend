@@ -1,6 +1,3 @@
-// Components - shared
-import { SelectMainComponent } from '@shared/ui/select/select-main/select-main.component';
-
 // Config
 import { setDayjsLocale } from '@shared/lib/core/config/dayjs.config';
 
@@ -9,9 +6,19 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useImmer } from 'use-immer';
 
+// Styles
+import './change-translations.component.scss';
+
 // Translations
 import { i18n, loadLocales } from '@/shared/translations/i18n';
 
+const LANGUAGES = [
+  { value: 'es', short: 'ES', nameKey: 'spanish' },
+  { value: 'en', short: 'EN', nameKey: 'english' },
+] as const;
+
+// Language as a small two-option control (ES | EN) with a sliding highlight, instead of a drop-down: there are only two
+// languages, so one click is enough and both stay visible.
 export const ChangeTranslationsComponent = () => {
   const INITIAL_STATE = {
     languageSelectedState: '',
@@ -38,16 +45,32 @@ export const ChangeTranslationsComponent = () => {
     });
   };
 
+  const selectedIndex = Math.max(
+    0,
+    LANGUAGES.findIndex((language) => languageSelectedState.startsWith(language.value))
+  );
+
   return (
-    <SelectMainComponent
-      height="md"
+    <div
+      role="radiogroup"
       aria-label={t('language')}
-      value={languageSelectedState}
-      onChange={(value: string) => changeLanguage(value)}
-      options={[
-        { value: 'en', label: t('english') },
-        { value: 'es', label: t('spanish') },
-      ]}
-    />
+      className={`change-translations change-translations--${selectedIndex}`}
+    >
+      <span className="change-translations__thumb" aria-hidden="true" />
+      {LANGUAGES.map((language, index) => (
+        <button
+          key={language.value}
+          type="button"
+          role="radio"
+          aria-checked={index === selectedIndex}
+          aria-label={t(language.nameKey)}
+          title={t(language.nameKey)}
+          className="change-translations__option"
+          onClick={() => void changeLanguage(language.value)}
+        >
+          {language.short}
+        </button>
+      ))}
+    </div>
   );
 };
